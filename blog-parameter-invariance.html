@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parameter-Invariance & Multi-Index Coverage - MegaServe</title>
+    <meta name="description"
+        content="Learn why parameter-invariance and multi-index coverage are critical robustness signals for scalable trading strategies." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-advanced {
+            background: #ffe4e6;
+            color: #e11d48;
+        }
+
+        .blog-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 2rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .blog-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .blog-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .blog-content h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 2rem 0 1rem;
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .index-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .index-pill {
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            font-weight: 700;
+            color: var(--color-background);
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        .index-pill:hover {
+            border-color: var(--color-primary);
+            background: #ecfeff;
+            transform: translateY(-3px);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .comparison-table th {
+            background: #f8fafc;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .check-icon {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .cross-icon {
+            color: #ef4444;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem;
+            }
+
+            .blog-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">MegaServe</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="blog-header">
+            <span class="diff-badge diff-advanced">Advanced • ROBUSTNESS RESEARCH</span>
+            <h2>Parameter-Invariance & Multi-Index Coverage</h2>
+            <div class="blog-meta">
+                <span>By MegaServe Research Team</span>
+                <span>📅 Jan 21, 2025</span>
+                <span>⏱ 9 min read</span>
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <p>Most commercial and retail-oriented trading strategies are optimized for a single instrument or index and
+                require symbol-specific tuning to achieve acceptable backtests. This is symptomatic of
+                <strong>curve-fitting</strong>—the parameter set is adjusted until historical performance on that
+                specific dataset appears favorable.
+            </p>
+
+            <p>In contrast, our research framework emphasizes <strong>parameter-invariance</strong>, meaning the same
+                strategy logic and parameter configuration must operate across a broad set of Indian index derivatives
+                without symbolic or dataset-specific optimization.</p>
+
+            <h3>Multi-Index Coverage</h3>
+            <p>Our strategies are currently validated across all major Indian index benchmarks:</p>
+
+            <div class="index-grid">
+                <div class="index-pill">NIFTY</div>
+                <div class="index-pill">BANK NIFTY</div>
+                <div class="index-pill">FIN NIFTY</div>
+                <div class="index-pill">MIDCAP NIFTY</div>
+                <div class="index-pill">SENSEX</div>
+                <div class="index-pill">BANKEX</div>
+            </div>
+
+            <p>This criterion is intentionally strict: any strategy that performs only on a single index is rejected
+                during research, regardless of how strong the standalone backtest appears.</p>
+
+            <div class="highlight-box">
+                <p><strong>Rationale:</strong> Trading edges that are truly structural—whether behavioral,
+                    microstructural, or liquidity-driven—tend to manifest across multiple markets. If an edge disappears
+                    when the symbol changes, it is likely driven by dataset-specific noise.</p>
+            </div>
+
+            <h3>Cross-Instrument Robustness as a Diagnostic Tool</h3>
+            <p>We use multi-index testing as a diagnostic tool to distinguish between structural signals and accidental
+                patterns:</p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Observation</th>
+                        <th>Possible Diagnosis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Performance only on High Beta (e.g., Bank Nifty)</td>
+                        <td>Exploiting volatility-only dynamics</td>
+                    </tr>
+                    <tr>
+                        <td>Performance dies on Low Vol (e.g., Sensex)</td>
+                        <td>Regime-narrow signal</td>
+                    </tr>
+                    <tr>
+                        <td>Performance only on a single index</td>
+                        <td>Accidental pattern / signal does not scale</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Operational & Portfolio Benefits</h3>
+            <p>Beyond research validation, cross-index compatibility provides meaningful operational advantages for
+                capital deployment:</p>
+            <ul>
+                <li><strong>Capacity Expansion:</strong> Multiple tradable instruments increase total deployable capital
+                    without diluting edge.</li>
+                <li><strong>Diversification at the Signal Level:</strong> Different indices exhibit differing liquidity
+                    cycles and expiry behaviors, creating natural performance offsets.</li>
+                <li><strong>Resilience to Shifts:</strong> If microstructure characteristics change on one index, the
+                    overall strategy stack is not impaired.</li>
+                <li><strong>Symmetry Across Regimes:</strong> Broader coverage reduces regime concentration risk
+                    inherent in single-index deployments.</li>
+            </ul>
+
+            <h3>Empirical Observations</h3>
+            <p>During live trading, we have observed that cross-index compatibility smooths return distributions due to
+                differences in sector concentration and institutional hedging flows. These differences create natural
+                offsets similar to multi-asset construction principles, but within the same market ecosystem.</p>
+
+            <h3>Conclusion</h3>
+            <p>Parameter-invariance is not merely a convenience—it is <strong>robustness signal</strong>. In our
+                framework, this acts as both a research filter and a production accelerator, enabling scalable
+                deployments with reduced fragility. We build systems that are universal to the market's structure, not
+                just tailored to its past.</p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Types of F&O Algo Trading – What We Do! - MegaServe</title>
+    <meta name="description"
+        content="Learn about F&O algorithmic trading types, classifications, and characteristics of professional algo trading systems." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.8;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .blog-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-background);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .blog-meta {
+            font-size: 0.95rem;
+            color: #64748b;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-background);
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        .subsection-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-top: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .content-text {
+            margin-bottom: 1.5rem;
+            color: #374151;
+            font-size: 1.05rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(45, 212, 191, 0.1) 0%, rgba(251, 191, 36, 0.1) 100%);
+            border-left: 4px solid var(--color-primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: var(--color-background);
+        }
+
+        ul {
+            margin-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: #374151;
+        }
+
+        li strong {
+            color: var(--color-background);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-card {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .comparison-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .comparison-card ul {
+            margin-left: 1.5rem;
+        }
+
+        .comparison-card li {
+            font-size: 0.95rem;
+        }
+
+        .strategy-chart {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .strategy-chart img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .key-takeaways {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #06b6d4 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .key-takeaways h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .key-takeaways ul {
+            margin-left: 1.5rem;
+        }
+
+        .key-takeaways li {
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer {
+            background: var(--color-background);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 1.5rem;
+            }
+
+            .blog-title {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <a href="index.html" class="logo">MegaServe</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="article-container">
+            <div class="blog-header">
+                <h1 class="blog-title">Types of F&O Algo Trading – What We Do!</h1>
+                <div class="blog-meta">
+                    <span>📅 Published: January 2026</span>
+                    <span>⏱️ Read Time: 8 mins</span>
+                </div>
+            </div>
+
+            <section>
+                <p class="content-text">
+                    Algorithmic trading in Futures & Options (F&O) has evolved far beyond simple buy–sell automation.
+                    Today, professional F&O algos are built by classifying strategies across instruments, duration,
+                    frequency, and risk profiles, and then combining multiple non-correlated strategies into a robust
+                    system.
+                </p>
+                <p class="content-text">
+                    In this blog, we explain the types of F&O algos, how they are structured, and what characteristics
+                    define a good algo.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="section-title">1. Classification by Instrument Type</h2>
+
+                <h3 class="subsection-title">a) Futures-Based Algos</h3>
+                <p class="content-text">
+                    Futures algos trade index or stock futures contracts, taking advantage of price movements, spreads,
+                    or inefficiencies.
+                </p>
+                <p class="content-text"><strong>Key characteristics:</strong></p>
+                <ul>
+                    <li>Linear payoff structure</li>
+                    <li>Higher volatility exposure</li>
+                    <li>Requires strict stop-loss and position sizing</li>
+                    <li>Sensitive to market direction and sudden news</li>
+                </ul>
+                <p class="content-text">
+                    Futures algos are generally used when there is clear structure or momentum, but they carry higher
+                    directional risk.
+                </p>
+
+                <h3 class="subsection-title">b) Options-Based Algos</h3>
+                <p class="content-text">
+                    Options algos can be broadly classified into option buying and option selling strategies.
+                </p>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>Option Buying Algos</h4>
+                        <ul>
+                            <li>High risk–high reward</li>
+                            <li>Highly sensitive to volatility, timing, and direction</li>
+                            <li>Time decay (theta) works against the trader</li>
+                            <li>Large number of losing trades possible</li>
+                        </ul>
+                        <p style="font-style: italic; color: #64748b; margin-top: 1rem;">These strategies require
+                            exceptional timing and are harder to sustain consistently.</p>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>Option Selling Algos (Preferred)</h4>
+                        <ul>
+                            <li>Moderate risk with structured payoff</li>
+                            <li>Time decay works in favor of the strategy</li>
+                            <li>Higher probability of profit</li>
+                            <li>Works well in range-bound markets</li>
+                        </ul>
+                        <p style="font-style: italic; color: #064e3b; margin-top: 1rem; font-weight: 600;">More stable
+                            than outright option buying.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">2. Classification by Trading Frequency</h2>
+
+                <div class="comparison-grid">
+                    <div class="comparison-card">
+                        <h4>High-Frequency Trading (HFT)</h4>
+                        <ul>
+                            <li>Thousands of orders per second</li>
+                            <li>Requires co-location & ultra-low latency</li>
+                            <li>Exchange-grade infrastructure</li>
+                            <li>Capital intensive & technology-heavy</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h4>Medium-Frequency Trading (MFT)</h4>
+                        <ul>
+                            <li>~5 to 50 orders per second</li>
+                            <li>Trades inefficiencies without extreme latency</li>
+                            <li>Allows complex logic & risk controls</li>
+                            <li>More scalable & sustainable</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Our Focus:</strong> MFT provides the best balance between opportunity, control, and
+                    infrastructure cost.
+                    It eliminates the need for ultra-expensive co-location while maintaining edge through smart logic
+                    and risk management.
+                </div>
+
+                <h3 class="subsection-title">Low-Frequency Trading (LFT)</h3>
+                <ul>
+                    <li>Few trades per second or less</li>
+                    <li>Longer holding periods</li>
+                    <li>Higher exposure to market news and overnight risks</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="section-title">3. Classification by Trade Duration</h2>
+
+                <h3 class="subsection-title">a) Intraday Algos (Primary Focus)</h3>
+                <ul>
+                    <li>Positions opened and closed within the same trading day</li>
+                    <li>Zero overnight risk</li>
+                    <li>Lower exposure to global news, gaps, and macro shocks</li>
+                </ul>
+                <p class="content-text">
+                    Shorter duration significantly reduces tail risk, making intraday algos safer and more predictable.
+                </p>
+
+                <h3 class="subsection-title">b) Overnight / Carry Algos</h3>
+                <p class="content-text">Can be further divided into:</p>
+                <ul>
+                    <li>Daily carry</li>
+                    <li>Weekly carry</li>
+                    <li>Monthly carry</li>
+                </ul>
+                <div class="highlight-box">
+                    While these strategies may offer higher returns at times, they are exposed to overnight news, global
+                    market movements,
+                    and sudden volatility spikes. Being in the market for minutes or hours is inherently safer than
+                    being exposed for days or weeks.
+                </div>
+            </section>
+
+            <section>
+                <h2 class="section-title">4. Why Shorter Duration Algos Are Safer</h2>
+                <p class="content-text">Shorter-duration strategies reduce exposure to:</p>
+                <ul>
+                    <li>Unpredictable macroeconomic news</li>
+                    <li>Geopolitical events</li>
+                    <li>Overnight volatility expansion</li>
+                    <li>Gap risks</li>
+                </ul>
+                <p class="content-text">
+                    However, this safety comes at a cost: it requires superior technology, faster execution, and robust
+                    monitoring systems.
+                    This is why intraday MFT algos are typically run by teams with strong infrastructure and engineering
+                    capabilities.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="section-title">5. Key Characteristics of a Good Algo Trading System</h2>
+                <p class="content-text">
+                    A professional-grade algo is not defined by returns alone. It must demonstrate risk-adjusted
+                    consistency.
+                </p>
+
+                <h3 class="subsection-title">a) Low Market Correlation</h3>
+                <p class="content-text">
+                    Since equity, mutual funds, and long-term portfolios are already market-linked, algos layered on top
+                    should
+                    ideally be non-correlated to overall market direction.
+                </p>
+
+                <h3 class="subsection-title">b) Higher Win–Loss Day Ratio</h3>
+                <ul>
+                    <li>More winning days than losing days</li>
+                    <li>Controlled losses on bad days</li>
+                    <li>Smooth equity curve</li>
+                </ul>
+
+                <h3 class="subsection-title">c) Asymmetric Payoff Profile</h3>
+                <ul>
+                    <li>Higher average profit on winning days</li>
+                    <li>Lower average loss on losing days</li>
+                </ul>
+                <p class="content-text">
+                    This ensures longevity even during unfavorable market phases.
+                </p>
+
+                <h3 class="subsection-title">d) Strong Risk Management System (RMS)</h3>
+                <ul>
+                    <li>Defined maximum drawdowns</li>
+                    <li>Capital allocation rules</li>
+                    <li>Automated kill-switches</li>
+                    <li>Position limits and exposure checks</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Important:</strong> Drawdown kills psychology even more than losses. Controlled drawdowns
+                    are critical
+                    for long-term sustainability.
+                </div>
+
+                <h3 class="subsection-title">e) High CALMAR Ratio</h3>
+                <p class="content-text">
+                    <strong>CALMAR = Profit / Maximum Drawdown</strong>
+                </p>
+                <p class="content-text">
+                    A higher CALMAR indicates:
+                </p>
+                <ul>
+                    <li>Efficient capital usage</li>
+                    <li>Lower stress for investors</li>
+                    <li>Better long-term survivability</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 class="section-title">6. Basket-Based Algo Construction</h2>
+                <p class="content-text">
+                    No single strategy works in all market conditions. A high-quality algo system typically:
+                </p>
+                <ul>
+                    <li>Combines 12–18 individual strategies</li>
+                    <li>Each strategy is further broken into sub-variants</li>
+                    <li>Strategies are non-correlated with each other</li>
+                    <li>Performance is optimized at the portfolio level, not individual trades</li>
+                </ul>
+                <p class="content-text">
+                    This basket approach reduces volatility and improves consistency across different market regimes.
+                </p>
+            </section>
+
+            <section>
+                <h2 class="section-title">7. Technology and Governance Matters</h2>
+                <p class="content-text">
+                    When evaluating any professional algo setup, consider:
+                </p>
+                <ul>
+                    <li>Whether founders and core team use the same strategies with their own capital</li>
+                    <li>Transparency in performance metrics</li>
+                    <li>Avoid systems that rely on one "hero strategy"</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Remember:</strong> Superior results come from process, discipline, and risk control, not
+                    luck.
+                    Professional algos are built on engineering excellence, not market predictions.
+                </div>
+            </section>
+
+            <section>
+                <div class="key-takeaways">
+                    <h3>Key Takeaways</h3>
+                    <ul>
+                        <li><strong>Intraday MFT algos</strong> offer the best risk-adjusted returns by balancing
+                            complexity and sustainability</li>
+                        <li><strong>Option selling strategies</strong> are more reliable than option buying for
+                            consistent returns</li>
+                        <li><strong>Non-correlation</strong> is more valuable than absolute returns</li>
+                        <li><strong>Risk management</strong> and CALMAR ratio matter more than peak returns</li>
+                        <li><strong>Basket construction</strong> with 12-18 strategies reduces drawdowns and improves
+                            consistency</li>
+                        <li><strong>Governance transparency</strong> and founder skin-in-the-game are critical signals
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <p style="text-align: center; margin-top: 4rem; font-size: 1.1rem; color: #64748b;">
+                    Ready to leverage professional F&O algorithmic trading?
+                    <a href="index.html" style="color: var(--color-primary); font-weight: 600; text-decoration: none;">
+                        Explore MegaServe's Platform →
+                    </a>
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 MegaServe. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Professional Algorithmic Trading Solutions</p>
+        </div>
+    </footer>
+</body>
+
+</html>

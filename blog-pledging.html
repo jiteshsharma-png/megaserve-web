@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What is Pledge In Stock Market? - MegaServe</title>
+    <meta name="description"
+        content="Understand the mechanism of stock pledging in the Indian market. Learn how to leverage existing holdings for liquidity, the associated risks, and best practices." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .var-blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-intermediate {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .var-blog-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .var-blog-meta {
+            display: flex;
+            gap: 2rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .var-blog-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .var-blog-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .var-blog-content h4 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #334155;
+            margin: 2rem 0 1rem;
+        }
+
+        .var-blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .var-blog-content ul {
+            margin: 1rem 0 1.5rem 2rem;
+            list-style: none;
+        }
+
+        .var-blog-content ul li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .var-blog-content ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .flow-diagram {
+            background: linear-gradient(135deg, #f0f9ff 0%, #f0fdf4 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            margin: 1rem 0;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .flow-step:before {
+            content: "";
+            width: 30px;
+            height: 30px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+            counter-increment: step-counter;
+        }
+
+        .pledge-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .pledge-table thead {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .pledge-table th {
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pledge-table td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .pledge-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .pledge-table tbody tr:hover {
+            background: linear-gradient(90deg, #f0fdf4 0%, transparent 100%);
+        }
+
+        .instrument-name {
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .instrument-icon {
+            font-size: 1.3rem;
+        }
+
+        .margin-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .margin-bar {
+            flex: 1;
+            height: 8px;
+            background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e1 100%);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .margin-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-primary) 0%, #06b6d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 4px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(6, 182, 212, 0.3);
+        }
+
+        .margin-percentage {
+            min-width: 60px;
+            text-align: right;
+            font-weight: 700;
+            color: var(--color-primary);
+            font-size: 1.05rem;
+        }
+
+        .table-legend {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .badge-green {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #22c55e;
+        }
+
+        .benefit-card h4 {
+            color: #166534;
+            margin-bottom: 0.8rem;
+        }
+
+        .risk-card {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #ef4444;
+        }
+
+        .risk-card h4 {
+            color: #7f1d1d;
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-stats {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid var(--color-secondary);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .pledge-table {
+                font-size: 0.9rem;
+            }
+
+            .pledge-table th,
+            .pledge-table td {
+                padding: 0.8rem;
+            }
+
+            .benefit-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        .var-blog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem;
+            }
+
+            .var-blog-header h2 {
+                font-size: 2rem;
+            }
+
+            .var-blog-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .var-blog-content {
+                font-size: 1rem;
+            }
+
+            .var-blog-content h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">MegaServe</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="var-blog-header">
+            <span class="diff-badge diff-intermediate">Intermediate • Market Mechanisms</span>
+            <h2>What is Pledge In Stock Market?</h2>
+            <div class="var-blog-meta">
+                <span>By MegaServe Research</span>
+                <span>📅 Mar 13, 2025</span>
+                <span>⏱ 8 min read</span>
+            </div>
+        </div>
+
+        <div class="var-blog-content">
+            <p><strong>Stock pledging allows you to use your existing holdings as collateral to get loans without
+                    selling them.</strong> It's a secured lending mechanism where your shares remain with the lender
+                until the loan is repaid.</p>
+
+            <h3>How Pledging Works</h3>
+            <div class="flow-diagram">
+                <div class="flow-step">Select eligible stocks from your portfolio</div>
+                <div class="flow-step">Contact your Depository Participant (DP)</div>
+                <div class="flow-step">DP flags shares as pledged in your account</div>
+                <div class="flow-step">Lender evaluates & approves loan based on LTV ratio</div>
+                <div class="flow-step">Receive funds; shares held as collateral</div>
+                <div class="flow-step">Repay loan to unpledge shares</div>
+            </div>
+
+            <h3>Eligibility & Interest-Free Margin Rates</h3>
+            <p>Different instruments carry different haircut margins. Here's what you can pledge:</p>
+            <table class="pledge-table">
+                <thead>
+                    <tr>
+                        <th style="width: 45%;">Instrument</th>
+                        <th style="width: 55%;">Interest-Free Margin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">💼</span>
+                                <span>Approved Mutual Funds</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 90%;"></div>
+                                </div>
+                                <div class="margin-percentage">90%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">📊</span>
+                                <span>Nifty 50 stocks</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 82.5%;"></div>
+                                </div>
+                                <div class="margin-percentage">80-85%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">📈</span>
+                                <span>Other F&O stocks</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 77.5%;"></div>
+                                </div>
+                                <div class="margin-percentage">75-80%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">🪙</span>
+                                <span>SGB (all series)</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 90%;"></div>
+                                </div>
+                                <div class="margin-percentage">90%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">🐝</span>
+                                <span>Niftybees</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 90%;"></div>
+                                </div>
+                                <div class="margin-percentage">90%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">🥈</span>
+                                <span>Silverbees/Goldbees</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 80%;"></div>
+                                </div>
+                                <div class="margin-percentage">80%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">💱</span>
+                                <span>Other Approved ETFs</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 80%;"></div>
+                                </div>
+                                <div class="margin-percentage">~80%</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="instrument-name">
+                                <span class="instrument-icon">🏦</span>
+                                <span>Approved RBI bonds</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="margin-container">
+                                <div class="margin-bar">
+                                    <div class="margin-fill" style="width: 90%;"></div>
+                                </div>
+                                <div class="margin-percentage">90%</div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="table-legend">
+                <div class="legend-item">
+                    <span
+                        style="width: 12px; height: 12px; background: linear-gradient(90deg, var(--color-primary) 0%, #06b6d4 100%); border-radius: 3px;"></span>
+                    <span>Higher margin = More funds you can borrow</span>
+                </div>
+                <div class="legend-item">
+                    <span style="width: 12px; height: 12px; background: #e2e8f0; border-radius: 3px;"></span>
+                    <span>Margin varies with market risk</span>
+                </div>
+            </div>
+
+            <h3>Key Advantages</h3>
+            <div class="benefit-grid">
+                <div class="benefit-card">
+                    <h4>💰 Instant Liquidity</h4>
+                    <p>Access funds without selling your long-term investments.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>📈 Retain Ownership</h4>
+                    <p>Keep earning dividends & benefits from your pledged holdings.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🎯 Tax Efficient</h4>
+                    <p>Avoid capital gains tax by not selling your securities.</p>
+                </div>
+                <div class="benefit-card">
+                    <h4>🔧 Flexible Terms</h4>
+                    <p>Adjust collateral or repay early based on your needs.</p>
+                </div>
+            </div>
+
+            <h3>Critical Risks to Know</h3>
+            <div class="benefit-grid">
+                <div class="risk-card">
+                    <h4>📉 Margin Calls</h4>
+                    <p>If stock value drops significantly, lender may demand more collateral.</p>
+                </div>
+                <div class="risk-card">
+                    <h4>⚠️ Forced Liquidation</h4>
+                    <p>Failing to meet margins = lender sells your pledged shares.</p>
+                </div>
+                <div class="risk-card">
+                    <h4>💳 Interest Costs</h4>
+                    <p>Loan interest reduces overall returns & offsets gains.</p>
+                </div>
+                <div class="risk-card">
+                    <h4>🔒 Loss of Control</h4>
+                    <p>Cannot trade or sell pledged shares until loan is repaid.</p>
+                </div>
+            </div>
+
+            <h3>Critical Steps Before Pledging</h3>
+            <ul>
+                <li><strong>Choose liquid stocks</strong> – Blue-chip, high-volume securities reduce margin call risk
+                </li>
+                <li><strong>Never pledge 100% of holdings</strong> – Keep 30-40% unpledged for safety</li>
+                <li><strong>Understand LTV & interest rates</strong> – Know exact costs before committing</li>
+                <li><strong>Monitor collateral value weekly</strong> – Set alerts for significant price drops</li>
+                <li><strong>Create repayment plan</strong> – Ensure loan repayment from stable income sources</li>
+                <li><strong>Read all terms carefully</strong> – Understand penalty clauses & conditions</li>
+            </ul>
+
+            <h3>Common Mistakes to Avoid</h3>
+            <div class="highlight-stats">
+                <div class="stat-row">
+                    <span>❌ Pledging all your holdings</span>
+                    <span style="color: #dc2626;">High risk</span>
+                </div>
+                <div class="stat-row">
+                    <span>❌ Ignoring margin maintenance</span>
+                    <span style="color: #dc2626;">Forced selling</span>
+                </div>
+                <div class="stat-row">
+                    <span>❌ Pledging volatile micro-cap stocks</span>
+                    <span style="color: #dc2626;">Quick margin calls</span>
+                </div>
+                <div class="stat-row">
+                    <span>❌ Not comparing lender terms</span>
+                    <span style="color: #dc2626;">Expensive loans</span>
+                </div>
+            </div>
+
+            <h3>Is Pledging Right for You?</h3>
+            <p><strong>Pledge your stocks if:</strong> You need short-term liquidity, hold quality long-term
+                investments, can monitor regularly, and understand the risks.</p>
+            <p><strong>Avoid pledging if:</strong> You need funds urgently, hold volatile stocks, can't track margin
+                levels, or don't understand the mechanics.</p>
+
+            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 2rem 0;">
+
+            <h3>Quick FAQ</h3>
+
+            <h4>Can I still earn dividends on pledged shares?</h4>
+            <p>Yes, you retain ownership & receive all dividends.</p>
+
+            <h4>What's a "haircut margin"?</h4>
+            <p>It's the safety buffer. If stock is ₹100, 80% haircut means you get ₹80 as loan. Protects lender from
+                price drops.</p>
+
+            <h4>Can I unpledge anytime?</h4>
+            <p>Yes, after repaying the loan. But you must maintain margins until full repayment.</p>
+
+            <h4>What happens if I default?</h4>
+            <p>Lender can sell your pledged shares to recover the loan amount.</p>
+        </div>
+    </div>
+</body>
+
+</html>

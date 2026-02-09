@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research & Insights Hub - MegaServe</title>
+    <meta name="description"
+        content="Explore our latest quantitative research, risk management frameworks and technical deep-dives into systematic trading." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+       CSS RESET & BASE STYLES
+       ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(222, 47%, 11%);
+            --color-primary-light: hsl(222, 47%, 18%);
+            --color-primary-lighter: hsl(222, 47%, 25%);
+            --color-primary-dark: hsl(222, 47%, 5%);
+            --color-secondary: hsl(172, 66%, 50%);
+            --color-secondary-light: hsl(172, 66%, 60%);
+            --color-secondary-dark: hsl(172, 66%, 40%);
+            --color-accent: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+            --color-card: hsl(222, 47%, 15%);
+            --color-border: hsla(0, 0%, 100%, 0.1);
+            --color-muted-foreground: hsl(215, 20%, 65%);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition-base: 0.3s ease;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .back-btn {
+            background: var(--color-secondary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .back-btn:hover {
+            background: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        /* HUB STYLES */
+        .insights-hero {
+            padding: 4rem 0 3rem;
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .insights-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--color-background);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .insights-hero p {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .insights-grid {
+            padding: 4rem 0;
+        }
+
+        .grid-2-new {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .insight-preview-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            text-align: left;
+        }
+
+        .insight-preview-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--color-secondary);
+        }
+
+        .insight-icon-box {
+            flex: 0 0 90px;
+            height: 90px;
+            background: #f8fafc;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .insight-meta-wrap {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .diff-advanced {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .diff-intermediate {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .diff-beginner {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .insight-preview-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-background);
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .insight-preview-card p {
+            font-size: 0.95rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .insight-footer-meta {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .insight-preview-card .arrow {
+            font-size: 1.25rem;
+            color: var(--color-secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .insight-preview-card:hover .arrow {
+            transform: translateX(5px);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--color-background);
+            color: white;
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .grid-2-new {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .insights-hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .insight-preview-card {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+
+            .insight-icon-box {
+                margin-bottom: 1rem;
+                flex: 0 0 80px;
+                height: 80px;
+                font-size: 1.8rem;
+            }
+
+            .insight-preview-card .arrow {
+                display: none;
+            }
+
+            .insight-meta-wrap {
+                justify-content: center;
+            }
+
+            .insight-footer-meta {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container nav">
+            <a href="index.html" class="logo">
+                <p>MegaServe</p>
+            </a>
+            <a href="index.html" class="back-btn">← Back to Insights</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="insights-hero">
+            <div class="container">
+                <h1>Research & Insights Hub</h1>
+                <p>Advanced quantitative frameworks, risk systems, and technical deep-dives from the MegaServe Research
+                    Team.</p>
+            </div>
+        </section>
+
+        <section class="insights-grid">
+            <div class="container">
+                <div class="grid-2-new">
+                    <!-- Card: Incident Management (NEW) -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-incident-management.html')">
+                        <div class="insight-icon-box" style="background: #fef2f2; border-color: #fee2e2;">🚨</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #fee2e2; color: #dc2626;">Critical</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">OPERATIONAL
+                                    RISK</span>
+                            </div>
+                            <h3>Incident Management: Deep Operational Visibility & Control</h3>
+                            <p>Effective incident management requires continuous visibility, automated risk controls,
+                                and decisive operational intervention...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 28, 2026</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+                    <!-- Card: Diversified Stack -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(6, 'blog-diversified-stack.html')">
+                        <div class="insight-icon-box" style="background: #ecfeff; border-color: #a5f3fc;">📈</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">SYSTEM
+                                    ARCHITECTURE</span>
+                            </div>
+                            <h3>Diversified & Negatively Correlated Strategy Stack</h3>
+                            <p>Learn how architectural diversification actively smooths equity curves and mitigates tail
+                                risk...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Curve Fitting -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(7, 'blog-curve-fitting.html')">
+                        <div class="insight-icon-box" style="background: #fff1f2; border-color: #fecdd3;">🔬</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">RESEARCH
+                                    METHODOLOGY</span>
+                            </div>
+                            <h3>Minimal Curve-Fitting & Live Performance Validation</h3>
+                            <p>Learn why live performance validation is the ultimate proof of alpha over optimized
+                                backtests...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 10 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Codebase Stability -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(8, 'blog-codebase-stability.html')">
+                        <div class="insight-icon-box" style="background: #f0fdf4; border-color: #bbf7d0;">🏛</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">ENGINEERING</span>
+                            </div>
+                            <h3>Codebase Stability & Production-Grade Implementation</h3>
+                            <p>Discover why long-term code stability is a signal of genuine edge over constant
+                                re-tuning...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 7 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Parameter Invariance -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-parameter-invariance.html')">
+                        <div class="insight-icon-box" style="background: #fdf2f8; border-color: #fbcfe8;">🧩</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">ROBUSTNESS
+                                    RESEARCH</span>
+                            </div>
+                            <h3>Parameter-Invariance & Multi-Index Coverage</h3>
+                            <p>Learn why multi-index coverage is a critical robustness signal for scalable trading
+                                strategies...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 9 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Institutional Deployment -->
+                    <div class="insight-preview-card"
+                        onclick="openBlogArticle(10, 'blog-institutional-deployment.html')">
+                        <div class="insight-icon-box" style="background: #fdf4ff; border-color: #f5d0fe;">🏢</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">CAPITAL SCALE</span>
+                            </div>
+                            <h3>Engineered for Institutional Capital Deployment</h3>
+                            <p>Discover how our infrastructure handles deployments of ₹25 crore+ with minimized alpha
+                                decay...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Skin in the Game -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(11, 'blog-incentive-alignment.html')">
+                        <div class="insight-icon-box" style="background: #fffbeb; border-color: #fef3c7;">💼</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-advanced">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">GOVERNANCE</span>
+                            </div>
+                            <h3>Incentive Alignment & Co-Execution (“Skin in the Game”)</h3>
+                            <p>Learn why shared risk through co-execution is the ultimate validator of strategy
+                                integrity...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 21, 2025</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: VaR -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(1, 'blog-var.html')">
+                        <div class="insight-icon-box">📊</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-intermediate">Intermediate</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">PORTFOLIO
+                                    RISK</span>
+                            </div>
+                            <h3>Introduction to Value at Risk (VaR)</h3>
+                            <p>Understand the statistical baseline for quantifying market exposure and capital
+                                requirements...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 17, 2025</span>
+                                <span>⏱ 12 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Risk Management -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(2, 'blog-risk-management.html')">
+                        <div class="insight-icon-box" style="background: #fff5f5; border-color: #fed7d7;">🛡️</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-beginner">Beginner</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">RISK
+                                    MANAGEMENT</span>
+                            </div>
+                            <h3>Risk Management in Trading: A Complete Guide</h3>
+                            <p>Discover essential techniques to protect capital and improve long-term profitability...
+                            </p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 17, 2025</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Pledging -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(4, 'blog-pledging.html')">
+                        <div class="insight-icon-box" style="background: #fffbeb; border-color: #fcd34d;">🤝</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-intermediate">Intermediate</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">MARKET
+                                    MECHANISMS</span>
+                            </div>
+                            <h3>What is Pledge In Stock Market?</h3>
+                            <p>Understand importance of stock pledging, how to leverage holdings for liquidity, and the
+                                risks involved...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Mar 13, 2025</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Automated Trading -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(5, 'blog-automated-trading.html')">
+                        <div class="insight-icon-box" style="background: #e0f2fe; border-color: #7dd3fc;">🤖</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge diff-beginner">Beginner</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">TRADING TECH</span>
+                            </div>
+                            <h3>What is Automated Trading?</h3>
+                            <p>Learn about automated systems, their history, working mechanism, and differences from
+                                algorithmic trading...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Mar 15, 2025</span>
+                                <span>⏱ 7 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: F&O Algo Trading -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(6, 'blog-f-and-o-algo-trading.html')">
+                        <div class="insight-icon-box" style="background: #fef3c7; border-color: #fbbf24;">⚡</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #fbbf24; color: #000;">Advanced</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">FUTURES &
+                                    OPTIONS</span>
+                            </div>
+                            <h3>Types of F&O Algo Trading – What We Do!</h3>
+                            <p>Master the art of F&O algorithmic trading: classifications, strategies, risk management,
+                                and what defines a professional algo system...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 23, 2026</span>
+                                <span>⏱ 8 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Mean Reversion Algorithms -->
+                    <div class="insight-preview-card"
+                        onclick="openBlogArticle(7, 'blog-mean-reversion-algorithms.html')">
+                        <div class="insight-icon-box" style="background: #dbeafe; border-color: #0284c7;">📊</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #0284c7; color: #fff;">Research</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">STRATEGY</span>
+                            </div>
+                            <h3>Mean Reversion Algorithms: Research-Oriented Perspective</h3>
+                            <p>Understanding mean reversion theory, market cycles, why losses precede profits, risk
+                                management, and portfolio construction...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 23, 2026</span>
+                                <span>⏱ 10 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Understanding Drawdown -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(8, 'blog-understanding-drawdown.html')">
+                        <div class="insight-icon-box" style="background: #fee2e2; border-color: #dc2626;">📉</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #dc2626; color: #fff;">Critical</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">RISK
+                                    MANAGEMENT</span>
+                            </div>
+                            <h3>Understanding Drawdown: The Most Critical Risk Metric</h3>
+                            <p>Why drawdown matters more than returns, recovery mathematics, control techniques, and how
+                                professional systems prioritize drawdown management...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 23, 2026</span>
+                                <span>⏱ 9 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
+                    <!-- Card: Black Swan Risk -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-black-swan-risk.html')">
+                        <div class="insight-icon-box" style="background: #fef2f2; border-color: #fecaca;">🦢</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #dc2626; color: #fff;">Critical</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">SYSTEMIC RISK</span>
+                            </div>
+                            <h3>Understanding Black Swan Risk in Trading and Algo Systems</h3>
+                            <p>Why rare events dominate long-term risk, how Black Swans break traditional models,
+                                structural protections, and why survival precedes performance...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Jan 23, 2026</span>
+                                <span>⏱ 11 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 MegaServe Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function openBlogArticle(id, pageUrl) {
+            window.location.href = pageUrl;
+        }
+    </script>
+</body>
+
+</html>

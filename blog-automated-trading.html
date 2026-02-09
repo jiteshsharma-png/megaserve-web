@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What is Automated Trading? - MegaServe</title>
+    <meta name="description"
+        content="Learn about automated trading, its history, working mechanism, and how it differs from algorithmic trading." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .var-blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .diff-beginner {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .var-blog-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .var-blog-meta {
+            display: flex;
+            gap: 2rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .var-blog-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .var-blog-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .var-blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .var-blog-content ul {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .var-blog-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .algo-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .algo-table th,
+        .algo-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .algo-table th:last-child,
+        .algo-table td:last-child {
+            border-right: none;
+        }
+
+        .algo-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.5rem;
+                margin: 1.5rem;
+            }
+
+            .var-blog-header h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">MegaServe</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="var-blog-header">
+            <span class="diff-badge diff-beginner">Beginner • Trading Tech</span>
+            <h2>What is Automated Trading?</h2>
+            <div class="var-blog-meta">
+                <span>By Chainika Thakar</span>
+                <span>📅 Mar 15, 2025</span>
+                <span>⏱ 7 min read</span>
+            </div>
+        </div>
+
+        <div class="var-blog-content">
+            <p>Automated trading is an approach that is faster owing to the usage of the automated system for executing
+                trade orders. With your expertise in the trading domain, you can automate your trading approach instead
+                of manually carrying the trade execution. In this blog, you will learn all about knowing and getting
+                started with an automated trading approach.</p>
+
+            <h3>What is automated trading?</h3>
+            <p>Automated trading uses computers to generate trading signals, send orders and manage portfolios using
+                algorithms with or without human intervention. Sophisticated electronic markets/platforms are used by
+                the algorithms to trade in a similar fashion as done in electronic trading.</p>
+
+            <h3>History of automated trading</h3>
+            <p>Speaking about how automated trading began and went on to become so useful for traders, let us see one by
+                one the journey of "automated trading" from the beginning:</p>
+            <ul>
+                <li>It was in the year 1949 when Richard Donchian first introduced the concept of an automated trading
+                    system. He made use of a set of rules for buying and selling the financial markets' assets.</li>
+                <li>Then, it was in the 1980s that rule-based trading became popular amongst traders as famous traders
+                    such as John Henry and the likes started using rule-based trading strategies.</li>
+                <li>It was in the mid-1990s that the improvised versions of automated stock trading models became
+                    available for purchasing. These trading models also raised the accessibility for retail investors in
+                    the financial markets' trading domain. However, in today's time, the automated trading system is
+                    taking care of assets across the globe.</li>
+            </ul>
+
+            <h3>Working of automated trading</h3>
+            <p>Automated trading works in a simple and systematic manner that is completely based on the
+                commands/instructions/parameters set by the trader. Let us see how the automated trading system works
+                stepwise:</p>
+            <ul>
+                <li>For the automated trading system to work, first of all, the trader will need a platform where you
+                    will set the parameters of your trading strategy.</li>
+                <li>Then, on the basis of trading experience, the trader will create entry/exit positions which will be
+                    done via an instructed input.</li>
+                <li>These rules and conditions will be based on the time of the trade, the price at which the entry and
+                    exit positions will take place and the quantity of trade.</li>
+                <li>These algorithms will place the trade on the behalf of the trader every time the conditions are met.
+                </li>
+                <li>The automated trading system will constantly keep monitoring the financial market prices, trades
+                    etc. and will execute the trade whenever the predetermined instructions/parameters are met.</li>
+            </ul>
+
+            <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; text-align: center; margin: 2rem 0;">
+                <h4 style="margin-top: 0; color: #1e293b;">Process Workflow</h4>
+                <div
+                    style="display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: center; margin-top: 1.5rem;">
+                    <div
+                        style="padding: 1rem; background: white; border: 2px solid #a3cc39; border-radius: 8px; width: 100%; max-width: 300px;">
+                        1. Choose a Platform</div>
+                    <div style="font-size: 1.5rem; color: #64748b;">↓</div>
+                    <div
+                        style="padding: 1rem; background: white; border: 2px solid #1e40af; border-radius: 8px; width: 100%; max-width: 300px;">
+                        2. Set Parameters (Time/Price)</div>
+                    <div style="font-size: 1.5rem; color: #64748b;">↓</div>
+                    <div
+                        style="padding: 1rem; background: white; border: 2px solid #a3cc39; border-radius: 8px; width: 100%; max-width: 300px;">
+                        3. Automated Execution</div>
+                </div>
+            </div>
+
+            <h3>Difference between automated and algorithmic trading</h3>
+            <p>Let us find out how automated trading and algorithmic trading are different from each other with this
+                table:</p>
+
+            <table class="algo-table">
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">Automated Trading</th>
+                        <th style="width: 50%;">Algorithmic trading</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>The instructions can not be in detail. For instance, you can automate the trade execution
+                            once and not put conditions unlike trading with algorithms</td>
+                        <td>The computer program is used to follow a defined set of instructions or rules to calculate
+                            the price, quantity, timing and other characteristics of the orders. In other words, trading
+                            signals (buy/sell decisions) are generated based on a set of instructions.</td>
+                    </tr>
+                    <tr>
+                        <td>The universe for trade execution is limited to one of the financial markets, say stock
+                            market and in one of the products, say futures</td>
+                        <td>Algorithmic trading efficiently increases the universe being traded by an individual trader.
+                            For instance, the algorithms can be coded to execute trades in more than one financial
+                            market such as in stock, commodities, crypto etc. and for a variety of products such as
+                            futures, options etc.</td>
+                    </tr>
+                    <tr>
+                        <td>Constant human intervention is needed every time whenever a new condition is needed to be
+                            set</td>
+                        <td>Very less human intervention is needed since the algorithms are coded with all conditions at
+                            once</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
