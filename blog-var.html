@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Introduction to Value at Risk (VaR) - MegaServe</title>
+    <title>Introduction to Value at Risk (VaR) - Megaserve</title>
     <meta name="description"
         content="Understand the statistical baseline for quantifying market exposure and capital requirements with Value at Risk (VaR)." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -289,13 +289,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html" class="logo">Megaserve</a>
                 <a href="insights.html" class="back-btn">← Back to Hub</a>
             </nav>
         </div>
@@ -481,8 +482,131 @@
                         McGraw-Hill.</li>
                 </ul>
             </div>
+        
+
+        <!-- Responsive Research Discovery Card -->
+        <style>
+            .research-discovery-card {
+                margin: 4rem 0;
+                padding: 2.5rem;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: transform 0.3s ease;
+            }
+            .research-discovery-card:hover { transform: translateY(-5px); }
+            
+            @media (max-width: 768px) {
+                .research-discovery-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 2rem 1.5rem;
+                    margin: 2.5rem 0;
+                }
+                .research-discovery-card button { width: 100%; }
+                #researchModal > div { padding: 2rem !important; overflow-x: hidden; }
+                #researchModal .paper-content { padding: 0 !important; }
+                #researchModal h2 { font-size: 1.8rem !important; }
+                #researchModal .paper-header { flex-direction: column; gap: 10px; align-items: flex-start !important; }
+            }
+        </style>
+
+        <div class="research-discovery-card">
+            <div style="flex: 1;">
+                <div style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">RESEARCH DEEP-DIVE</div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">Managing 4th Moment Risk</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 1rem;">Moving beyond standard Value-at-Risk to model extreme Kurtosis in derivative markets.</p>
+            </div>
+            <button onclick="toggleResearchModal(true)" style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read Research Paper →</button>
+        </div>
+
+        <!-- Research Modal Overlay (Responsive) -->
+        <div id="researchModal" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+            <div style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                
+                <button onclick="toggleResearchModal(false)" style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <div class="paper-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                        <div style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">Megaserve Research • Vol. 25</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-RSK-2026-08</div>
+                    </div>
+
+                    <h2 style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">Beyond Normalcy: Managing 4th Moment Risk</h2>
+                    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">Why standard VaR fails during crises and how to model tail distributions.</p>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">I. The Normalcy Illusion</h3>
+                        <p style="line-height: 1.9; color: #334155;">Standard VaR assumes returns are normally distributed. It tells you 'In a normal market, you'll lose X'. But during a liquidity crisis, correlations go to 1, and the 'normal market' ceases to exist. VaR hides the exact risk that kills portfolios.</p>
+                        
+                        <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">💡</div>
+                            <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional outperformance is not found in superior prediction, but in superior architectural resilience and deterministic execution."</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">II. Conditional Value at Risk (CVaR)</h3>
+                        <p style="line-height: 1.9; color: #334155;">Rather than asking 'What's the worst normal day?', we use Expected Shortfall (CVaR), which asks 'Given that the worst has happened, what is the expected loss?'. This forces us to stress-test against 2008-style cascading liquidity events.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">IV. The 'Volatility Surface' Audit</h3>
+                        <p style="line-height: 1.9; color: #334155;">Standard risk-models look at historic volatility. We monitor the Implied Volatility Surface of out-of-the-money options to see what the market is 'pricing in' as a tail risk. When the surface skews excessively, we defensively de-lever.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">Institutional Perspective: V. Probabilistic Stop-Losses</h3>
+                        <p style="line-height: 1.9; color: #334155;">Instead of fixed % stops, we use 'Entropy-Based Stops'. If the probability of a price recovery falls below 15% based on current order-flow volume, the position is liquidated regardless of the P&L status.</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                        <h4 style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">Architectural Protocol</h4>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;"><strong>The Primary Mandate:</strong> We expect fat tails. When Kurtosis (extreme moves) spikes, our dynamic volatility models automatically reduce delta exposure, absorbing the shockwave rather than fighting it.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleResearchModal(show) {
+                const modal = document.getElementById('researchModal');
+                const body = document.body;
+                if (show) {
+                    modal.style.display = 'flex';
+                    setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                    body.style.overflow = 'hidden';
+                } else {
+                    modal.style.opacity = '0';
+                    setTimeout(() => { modal.style.display = 'none'; }, 300);
+                    body.style.overflow = 'auto';
+                }
+            }
+            window.onclick = function(event) {
+                const modal = document.getElementById('researchModal');
+                if (event.target == modal) { toggleResearchModal(false); }
+            }
+        </script>
+
         </div>
     </div>
+
+        
+
+
+        
+
 </body>
 
 </html>

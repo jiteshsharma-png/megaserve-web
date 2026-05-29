@@ -1,0 +1,468 @@
+/* =====================================================
+   MEGASERVE — GLOBAL MOBILE RESPONSIVE STYLES
+   Applied to all blog posts via <link href="/css/responsive.css">
+   ===================================================== */
+
+/* ── Base: prevent horizontal overflow on all pages ── */
+html, body {
+    overflow-x: hidden;
+}
+
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ── Navigation ── */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .back-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ── Article Container ── */
+@media (max-width: 768px) {
+    .article-container {
+        margin: 1rem;
+        padding: 1.5rem 1.25rem;
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .article-container {
+        margin: 0.5rem;
+        padding: 1.25rem 1rem;
+        border-radius: 6px;
+    }
+}
+
+/* ── Blog Header (var-blog-header style) ── */
+@media (max-width: 768px) {
+    .var-blog-header h2,
+    .var-blog-header h1 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        line-height: 1.25;
+    }
+
+    .var-blog-meta {
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ── Blog Header (blog-header / blog-title style) ── */
+@media (max-width: 768px) {
+    .blog-title,
+    .blog-header h1,
+    .blog-header h2 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        line-height: 1.25;
+    }
+
+    .section-title,
+    .subsection-title {
+        font-size: clamp(1.15rem, 4vw, 1.5rem);
+    }
+
+    .blog-meta {
+        flex-direction: column;
+        gap: 0.4rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ── Blog Content typography ── */
+@media (max-width: 768px) {
+    .var-blog-content,
+    .blog-content {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .var-blog-content h2,
+    .blog-content h2 {
+        font-size: clamp(1.15rem, 4vw, 1.5rem);
+    }
+
+    .var-blog-content h3,
+    .blog-content h3 {
+        font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+    }
+
+    .var-blog-content h4,
+    .blog-content h4 {
+        font-size: 1rem;
+    }
+
+    .var-blog-content ul,
+    .blog-content ul,
+    .var-blog-content ol,
+    .blog-content ol {
+        margin-left: 1.25rem;
+    }
+}
+
+/* ── All tables: horizontal scroll on mobile ── */
+@media (max-width: 768px) {
+    .algo-table,
+    .comparison-table,
+    .data-table,
+    .drawdown-table,
+    .performance-table,
+    .pledge-table,
+    .returns-table-custom {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        font-size: 0.82rem;
+    }
+
+    .algo-table th,
+    .algo-table td,
+    .comparison-table th,
+    .comparison-table td,
+    .data-table th,
+    .data-table td,
+    .drawdown-table th,
+    .drawdown-table td,
+    .performance-table th,
+    .performance-table td,
+    .pledge-table th,
+    .pledge-table td,
+    .returns-table-custom th,
+    .returns-table-custom td {
+        padding: 0.6rem 0.5rem;
+        min-width: 80px;
+    }
+}
+
+/* Existing table wrapper classes — ensure scroll */
+.table-wrapper,
+.algo-table-wrapper,
+.data-table-wrapper,
+.returns-table-wrapper,
+.returns-table-scroll,
+.chart-scroll-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ── Grid layouts → single column on mobile ── */
+@media (max-width: 768px) {
+    .comparison-grid,
+    .phase-grid,
+    .stat-grid,
+    .index-grid,
+    .benefit-grid,
+    .outcome-grid,
+    .framework-grid,
+    .pipeline-grid,
+    .behavioral-grid,
+    .capacity-grid,
+    .pros-cons-grid,
+    .pros-cons-card {
+        grid-template-columns: 1fr !important;
+    }
+
+    .stat-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Cycle diagram → vertical on mobile ── */
+@media (max-width: 768px) {
+    .cycle-diagram {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+    }
+
+    .cycle-step {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+        text-align: center;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .cycle-arrow {
+        transform: rotate(90deg);
+        margin: 0 0;
+        font-size: 1rem;
+    }
+}
+
+/* ── Flow diagram ── */
+@media (max-width: 768px) {
+    .flow-diagram {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .flow-step {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+    }
+}
+
+/* ── Chart containers ── */
+@media (max-width: 768px) {
+    .chart-container,
+    .graph-container,
+    .live-chart-container {
+        height: 280px !important;
+        padding: 0.75rem;
+    }
+
+    .chart-section {
+        padding: 1rem;
+    }
+}
+
+/* ── Callout / highlight boxes ── */
+@media (max-width: 768px) {
+    .callout,
+    .callout-info,
+    .callout-warning,
+    .callout-danger,
+    .callout-success,
+    .key-insight,
+    .key-takeaway,
+    .key-takeaways,
+    .critical-insight,
+    .highlight-box,
+    .danger-box,
+    .warning-box,
+    .example-box,
+    .formula-box,
+    .math-block,
+    .manifesto-box,
+    .manifesto-quote {
+        padding: 1rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* ── Performance / stat cards ── */
+@media (max-width: 768px) {
+    .stat-card,
+    .risk-card,
+    .framework-card,
+    .benefit-card,
+    .outcome-card,
+    .capacity-card,
+    .behavioral-card,
+    .comparison-card {
+        padding: 1rem;
+    }
+
+    .stat-num {
+        font-size: 1.6rem;
+    }
+}
+
+/* ── Research discovery card ── */
+@media (max-width: 768px) {
+    .research-discovery-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem 1.25rem;
+        gap: 1rem;
+    }
+
+    .research-discovery-card button,
+    .research-discovery-card a {
+        width: 100%;
+    }
+}
+
+/* ── CTA footer ── */
+@media (max-width: 768px) {
+    .cta-footer {
+        padding: 2rem 1.25rem;
+        text-align: center;
+    }
+
+    .cta-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ── Live returns section ── */
+@media (max-width: 768px) {
+    .live-returns-title {
+        font-size: 1.4rem !important;
+    }
+
+    .live-returns-subtitle {
+        font-size: 0.9rem !important;
+    }
+
+    .returns-legend {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .legend-note {
+        margin-left: 0;
+        width: 100%;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ── Code snippets ── */
+@media (max-width: 768px) {
+    .code-snippet {
+        font-size: 0.8rem;
+        padding: 1rem;
+        overflow-x: auto;
+    }
+}
+
+/* ── Alignment / margin visuals ── */
+@media (max-width: 768px) {
+    .margin-container,
+    .alignment-visual {
+        overflow-x: auto;
+    }
+}
+
+/* ── Modal responsiveness ── */
+@media (max-width: 768px) {
+    #researchModal {
+        padding: 0.75rem !important;
+        align-items: flex-end !important;
+    }
+
+    #researchModal > div {
+        max-height: 92vh !important;
+        border-radius: 12px 12px 0 0 !important;
+        overflow-x: hidden;
+    }
+
+    #researchModal .paper-content {
+        padding: 1.25rem !important;
+    }
+
+    /* Main modal title */
+    #researchModal h2 {
+        font-size: 1.5rem !important;
+        line-height: 1.25 !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    /* Subtitle paragraph */
+    #researchModal .paper-content > p {
+        font-size: 0.95rem !important;
+        margin-bottom: 1.25rem !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Section divs with large bottom margins */
+    #researchModal .paper-content > div {
+        margin-bottom: 1.25rem !important;
+        margin-top: 0 !important;
+    }
+
+    /* Section headings */
+    #researchModal h3 {
+        font-size: 1.05rem !important;
+        margin-bottom: 0.75rem !important;
+    }
+
+    /* Body paragraphs in sections */
+    #researchModal .paper-content p {
+        font-size: 0.92rem !important;
+        line-height: 1.65 !important;
+    }
+
+    /* Dark protocol box — last child div */
+    #researchModal .paper-content > div:last-child {
+        margin-top: 1.25rem !important;
+        padding: 1.25rem !important;
+        border-radius: 8px !important;
+    }
+
+    /* Number + text flex row inside dark box */
+    #researchModal .paper-content > div:last-child div[style*="flex"] {
+        gap: 12px !important;
+    }
+
+    /* "01" number */
+    #researchModal .paper-content > div:last-child span {
+        font-size: 1.2rem !important;
+        min-width: 28px;
+    }
+
+    /* Paper header */
+    #researchModal .paper-header {
+        flex-direction: column;
+        gap: 0.4rem;
+        align-items: flex-start !important;
+        margin-bottom: 1.25rem !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    /* Quote box inside sections */
+    #researchModal .paper-content div[style*="background: #f1f5f9"] {
+        padding: 1rem !important;
+        margin: 1rem 0 !important;
+    }
+}
+
+/* ── Section badges ── */
+@media (max-width: 480px) {
+    .diff-badge,
+    .section-badge {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.75rem;
+    }
+}
+
+/* ── Blog image ── */
+@media (max-width: 768px) {
+    .blog-image-wrap {
+        margin: 1.5rem 0;
+    }
+
+    .blog-image {
+        border-radius: 6px;
+    }
+}
+
+/* ── Table of contents ── */
+@media (max-width: 768px) {
+    .toc-wrap {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ── Sub-article sections ── */
+@media (max-width: 768px) {
+    .sub-article {
+        padding: 1rem;
+        margin: 1rem 0;
+    }
+}

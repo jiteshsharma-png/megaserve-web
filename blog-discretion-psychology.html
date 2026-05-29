@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discretion in Algorithmic Trading: The Psychology of Intervention - Megaserve</title>
+    <meta name="description"
+        content="Exploring the psychological pitfalls of manual intervention in algorithmic trading. Learn why trusting the system is the only path to long-term profitability." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Article layout */
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-header {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .blog-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.25;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 2rem;
+            color: #64748b;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+
+        /* Body content */
+        .blog-content {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #334155;
+        }
+
+        .blog-content h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 3rem 0 1.2rem;
+            padding-top: 1rem;
+            border-top: 3px solid var(--color-primary);
+        }
+
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.2rem 0 0.9rem;
+        }
+
+        .blog-content p {
+            margin-bottom: 1.4rem;
+        }
+
+        .blog-content ul {
+            margin: 1rem 0 1.5rem 2rem;
+        }
+
+        .blog-content li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Callout boxes */
+        .callout {
+            padding: 1.4rem 1.8rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid;
+        }
+
+        .callout-warning {
+            background: #fffbeb;
+            border-color: var(--color-secondary);
+            color: #78350f;
+        }
+
+        .callout-danger {
+            background: #fff1f2;
+            border-color: #f43f5e;
+            color: #881337;
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Key insight block */
+        .key-insight {
+            background: linear-gradient(135deg, var(--color-background), hsl(222, 60%, 18%));
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2.5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .key-insight::before {
+            content: "💡";
+            position: absolute;
+            top: -5px;
+            right: 15px;
+            font-size: 3.5rem;
+            opacity: 0.35;
+        }
+
+        .key-insight h4 {
+            color: var(--color-primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.8rem;
+        }
+
+        .key-insight p {
+            color: #e2e8f0;
+            margin: 0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Stat Grid */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: var(--color-background);
+            color: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card .stat-num {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        /* Final Boundary */
+        .boundary-box {
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .boundary-box h4 {
+            color: #dc2626;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        /* Section Divider */
+        .section-divider {
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 3rem 0;
+        }
+
+        /* Footer Styles */
+        .cta-footer {
+            margin-top: 3rem;
+        }
+
+        .cta-footer h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .cta-footer > p {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            border: 2px solid var(--color-primary);
+        }
+
+        .cta-btn:hover {
+            background: transparent;
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Key Takeaways Section */
+        .key-takeaways {
+            background: #f1f5f9;
+            border-left: 4px solid var(--color-primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+
+        .key-takeaways h4 {
+            color: #0f172a;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .key-takeaways ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .key-takeaways li {
+            padding: 0.5rem 0;
+            color: #334155;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .key-takeaways li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        /* Continue Learning Section */
+        .continue-learning {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .continue-learning h4 {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .continue-learning ul {
+            list-style: none;
+            padding: 0;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .continue-learning li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .continue-learning li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.2rem;
+                margin: 1.2rem;
+            }
+
+            .blog-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .blog-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">Megaserve</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+
+        <div class="blog-header">
+            <span class="diff-badge">Trading Psychology • Critical</span>
+            <h1>Discretion in Algorithmic Trading: The Psychology of Intervention</h1>
+            <div class="blog-meta">
+                <span>By Megaserve Research</span>
+                <span>📅 Feb 2026</span>
+                <span>⏱ 10 min read</span>
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <p>The transition from manual trading to algorithmic trading is often perceived as a technical shift. In
+                reality, it is a <strong>psychological re-engineering</strong>. Even with a tested system in place, the
+                human brain is hardwired to seek control, leading to common yet destructive urges to intervene.</p>
+
+            <h2>1. The Urge to Book Profitable Positions</h2>
+            <p>One of the strongest psychological triggers is the fear of "giving back" unrealized gains. When a
+                position is in profit, the brain experiences a dopamine surge coupled with an immediate fear of loss.
+                This leads to the urge to book profits prematurely, often before the algorithm's exit condition is met.
+            </p>
+            <p>In algorithmic trading, <strong>winning trades are not just "luck"—they are part of a statistical
+                    expectation.</strong> Prematurely closing these trades truncates the positive tail of your
+                distribution, effectively killing the edge that the system was designed to exploit.</p>
+
+            <h2>2. The Urge to "Exit Early" on Profitable Days</h2>
+            <p>Similarly, after a series of profitable trades in a single session, traders often feel the urge to "lock
+                in the day's gain" and shut down the system. The rationale is usually: <em>"I'm up for the day, let's
+                    not risk it."</em></p>
+            <p>This is a fundamental misunderstanding of probability. The market doesn't know you're "up for the day."
+                By intervening, you are making a discretionary decision based on your personal account balance rather
+                than market data. This inconsistency makes it impossible to validate the system's long-term performance.
+            </p>
+
+            <h2>3. Not Letting the System Run</h2>
+            <p>Algorithmic systems are designed to operate across thousands of trades to achieve their expected value.
+                However, during periods of drawdown or slow performance, the urge to "pause" or "tweak" the system
+                becomes overwhelming.</p>
+            <div class="callout callout-warning">
+                <strong>The Cost of Hesitation</strong>
+                Missing even 1 or 2 of the "big winners" due to pausing the system during a drawdown can turn a
+                profitable annual return into a net loss.
+            </div>
+
+            <h2>4. Intervening with the System</h2>
+            <p>Intervention comes in many forms: manually tightening a stop loss, adjusting a take-profit target, or
+                skipping a signal because the news "feels bad." </p>
+            <p>Every single intervention introduces a discretionary variable that was never backtested. When you
+                intervene, you are no longer trading the algorithm; you are trading your intuition—which is exactly what
+                algorithmic trading was supposed to solve.</p>
+
+            <div class="boundary-box">
+                <h4>The Hard Boundary</h4>
+                <p>There is a definitive line between <strong>Algorithmic Trading</strong> and <strong>Manual
+                        Trading</strong>. A single discretionary decision—no matter how small—crosses that line. One
+                    intervention makes the entire approach manual, as the statistical validity of the backtest is
+                    immediately rendered void.</p>
+            </div>
+
+            <h2>Our Philosophy: Research First, Execution Second</h2>
+            <p>At Megaserve, our philosophy is simple: <strong>All the work is done before we go live.</strong></p>
+            <p>We treat ideas and intuition as raw inputs for research, not as decision-makers for execution. Every
+                intuition must be converted into quantifiable data and rigorously backtested on historical datasets
+                before it is integrated into a system.</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-num">1,000</span>
+                    <p>Ideas Evaluated</p>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">1</span>
+                    <p>Profitable Core Strategy</p>
+                </div>
+            </div>
+
+            <p>In our experience, out of 1,000 ideas, only 1 is typically profitable and statistically significant. The
+                remaining 999 are noise—irrelevant to the algorithm’s decision-making process. If an idea cannot survive
+                a data-driven trial, it has no place in a live environment.</p>
+
+            <div class="key-insight">
+                <h4>Trust the System</h4>
+                <p>What we run is optimal based on exhaustive research. Once the "Start" button is pressed, the human
+                    role transitions from <strong>Decision Maker</strong> to <strong>System Monitor</strong>. Trusting
+                    the system isn't just a choice—it's a requirement for survival in the algorithmic landscape.</p>
+            
+
+        <!-- Responsive Research Discovery Card -->
+        <style>
+            .research-discovery-card {
+                margin: 4rem 0;
+                padding: 2.5rem;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: transform 0.3s ease;
+            }
+            .research-discovery-card:hover { transform: translateY(-5px); }
+            
+            @media (max-width: 768px) {
+                .research-discovery-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 2rem 1.5rem;
+                    margin: 2.5rem 0;
+                }
+                .research-discovery-card button { width: 100%; }
+                #researchModal > div { padding: 2rem !important; overflow-x: hidden; }
+                #researchModal .paper-content { padding: 0 !important; }
+                #researchModal h2 { font-size: 1.8rem !important; }
+                #researchModal .paper-header { flex-direction: column; gap: 10px; align-items: flex-start !important; }
+            }
+        </style>
+
+        <div class="research-discovery-card">
+            <div style="flex: 1;">
+                <div style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">RESEARCH DEEP-DIVE</div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">The Hidden Cost of the 'Check' Button</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 1rem;">A behavioral analysis of intervention bias and its quantitative impact on expected value.</p>
+            </div>
+            <button onclick="toggleResearchModal(true)" style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read Research Paper →</button>
+        </div>
+
+        <!-- Research Modal Overlay (Responsive) -->
+        <div id="researchModal" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+            <div style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                
+                <button onclick="toggleResearchModal(false)" style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <div class="paper-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                        <div style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">Megaserve Research • Vol. 05</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-PSY-2026-03</div>
+                    </div>
+
+                    <h2 style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">The Hidden Cost of the 'Check' Button: Behavioral Alpha Decay</h2>
+                    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">Examining why the human urge to 'manage' an algorithm is the primary driver of retail underperformance.</p>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">I. The Cognitive Dissonance of Drawdown</h3>
+                        <p style="line-height: 1.9; color: #334155;">Human brains are evolved for immediate physical threats, not probabilistic financial risk. During a drawdown, the 'Amgydala Hijack' occurs, causing the operator to perceive a temporary statistical variation as a permanent threat to capital.</p>
+                        
+                        <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">💡</div>
+                            <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional outperformance is not found in superior prediction, but in superior architectural resilience and deterministic execution."</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">II. The 'Availability Bias' in Trading</h3>
+                        <p style="line-height: 1.9; color: #334155;">Traders remember the one time they 'stopped' an algorithm before a crash, but they forget the fifty times their intervention prevented the system from capturing a massive recovery. This bias leads to long-term equity-curve flattening, as the user systematically cuts the right-tail (win) to avoid the left-tail (loss), effectively destroying the strategy's statistical edge.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">III. Non-Ergodicity and the Individual Path</h3>
+                        <p style="line-height: 1.9; color: #334155;">A strategy might have a positive expected value (ensemble average), but if the individual trader interventions cause a 'Ruin' event before the recovery, the strategy is non-ergodic for that trader. Institutional research focuses on <strong>Ergodicity Economics</strong>—ensuring that operator interventions do not create a 'divergently bad' path that the math of the algorithm cannot recover from.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">IV. The 'Observer Effect' and Execution Drift</h3>
+                        <p style="line-height: 1.9; color: #334155;">Much like in quantum physics, the act of observing a strategy too closely often changes the outcome. Constant monitoring leads to 'Execution Drift'—small manual overrides or entry delays that, when compounded over 1000 trades, destroy the Sharp Ratio. We quantify this as 'Monitoring Friction,' which typically costs retail traders between 4-8% in annual alpha.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">Institutional Perspective: V. Automating Discipline & Cortisol Capping</h3>
+                        <p style="line-height: 1.9; color: #334155;">The only way to defeat biological bias is through total delegatory automation. By removing the 'Check' button, you remove the bridge where human emotion crosses over into systematic execution. This acts as a 'Cortisol Cap,' preventing the stress hormones that cloud judgment from ever influencing the live trade execution engine.</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                        <h4 style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">Architectural Protocol</h4>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;"><strong>The Primary Mandate:</strong> Continuous monitoring of p&l leads to elevated cortisol levels. High cortisol reduces the front-brain's capability for long-term probabilistic thinking, forcing the operator toward 'Panic Sells' at precisely the localized price bottoms.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleResearchModal(show) {
+                const modal = document.getElementById('researchModal');
+                const body = document.body;
+                if (show) {
+                    modal.style.display = 'flex';
+                    setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                    body.style.overflow = 'hidden';
+                } else {
+                    modal.style.opacity = '0';
+                    setTimeout(() => { modal.style.display = 'none'; }, 300);
+                    body.style.overflow = 'auto';
+                }
+            }
+            window.onclick = function(event) {
+                const modal = document.getElementById('researchModal');
+                if (event.target == modal) { toggleResearchModal(false); }
+            }
+        </script>
+
+        </div>
+        </div>
+
+        
+
+        
+
+
+        
+
+</body>
+
+</html>

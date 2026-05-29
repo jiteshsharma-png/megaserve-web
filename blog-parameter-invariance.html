@@ -4,9 +4,18 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Parameter-Invariance & Multi-Index Coverage - MegaServe</title>
+    <title>Parameter-Invariance & Multi-Index Coverage - Megaserve</title>
     <meta name="description"
         content="Learn why parameter-invariance and multi-index coverage are critical robustness signals for scalable trading strategies." />
+    
+    <meta property="og:title" content="Megaserve - NSE-Approved Algorithms" />
+    <meta property="og:description" content="Accelerate wealth creation with India’s most rigorously backtested algorithms, validated by 3+ years of audited live performance." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://megaserve.tech/blog-parameter-invariance.html" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Megaserve - NSE-Approved Algorithms" />
+    <meta name="twitter:description" content="Accelerate wealth creation with India’s most rigorously backtested algorithms, validated by 3+ years of audited live performance." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -220,13 +229,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html" class="logo">Megaserve</a>
                 <a href="insights.html" class="back-btn">← Back to Hub</a>
             </nav>
         </div>
@@ -237,7 +247,7 @@
             <span class="diff-badge diff-advanced">Advanced • ROBUSTNESS RESEARCH</span>
             <h2>Parameter-Invariance & Multi-Index Coverage</h2>
             <div class="blog-meta">
-                <span>By MegaServe Research Team</span>
+                <span>By Megaserve Research Team</span>
                 <span>📅 Jan 21, 2025</span>
                 <span>⏱ 9 min read</span>
             </div>
@@ -326,8 +336,143 @@
                 framework, this acts as both a research filter and a production accelerator, enabling scalable
                 deployments with reduced fragility. We build systems that are universal to the market's structure, not
                 just tailored to its past.</p>
+        
+
+        <!-- Responsive Research Discovery Card -->
+        <style>
+            .research-discovery-card {
+                margin: 4rem 0;
+                padding: 2.5rem;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: transform 0.3s ease;
+            }
+            .research-discovery-card:hover { transform: translateY(-5px); }
+            
+            @media (max-width: 768px) {
+                .research-discovery-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 2rem 1.5rem;
+                    margin: 2.5rem 0;
+                }
+                .research-discovery-card button { width: 100%; }
+                #researchModal > div { padding: 2rem !important; overflow-x: hidden; }
+                #researchModal .paper-content { padding: 0 !important; }
+                #researchModal h2 { font-size: 1.8rem !important; }
+                #researchModal .paper-header { flex-direction: column; gap: 10px; align-items: flex-start !important; }
+            }
+        </style>
+
+        <div class="research-discovery-card">
+            <div style="flex: 1;">
+                <div style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">RESEARCH DEEP-DIVE</div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">The Robustness Postulate</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 1rem;">Parameter independence and the search for broad behavioral zones over narrow mathematical points.</p>
+            </div>
+            <button onclick="toggleResearchModal(true)" style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read Research Paper →</button>
+        </div>
+
+        <!-- Research Modal Overlay (Responsive) -->
+        <div id="researchModal" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+            <div style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                
+                <button onclick="toggleResearchModal(false)" style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <div class="paper-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                        <div style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">Megaserve Research • Vol. 18</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-QNT-2026-03</div>
+                    </div>
+
+                    <h2 style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">The Robustness Postulate: Parameter Independence</h2>
+                    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">Why finding a 'Zone' of profitability is infinitely superior to finding an optimal 'Point'.</p>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">I. The Brittle Point Problem</h3>
+                        <p style="line-height: 1.9; color: #334155;">If an algorithm makes money using a 14-period moving average, but loses money using a 13-period or 15-period average, the alpha is a statistical illusion. It is a brittle point in the parameter space that will shatter upon contact with live markets.</p>
+                        
+                        <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">💡</div>
+                            <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional outperformance is not found in superior prediction, but in superior architectural resilience and deterministic execution."</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">II. Topological Plateaus</h3>
+                        <p style="line-height: 1.9; color: #334155;">We map parameter robustness onto 3D topological surfaces. A valid system must sit on a broad, flat 'plateau' of profitability. If parameters shift 20% in any direction, the system must still maintain positive expectancy. Systems that rely on 'peaks' (sharp optimization spikes) are mathematically guaranteed to fail as soon as market microstructure shifts even by a single tick size.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">III. Detection of Structural Breaks</h3>
+                        <p style="line-height: 1.9; color: #334155;">Institutional invariance requires the detection of 'Structural Breaks'—moments when the underlying data generating process (DGP) changes. Our research utilizes <strong>Chow Tests</strong> and <strong>CUSUM analysis</strong> to determine if parameter drift is noise or a signal of regime expiration. Adaptive invariance means knowing when to hold parameters constant and when the 'invariant' assumption itself has been violated.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">IV. Monte Carlo Parameter Permutation</h3>
+                        <p style="line-height: 1.9; color: #334155;">We run 10,000 iterations where we randomly wiggle every parameter by +/- 10% using a Gaussian distribution. If the resulting equity curve cloud remains positive in 95% of cases, the system is classified as 'Invariance-Grade'. This stress-tests the reality of market drift where 'optimal' settings are always moving targets, ensuring the strategy thrives in the 'approximate' world of live execution.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">Institutional Perspective: V. Regime-Adaptive Thresholds</h3>
+                        <p style="line-height: 1.9; color: #334155;">Instead of fixed values, we use volatility-adjusted thresholds. A parameter that works in 20% ATR must autonomously scale for 40% ATR to maintain its 'Invariance-to-Vol' profile. Higher-order invariance is achieved through dynamic self-normalization, anchoring parameters to standard deviations rather than raw price points.</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                        <h4 style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">Architectural Protocol</h4>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;"><strong>The Primary Mandate:</strong> Parameter invariance is achieved by anchoring logic to immutable human behaviors (like panic selling or margin cascades) rather than arbitrary price metrics. Behavioral edge survives regime shifts; mathematical edge evaporates.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleResearchModal(show) {
+                const modal = document.getElementById('researchModal');
+                const body = document.body;
+                if (show) {
+                    modal.style.display = 'flex';
+                    setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                    body.style.overflow = 'hidden';
+                } else {
+                    modal.style.opacity = '0';
+                    setTimeout(() => { modal.style.display = 'none'; }, 300);
+                    body.style.overflow = 'auto';
+                }
+            }
+            window.onclick = function(event) {
+                const modal = document.getElementById('researchModal');
+                if (event.target == modal) { toggleResearchModal(false); }
+            }
+        </script>
+
         </div>
     </div>
+
+        <!-- Discovery Card: Linking to deep-dive research -->
+        
+
+
+        
+
+
+        
+
+
+        
+
 </body>
 
 </html>
