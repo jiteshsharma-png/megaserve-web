@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diversified & Negatively Correlated Strategy Stack - MegaServe</title>
+    <title>Diversified & Negatively Correlated Strategy Stack - Megaserve</title>
     <meta name="description"
         content="Learn how architectural diversification and negative correlation actively smooth equity curves and mitigate tail risk." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,6 +85,7 @@
             border-radius: 12px;
             padding: 3rem;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
         }
 
         .blog-header {
@@ -180,6 +181,199 @@
             font-style: italic;
         }
 
+
+
+
+        .performance-section {
+            margin: 4rem 0;
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
+        }
+
+        .tab-content {
+            display: block;
+            /* Show all content by default */
+        }
+
+        /* Modern Bar Chart Styles */
+        .comparison-chart {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 20px;
+            align-items: flex-end;
+            height: 350px;
+            padding: 40px 20px 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .chart-y-axis {
+            position: absolute;
+            left: 10px;
+            top: 20px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .bar-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            height: 100%;
+            justify-content: flex-end;
+        }
+
+        .bar {
+            width: 100%;
+            max-width: 60px;
+            border-radius: 8px 8px 4px 4px;
+            background: linear-gradient(to top, #6366f1, #818cf8);
+            position: relative;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            transform: scaleX(1.1);
+            filter: brightness(1.1);
+        }
+
+        .bar-container:nth-child(3) .bar {
+            background: linear-gradient(to top, #6366f1, #a5b4fc);
+        }
+
+        .bar-container:nth-child(4) .bar {
+            background: linear-gradient(to top, #8b5cf6, #c4b5fd);
+        }
+
+        .bar-container:nth-child(5) .bar {
+            background: linear-gradient(to top, #ec4899, #f9a8d4);
+        }
+
+        .bar-container:nth-child(6) .bar {
+            background: linear-gradient(to top, #f59e0b, #fcd34d);
+        }
+
+        .bar-container:nth-child(7) .bar {
+            background: linear-gradient(to top, #0ea5e9, #7dd3fc);
+        }
+
+        .line-avg {
+            stroke: var(--color-primary);
+        }
+
+        .val-pos {
+            color: #10b981 !important;
+            font-weight: 700;
+        }
+
+        .val-neg {
+            color: #f43f5e !important;
+            font-weight: 700;
+        }
+
+        .data-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            background: white;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+
+        .data-table-wrapper::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .data-table-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .performance-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 1100px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .performance-table th,
+        .performance-table td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            white-space: nowrap;
+        }
+
+        .performance-table tr:hover {
+            background: #f8fafc;
+        }
+
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background: white !important;
+            font-weight: 700 !important;
+            z-index: 20;
+            border-right: 2px solid #e2e8f0;
+            box-shadow: 4px 0 8px rgba(0, 0, 0, 0.02);
+            transition: background 0.2s ease;
+        }
+
+        .row-avg td.sticky-col {
+            background: #f0fdfa !important;
+        }
+
+        .performance-table tr:hover td.sticky-col {
+            background: #cbd5e1 !important;
+        }
+
+        .row-avg {
+            background: #f0fdfa !important;
+            font-weight: 700;
+        }
+
+        .val-pos {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .val-neg {
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .total-pl-cell {
+            background: #0f172a;
+            color: #2dd4bf !important;
+            font-weight: 800;
+            border-left: 2px solid #1e293b;
+        }
+
+        .performance-table tr:hover .total-pl-cell {
+            background: #020617;
+        }
+
+        .mobile-hint {
+            display: none;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+
         .outcome-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -204,9 +398,15 @@
         }
 
         @media (max-width: 768px) {
+            .mobile-hint {
+                display: block;
+            }
+
             .article-container {
-                padding: 2rem 1.5rem;
-                margin: 1.5rem;
+                padding: 2rem 1.2rem;
+                margin: 1rem auto;
+                border-radius: 0;
+                width: 100%;
             }
 
             .blog-header h2 {
@@ -219,13 +419,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html" class="logo">Megaserve</a>
                 <a href="insights.html" class="back-btn">← Back to Hub</a>
             </nav>
         </div>
@@ -236,7 +437,7 @@
             <span class="diff-badge diff-advanced">Advanced • SYSTEM ARCHITECTURE</span>
             <h2>Diversified & Negatively Correlated Strategy Stack</h2>
             <div class="blog-meta">
-                <span>By MegaServe Research Team</span>
+                <span>By Megaserve Research Team</span>
                 <span>📅 Jan 21, 2025</span>
                 <span>⏱ 8 min read</span>
             </div>
@@ -253,9 +454,10 @@
                 mitigates tail risk during adverse market events.</p>
 
             <div class="blog-image-wrap">
-                <img src="equity_curve.png" alt="Equity curve comparison showing smooth vs volatile paths">
-                <p class="blog-image-caption">Visualization: Portfolio equity curve smoothing through orthogonal
-                    strategy interaction.</p>
+                <img src="institutional_diversification_infographic_1776404738241.png"
+                    alt="Institutional Portfolio Diversification Infographic">
+                <p class="blog-image-caption">Visualization: Institutional-grade strategy correlation and portfolio
+                    smoothing mechanisms.</p>
             </div>
 
             <h3>Underlying Rationale</h3>
@@ -292,41 +494,526 @@
                 </p>
             </div>
 
-            <h3>Relation to Institutional Research</h3>
-            <p>This philosophy is consistent with multi-asset risk-parity frameworks used by global hedge funds.
-                Bringing that mindset into a single-asset domain (Indian index derivatives) is unusual but highly
-                effective: instead of holding bonds vs. equities, we hold behavioral edges whose distributions interact
-                favorably.</p>
+            <h3>Empirical Evidence: Performance Metrics</h3>
+            <p>The data below illustrates the multi-strategy stack in operation. Notice how individual algorithms may
+                experience significant variability, yet the blended Portfolio (Avg %) maintains a significantly smoother
+                progression by neutralizing outlier risks.</p>
 
-            <h3>Outcome: Tail Stability & Survivability</h3>
-            <p>Most retail algo offerings exhibit return concentration—they make money in good periods but give it back
-                violently during regime shifts. Our architecture is specifically designed to reduce such fragility by
-                creating offsetting return streams.</p>
+            <div class="performance-section">
+                <div class="performance-header"
+                    style="margin-bottom: 2rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem;">
+                    <div class="section-badge"
+                        style="background:var(--color-primary); color:white; padding:4px 12px; border-radius:100px; font-size:0.8rem; font-weight:700; display: inline-block;">
+                        LIVE METRICS</div>
+                </div>
 
-            <div class="outcome-grid">
-                <div class="outcome-card">
-                    <span>✔</span>
-                    <p>Smoother equity curve and lower realized volatility.</p>
+                <div class="tab-content active">
+                    <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #1e293b;">📊 Performance Breakdown</h3>
+                    <div class="mobile-hint">Swipe left to see full metrics →</div>
+                    <div class="data-table-wrapper">
+                        <table class="performance-table">
+                            <thead>
+                                <tr>
+                                    <th class="sticky-col">Algo</th>
+                                    <th>Jan-25</th>
+                                    <th>Feb-25</th>
+                                    <th>Mar-25</th>
+                                    <th>Apr-25</th>
+                                    <th>May-25</th>
+                                    <th>Jun-25</th>
+                                    <th>Jul-25</th>
+                                    <th>Aug-25</th>
+                                    <th>Sep-25</th>
+                                    <th>Oct-25</th>
+                                    <th>Nov-25</th>
+                                    <th>Dec-25</th>
+                                    <th>Jan-26</th>
+                                    <th>Feb-26</th>
+                                    <th>Mar-26</th>
+                                    <th class="total-pl-cell">Net P&L Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="row-avg">
+                                    <td class="sticky-col">Avg %</td>
+                                    <td class="val-pos">1.74%</td>
+                                    <td class="val-pos">5.53%</td>
+                                    <td class="val-neg">-0.87%</td>
+                                    <td class="val-pos">2.95%</td>
+                                    <td class="val-neg">-0.96%</td>
+                                    <td class="val-neg">-3.98%</td>
+                                    <td class="val-pos">4.52%</td>
+                                    <td class="val-pos">1.08%</td>
+                                    <td class="val-pos">3.10%</td>
+                                    <td class="val-pos">0.34%</td>
+                                    <td class="val-pos">2.90%</td>
+                                    <td class="val-pos">3.90%</td>
+                                    <td class="val-pos">2.21%</td>
+                                    <td class="val-pos">5.06%</td>
+                                    <td class="val-pos">3.28%</td>
+                                    <td class="total-pl-cell">30.79%</td>
+                                </tr>
+                                <tr>
+                                    <td class="sticky-col">Strategy A</td>
+                                    <td class="val-pos">1.87%</td>
+                                    <td class="val-pos">4.92%</td>
+                                    <td class="val-neg">-0.92%</td>
+                                    <td class="val-pos">1.76%</td>
+                                    <td class="val-neg">-2.36%</td>
+                                    <td class="val-neg">-4.22%</td>
+                                    <td class="val-pos">6.57%</td>
+                                    <td class="val-pos">0.58%</td>
+                                    <td class="val-pos">3.92%</td>
+                                    <td class="val-pos">1.37%</td>
+                                    <td class="val-pos">2.85%</td>
+                                    <td class="val-pos">0.79%</td>
+                                    <td class="val-pos">1.94%</td>
+                                    <td class="val-pos">6.78%</td>
+                                    <td class="val-neg">-0.48%</td>
+                                    <td class="total-pl-cell">25.37%</td>
+                                </tr>
+                                <tr>
+                                    <td class="sticky-col">Strategy B</td>
+                                    <td class="val-pos">1.60%</td>
+                                    <td class="val-pos">6.14%</td>
+                                    <td class="val-neg">-0.82%</td>
+                                    <td class="val-pos">4.13%</td>
+                                    <td class="val-pos">0.44%</td>
+                                    <td class="val-neg">-4.94%</td>
+                                    <td class="val-pos">6.12%</td>
+                                    <td class="val-neg">-0.02%</td>
+                                    <td class="val-pos">4.17%</td>
+                                    <td class="val-pos">0.09%</td>
+                                    <td class="val-pos">3.01%</td>
+                                    <td class="val-pos">0.80%</td>
+                                    <td class="val-pos">0.99%</td>
+                                    <td class="val-pos">0.87%</td>
+                                    <td class="val-neg">-1.50%</td>
+                                    <td class="total-pl-cell">21.08%</td>
+                                </tr>
+                                <tr>
+                                    <td class="sticky-col">Strategy C</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="val-neg">-0.91%</td>
+                                    <td class="val-pos">6.28%</td>
+                                    <td class="val-pos">2.75%</td>
+                                    <td class="val-pos">0.48%</td>
+                                    <td class="val-pos">5.97%</td>
+                                    <td class="val-pos">9.17%</td>
+                                    <td class="val-pos">1.15%</td>
+                                    <td class="val-pos">8.85%</td>
+                                    <td class="val-pos">7.44%</td>
+                                    <td>-</td>
+                                    <td class="total-pl-cell">41.18%</td>
+                                </tr>
+                                <tr>
+                                    <td class="sticky-col">Strategy D</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="val-neg">-2.78%</td>
+                                    <td class="val-pos">9.11%</td>
+                                    <td class="val-neg">-0.68%</td>
+                                    <td class="val-pos">2.43%</td>
+                                    <td class="val-neg">-0.40%</td>
+                                    <td class="val-pos">1.41%</td>
+                                    <td class="val-neg">-1.30%</td>
+                                    <td class="val-pos">1.69%</td>
+                                    <td class="val-pos">6.30%</td>
+                                    <td class="val-neg">-2.64%</td>
+                                    <td class="total-pl-cell">13.14%</td>
+                                </tr>
+                                <tr>
+                                    <td class="sticky-col">Strategy E</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td class="val-pos">3.84%</td>
+                                    <td class="val-pos">12.91%</td>
+                                    <td class="val-pos">5.75%</td>
+                                    <td class="val-pos">2.51%</td>
+                                    <td class="val-pos">13.57%</td>
+                                    <td class="total-pl-cell">38.58%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <style>
+                        .comparison-chart {
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                            gap: 24px;
+                            align-items: flex-end;
+                            height: 380px;
+                            padding: 60px 20px 40px;
+                            background: #f8fafc;
+                            border-radius: 16px;
+                            position: relative;
+                            margin-top: 2rem;
+                        }
+
+                        .bar-container {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: center;
+                            gap: 16px;
+                            height: 100%;
+                            justify-content: flex-end;
+                            position: relative;
+                        }
+
+                        .bar {
+                            width: 100%;
+                            max-width: 50px;
+                            border-radius: 8px 8px 4px 4px;
+                            position: relative;
+                            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                            cursor: pointer;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                        }
+
+                        .bar-value {
+                            position: absolute;
+                            top: -30px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            font-size: 0.85rem;
+                            font-weight: 800;
+                            color: #1e293b;
+                            white-space: nowrap;
+                        }
+
+                        .bar-label {
+                            font-size: 0.8rem;
+                            font-weight: 600;
+                            color: #64748b;
+                            text-align: center;
+                        }
+
+                        .bar-avg {
+                            background: linear-gradient(to top, #10b981, #34d399);
+                            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+                        }
+
+                        .bar-single {
+                            background: linear-gradient(to top, #6366f1, #818cf8);
+                        }
+
+                        .bar:hover {
+                            transform: scaleY(1.05) translateY(-5px);
+                            filter: brightness(1.1);
+                        }
+                    </style>
+
+                    <div style="margin-top: 4rem;">
+                        <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: #1e293b;">📈 Cumulative Growth
+                            Comparison (Net P&L)</h3>
+                        <div class="comparison-chart">
+                            <div class="chart-y-axis">
+                                <span>50%</span>
+                                <span>25%</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-avg" style="height: 61%;">
+                                    <span class="bar-value">30.79%</span>
+                                </div>
+                                <span class="bar-label">Total Avg</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-single" style="height: 50%;">
+                                    <span class="bar-value">25.37%</span>
+                                </div>
+                                <span class="bar-label">Strategy A</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-single" style="height: 42%;">
+                                    <span class="bar-value">21.08%</span>
+                                </div>
+                                <span class="bar-label">Strategy B</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-single" style="height: 82%;">
+                                    <span class="bar-value">41.18%</span>
+                                </div>
+                                <span class="bar-label">Strategy C</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-single" style="height: 26%;">
+                                    <span class="bar-value">13.14%</span>
+                                </div>
+                                <span class="bar-label">Strategy D</span>
+                            </div>
+                            <div class="bar-container">
+                                <div class="bar bar-single" style="height: 77%;">
+                                    <span class="bar-value">38.58%</span>
+                                </div>
+                                <span class="bar-label">Strategy E</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box"
+                        style="margin-top: 2.5rem; background: #fdfcfa; border-left-color: #fbbf24;">
+                        <p style="margin:0; font-size: 0.95rem;"><strong>The Diversification Premium:</strong> While
+                            high-flying single Strategies (like Strategy C) offer massive returns, they often carry
+                            extreme regime
+                            risk. Our <strong>Total Avg</strong> delivery ensures you participate in the upside while
+                            significantly muting the volatility of any single behavioral edge.</p>
+                    </div>
                 </div>
-                <div class="outcome-card">
-                    <span>✔</span>
-                    <p>Reduced drawdown clustering and tail exposure.</p>
+
+
+                <h3>Relation to Institutional Research</h3>
+                <p>This philosophy is consistent with multi-asset risk-parity frameworks used by global hedge funds.
+                    Bringing that mindset into a single-asset domain (Indian index derivatives) is unusual but highly
+                    effective: instead of holding bonds vs. equities, we hold behavioral edges whose distributions
+                    interact
+                    favorably.</p>
+
+                <h3>Outcome: Tail Stability & Survivability</h3>
+                <p>Most retail algo offerings exhibit return concentration—they make money in good periods but give it
+                    back
+                    violently during regime shifts. Our architecture is specifically designed to reduce such fragility
+                    by
+                    creating offsetting return streams.</p>
+
+                <div class="outcome-grid">
+                    <div class="outcome-card">
+                        <span>✔</span>
+                        <p>Smoother equity curve and lower realized volatility.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <span>✔</span>
+                        <p>Reduced drawdown clustering and tail exposure.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <span>✔</span>
+                        <p>Protection against single-regime alpha decay.</p>
+                    </div>
+                    <div class="outcome-card">
+                        <span>✔</span>
+                        <p>Increased survivability under rare "Black Swan" shocks.</p>
+                    </div>
                 </div>
-                <div class="outcome-card">
-                    <span>✔</span>
-                    <p>Protection against single-regime alpha decay.</p>
+
+                <p>In conclusion, architectural diversification is the only "free lunch" in trading. By focusing on the
+                    interaction between strategies rather than just individual performance, we build systems that don't
+                    just
+                    survive, but thrive across the full spectrum of market regimes.</p>
+
+                <!-- Responsive Research Discovery Card -->
+                <style>
+                    .research-discovery-card {
+                        margin: 4rem 0;
+                        padding: 2.5rem;
+                        background: linear-gradient(135deg, #0f172a, #1e293b);
+                        border-radius: 20px;
+                        color: white;
+                        display: flex;
+                        align-items: center;
+                        justify-content: space-between;
+                        gap: 30px;
+                        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        transition: transform 0.3s ease;
+                    }
+
+                    .research-discovery-card:hover {
+                        transform: translateY(-5px);
+                    }
+
+                    @media (max-width: 768px) {
+                        .research-discovery-card {
+                            flex-direction: column;
+                            text-align: center;
+                            padding: 2rem 1.5rem;
+                            margin: 2.5rem 0;
+                        }
+
+                        .research-discovery-card button {
+                            width: 100%;
+                        }
+
+                        #researchModal>div {
+                            padding: 2rem !important;
+                            overflow-x: hidden;
+                        }
+
+                        #researchModal .paper-content {
+                            padding: 0 !important;
+                        }
+
+                        #researchModal h2 {
+                            font-size: 1.8rem !important;
+                        }
+
+                        #researchModal .paper-header {
+                            flex-direction: column;
+                            gap: 10px;
+                            align-items: flex-start !important;
+                        }
+                    }
+                </style>
+
+                <div class="research-discovery-card">
+                    <div style="flex: 1;">
+                        <div
+                            style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">
+                            RESEARCH DEEP-DIVE</div>
+                        <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">The Geometry of
+                            Non-Correlation
+                        </h3>
+                        <p style="margin: 0; color: #94a3b8; font-size: 1rem;">Why strategy orthogonality prevails over
+                            parameter optimization in long-term survivability.</p>
+                    </div>
+                    <button onclick="toggleResearchModal(true)"
+                        style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read
+                        Research Paper →</button>
                 </div>
-                <div class="outcome-card">
-                    <span>✔</span>
-                    <p>Increased survivability under rare "Black Swan" shocks.</p>
+
+                <!-- Research Modal Overlay (Responsive) -->
+                <div id="researchModal"
+                    style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+                    <div
+                        style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+
+                        <button onclick="toggleResearchModal(false)"
+                            style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                        <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                            <div class="paper-header"
+                                style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                                <div
+                                    style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">
+                                    Megaserve Research • Vol. 12</div>
+                                <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-VAR-2026-04</div>
+                            </div>
+
+                            <h2
+                                style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">
+                                Orthogonality vs Optimization</h2>
+                            <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">A mathematical proof
+                                showing
+                                why covariance management is the only robust source of alpha in non-stationary markets.
+                            </p>
+
+                            <div style="margin-bottom: 3.5rem;">
+                                <h3
+                                    style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">
+                                    I. The Optimization Trap</h3>
+                                <p style="line-height: 1.9; color: #334155;">Most traders focus on maximizing the Sharp
+                                    Ratio of a single parameter set. In a Gaussian world, this works. In the fat-tailed
+                                    reality of F&O markets, optimization leads to 'Curve Fitting'—the system becomes a
+                                    perfect mirror of the past and a brittle failure in the future.</p>
+
+                                <div
+                                    style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                                    <div
+                                        style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">
+                                        💡</div>
+                                    <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional
+                                        outperformance is not found in superior prediction, but in superior
+                                        architectural
+                                        resilience and deterministic execution."</p>
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 3.5rem;">
+                                <h3
+                                    style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">
+                                    II. Covariance Matrix Stabilization</h3>
+                                <p style="line-height: 1.9; color: #334155;">The secret to consistent returns is not in
+                                    the
+                                    Return (R) but in the Covariance (Σ). By selecting strategies with negative
+                                    correlation
+                                    in their failure modes, we create a portfolio where Σ is minimized even as ΣR
+                                    increases.
+                                    This is the only way to generate 'Robust Alpha' that doesn't disappear when a single
+                                    market regime ends.</p>
+                            </div>
+
+                            <div style="margin-bottom: 3.5rem;">
+                                <h3
+                                    style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">
+                                    III. The Orthogonality Proof</h3>
+                                <p style="line-height: 1.9; color: #334155;">Using <strong>Principal Component Analysis
+                                        (PCA)</strong>, we can demonstrate that 85% of institutional-grade performance
+                                    is driven by the first two orthogonal components. Diversification across these
+                                    components ensures that a 'Black Swan' event in one regime (e.g., a volatility
+                                    spike) is naturally hedged by the gamma exposure of another, preserving capital for
+                                    the recovery.</p>
+                            </div>
+
+                            <div style="margin-bottom: 3.5rem;">
+                                <h3
+                                    style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">
+                                    Institutional Perspective: IV. Regime Invariance</h3>
+                                <p style="line-height: 1.9; color: #334155;">A truly diversified stack is 'Regime
+                                    Invariant'.
+                                    It doesn't care if the market is trending or ranging. By maintaining exposure to
+                                    multiple
+                                    behavioral edges, the portfolio participates in every opportunity while capping the
+                                    downside
+                                    risk of any single mistake.</p>
+                            </div>
+
+                            <div
+                                style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                                <h4
+                                    style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">
+                                    Architectural Protocol</h4>
+                                <div style="display: grid; gap: 20px;">
+                                    <div style="display: flex; gap: 20px;">
+                                        <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                        <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;">
+                                            <strong>The
+                                                Primary Mandate:</strong> Diversification is not about having many
+                                            strategies; it
+                                            is about having strategies that fail at different times. Redundancy is
+                                            waste;
+                                            orthogonality is wealth.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <script>
+                    function toggleResearchModal(show) {
+                        const modal = document.getElementById('researchModal');
+                        const body = document.body;
+                        if (show) {
+                            modal.style.display = 'flex';
+                            setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                            body.style.overflow = 'hidden';
+                        } else {
+                            modal.style.opacity = '0';
+                            setTimeout(() => { modal.style.display = 'none'; }, 300);
+                            body.style.overflow = 'auto';
+                        }
+                    }
+                    window.onclick = function (event) {
+                        const modal = document.getElementById('researchModal');
+                        if (event.target == modal) { toggleResearchModal(false); }
+                    }
+                </script>
             </div>
-
-            <p>In conclusion, architectural diversification is the only "free lunch" in trading. By focusing on the
-                interaction between strategies rather than just individual performance, we build systems that don't just
-                survive, but thrive across the full spectrum of market regimes.</p>
         </div>
-    </div>
 </body>
 
 </html>

@@ -1,0 +1,438 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Megaserve Risk Framework: Engineering Survival Before Returns</title>
+    <meta name="description"
+        content="Our definitive guide to risk management. Why we prioritize loss control, drawdown constraints, and Black Swan protection over raw returns." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+            --color-text-main: #1e293b;
+            --color-text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-main);
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 4rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border-top: 6px solid var(--color-primary);
+        }
+
+        .framework-header {
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e2e8f0;
+            text-align: center;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: #f0fdf4;
+            color: #15803d;
+            border: 1px solid #bbf7d0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .framework-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .framework-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            color: var(--color-text-muted);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .blog-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .blog-content h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 4rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-primary);
+            display: inline-block;
+        }
+
+        .blog-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .blog-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .manifesto-box {
+            background: #0f172a;
+            color: white;
+            padding: 3rem;
+            border-radius: 16px;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .manifesto-box::before {
+            content: "CORE PHILOSOPHY";
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            opacity: 0.5;
+            font-weight: 800;
+        }
+
+        .manifesto-quote {
+            font-size: 1.8rem;
+            font-weight: 300;
+            line-height: 1.4;
+            font-style: italic;
+            text-align: center;
+            color: var(--color-primary);
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .framework-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .framework-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .framework-card h3 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            color: #0f172a;
+        }
+
+        .read-more-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        .read-more-link:hover {
+            border-bottom-color: var(--color-primary);
+        }
+
+        .principles-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .principles-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .principles-list li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .math-block {
+            font-family: 'Courier New', monospace;
+            background: #f1f5f9;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+            border-left: 4px solid #3b82f6;
+        }
+
+        @media (max-width: 768px) {
+            .article-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .framework-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .manifesto-quote {
+                font-size: 1.4rem;
+            }
+
+            .blog-content h2 {
+                font-size: 1.6rem;
+                margin-top: 3rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">Megaserve</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="framework-header">
+            <span class="diff-badge">The Megaserve Standard</span>
+            <h1>The Megaserve Risk Framework: Engineering Survival Before Returns</h1>
+            <div class="framework-meta">
+                <span>By The Investment Committee</span>
+                <span>📅 Feb 16, 2026</span>
+                <span>⏱ 12 min read</span>
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <p><strong>This document outlines the core philosophy that governs every algorithmic decision at
+                    Megaserve.</strong></p>
+
+            <p>Our approach is built on a single, non-negotiable premise: <strong>Markets are probabilistic, but
+                    survival must be deterministic.</strong> While we cannot control when returns arrive, we can and
+                must control how much capital is exposed to risk. This asymmetry informs every layer of our technology
+                stack.</p>
+
+            <div class="manifesto-box">
+                <div class="manifesto-quote">
+                    "The long-term outcome of any cyclical financial system depends more on preventing major losses than
+                    on maximizing individual returns."
+                </div>
+            </div>
+
+            <h2>1. The Philosophy: Loss Control</h2>
+            <p>In investing, there are two variables: Returns (which depend on the market) and Losses (which depend on
+                us). We optimize for the variable we can control.</p>
+
+            <ul class="principles-list">
+                <li><span class="check-icon">✓</span> <strong>Loss Asymmetry:</strong> A 50% loss requires a 100% gain
+                    to recover. Avoiding the loss is mathematically superior to chasing the gain.</li>
+                <li><span class="check-icon">✓</span> <strong>Survival First:</strong> You cannot compound capital you
+                    no longer have. Survival is the prerequisite for all future growth.</li>
+                <li><span class="check-icon">✓</span> <strong>Capital Preservation:</strong> Our primary fiduciary duty
+                    is to ensure the capital base remains intact to participate in the next return cycle.</li>
+            </ul>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <span class="card-icon">🛡️</span>
+                    <h3>The Principle</h3>
+                    <p>Why loss control is the only true "Alpha" in the long run.</p>
+                    <a href="blog-loss-control.html" class="read-more-link">Read Research Principle →</a>
+                </div>
+            </div>
+
+            <h2>2. The Mathematics: Understanding Drawdown</h2>
+            <p>Drawdown is the cost of admission to financial markets. Our goal is not to eliminate it (which is
+                impossible) but to constrain it within survivable bounds.</p>
+
+            <div class="math-block">
+                <strong>CALMAR Ratio = Annualized Return / Max Drawdown</strong><br><br>
+                We optimize for CALMAR, not CAGR.
+            </div>
+
+            <p>A strategy that returns 30% with a 60% drawdown is uninvestable. A strategy that returns 15% with a 5%
+                drawdown is world-class. We engineer for the latter.</p>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <span class="card-icon">📉</span>
+                    <h3>The Mathematics</h3>
+                    <p>Why 50% drawdown is mathematically fatal.</p>
+                    <a href="blog-understanding-drawdown.html" class="read-more-link">Read Drawdown Math →</a>
+                </div>
+                <div class="framework-card">
+                    <span class="card-icon">📊</span>
+                    <h3>The Metrics</h3>
+                    <p>Looking beyond VaR to see the hidden risks.</p>
+                    <a href="blog-var.html" class="read-more-link">Read Risk Metrics →</a>
+                </div>
+            </div>
+
+            <h2>3. The Defense: Black Swan & Tail Risk</h2>
+            <p>Standard models assume markets follow a "Normal Distribution" (Bell Curve). History proves markets have
+                "Fat Tails" — extreme events happen far more often than models predict.</p>
+
+            <p>We do not try to predict Black Swans. We <strong>structurally constrain</strong> our systems so that when
+                they inevitably occur, they cannot destroy the portfolio.</p>
+
+            <ul>
+                <li><strong>No Uncapped Leverage:</strong> Absolute hard limits on exposure.</li>
+                <li><strong>Correlation Breakdown Defense:</strong> Assuming all assets fall together during a crash.
+                </li>
+                <li><strong>Intraday Focus:</strong> Reducing overnight exposure to 0 where possible to avoid gap risk.
+                </li>
+            </ul>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <span class="card-icon">🦢</span>
+                    <h3>The Defense</h3>
+                    <p>Designing systems for the unpredictable.</p>
+                    <a href="blog-black-swan-risk.html" class="read-more-link">Read Black Swan Strategy →</a>
+                </div>
+            </div>
+
+            <h2>4. The Operations: Incident Management</h2>
+            <p>Theory is useless without execution. Our operational framework assumes that machines, data feeds, and
+                exchanges will eventually fail.</p>
+
+            <p>We maintain <strong>Deep Operational Visibility</strong>:</p>
+            <ul class="principles-list">
+                <li><span class="check-icon">👁️</span> <strong>Dedicated Terminals:</strong> Real-time visual
+                    confirmation of every order.</li>
+                <li><span class="check-icon">🛑</span> <strong>Kill Switches:</strong> Hard-coded emergency stops if
+                    algorithms deviate from logic.</li>
+                <li><span class="check-icon">👨‍💻</span> <strong>Human-in-the-Loop:</strong> Algorithms execute, but
+                    humans oversee.</li>
+            </ul>
+
+            <div class="framework-grid">
+                <div class="framework-card">
+                    <span class="card-icon">🚨</span>
+                    <h3>The Operations</h3>
+                    <p>How we handle live incidents and failures.</p>
+                    <a href="blog-incident-management.html" class="read-more-link">Read Incident Protocols →</a>
+                </div>
+            </div>
+
+            <h2>Conclusion</h2>
+            <div class="manifesto-box"
+                style="background: #f8fafc; color: #0f172a; border: 2px solid var(--color-primary);">
+                <div class="manifesto-quote" style="color: #0f172a; font-size: 1.4rem;">
+                    "We do not engineer for the best-case scenario. We engineer for survivability in the worst-case
+                    scenario. Because if we survive the worst days, the good days take care of themselves."
+                </div>
+            </div>
+
+            <p>This framework is not just a set of rules; it is the cultural DNA of Megaserve.</p>
+        </div>
+    </div>
+</body>
+
+</html> -->

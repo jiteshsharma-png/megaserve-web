@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Research & Insights Hub - MegaServe</title>
+    <title>Research & Insights Hub - Megaserve</title>
     <meta name="description"
         content="Explore our latest quantitative research, risk management frameworks and technical deep-dives into systematic trading." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -168,8 +168,10 @@
         .insight-meta-wrap {
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.75rem;
             margin-bottom: 0.5rem;
+            flex-wrap: nowrap;
+            white-space: nowrap;
         }
 
         .diff-badge {
@@ -245,47 +247,80 @@
 
         @media (max-width: 768px) {
             .insights-hero h1 {
-                font-size: 2.25rem;
+                font-size: 2rem;
             }
 
+            /* Improved Mobile Card Layout */
             .insight-preview-card {
                 flex-direction: column;
-                align-items: center;
-                text-align: center;
-                padding: 2rem 1.5rem;
+                /* Stack vertically */
+                align-items: flex-start;
+                /* Left align content */
+                text-align: left;
+                /* specific left alignment */
+                padding: 1.5rem;
+                gap: 1rem;
             }
 
             .insight-icon-box {
-                margin-bottom: 1rem;
-                flex: 0 0 80px;
-                height: 80px;
-                font-size: 1.8rem;
+                width: 60px;
+                /* Smaller icon on mobile */
+                height: 60px;
+                flex: 0 0 60px;
+                font-size: 1.5rem;
+                margin-bottom: 0.5rem;
             }
 
             .insight-preview-card .arrow {
-                display: none;
+                display: flex;
+                /* Keep arrow visible but smaller/repositioned if needed */
+                align-self: flex-end;
+                margin-top: -2rem;
+                /* Pull up next to content */
             }
 
             .insight-meta-wrap {
-                justify-content: center;
+                justify-content: flex-start;
+                /* Left align meta */
+                flex-wrap: wrap;
             }
 
             .insight-footer-meta {
-                flex-direction: column;
+                flex-direction: row;
+                /* Keep meta side-by-side if space permits */
                 align-items: center;
-                gap: 0.5rem;
+                gap: 1rem;
+                margin-top: 0.8rem;
+            }
+
+            /* Header adjustments */
+            .nav {
+                flex-direction: row;
+                /* Keep logo and back button side-by-side */
+                justify-content: space-between;
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .back-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container nav">
             <a href="index.html" class="logo">
-                <p>MegaServe</p>
+                <p>Megaserve</p>
             </a>
-            <a href="index.html" class="back-btn">← Back to Insights</a>
+            <a href="index.html" class="back-btn">← Back to Home</a>
         </div>
     </header>
 
@@ -293,7 +328,7 @@
         <section class="insights-hero">
             <div class="container">
                 <h1>Research & Insights Hub</h1>
-                <p>Advanced quantitative frameworks, risk systems, and technical deep-dives from the MegaServe Research
+                <p>Advanced quantitative frameworks, risk systems, and technical deep-dives from the Megaserve Research
                     Team.</p>
             </div>
         </section>
@@ -301,6 +336,107 @@
         <section class="insights-grid">
             <div class="container">
                 <div class="grid-2-new">
+                    <!-- Card: Psychology of Discretion (NEW) -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-discretion-psychology.html')">
+                        <div class="insight-icon-box" style="background: #fff1f2; border-color: #fecdd3;">🧠</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #fee2e2; color: #dc2626;">Psychology</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">TRADING
+                                    MINDSET</span>
+                            </div>
+                            <h3>Discretion in Algorithmic Trading: The Psychology of Intervention</h3>
+                            <p>Exploring the psychological pitfalls of manual intervention, the urge to book profits
+                                prematurely, and why a single discretionary decision makes the whole approach manual.
+                            </p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Feb 22, 2026</span>
+                                <span>⏱ 10 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+                    <!-- Card: All Algos Have Phases -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-algo-phases.html')">
+                        <div class="insight-icon-box" style="background: #f5f3ff; border-color: #ddd6fe;">🔄</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #ede9fe; color: #6d28d9;">PSYCHOLOGY</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">ALGORITHMIC TRADING PSYCHOLOGY</span>
+                            </div>
+                            <h3>Algorithmic Trading Returns Are Mean-Reverting</h3>
+                            <p>A comprehensive research perspective covering how algo returns are mean-reverting across
+                                phasic behavior, performance clustering, short & medium-term cycles, and why risk
+                                management is the only controllable variable.</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Feb 22, 2026</span>
+                                <span>⏱ 25 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+                    <!-- Card: Risk Framework (FEATURED) -->
+                    <!-- <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-risk-framework.html')">
+                        <div class="insight-icon-box"
+                            style="background: #f1f5f9; border-color: #e2e8f0; color: #334155;">🛡️</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge"
+                                    style="background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1;">CORE
+                                    PHILOSOPHY</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">THE MEGASERVE
+                                    STANDARD</span>
+                            </div>
+                            <h3>The Megaserve Risk Framework</h3>
+                            <p><strong>Engineering Survival Before Returns.</strong> Our definitive guide to Loss
+                                Control, Drawdown Constraints, Black Swan Protection, and Incident Management.</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Feb 16, 2026</span>
+                                <span>⏱ 12 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div> -->
+                    <!-- Card: Loss Control (NEW) -->
+                    <!-- <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-loss-control.html')">
+                        <div class="insight-icon-box" style="background: #fef2f2; border-color: #fecaca;">🛡️</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge" style="background: #fee2e2; color: #b91c1c;">Expert</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">RISK
+                                    MANAGEMENT</span>
+                            </div>
+                            <h3>Loss Control Principle: The Single Controllable Variable</h3>
+                            <p>Research on why loss magnitude is the only fully controllable variable in investing.
+                                Understanding loss asymmetry...</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Feb 16, 2026</span>
+                                <span>⏱ 7 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div> -->
+                    <!-- Card: Combined Risk & Loss (ADDED) -->
+                    <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-risk-and-loss-control.html')">
+                        <div class="insight-icon-box" style="background: #f1f5f9; border-color: #e2e8f0;">🧭</div>
+                        <div style="flex: 1;">
+                            <div class="insight-meta-wrap">
+                                <span class="diff-badge"
+                                    style="background: #e2e8f0; color: #1e293b; border: 1px solid #cbd5e1;">FEATURE</span>
+                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">RISK
+                                    FRAMEWORK</span>
+                            </div>
+                            <h3>The Megaserve Risk Framework — Loss Control Principle</h3>
+                            <p>A combined research note prioritising survival and showing how loss magnitude becomes the
+                                central, controllable variable for resilient strategy design.</p>
+                            <div class="insight-footer-meta">
+                                <span>📅 Feb 16, 2026</span>
+                                <span>⏱ 18 min read</span>
+                            </div>
+                        </div>
+                        <div class="arrow">→</div>
+                    </div>
+
                     <!-- Card: Incident Management (NEW) -->
                     <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-incident-management.html')">
                         <div class="insight-icon-box" style="background: #fef2f2; border-color: #fee2e2;">🚨</div>
@@ -537,25 +673,7 @@
                         <div class="arrow">→</div>
                     </div>
 
-                    <!-- Card: Mean Reversion Algorithms -->
-                    <div class="insight-preview-card"
-                        onclick="openBlogArticle(7, 'blog-mean-reversion-algorithms.html')">
-                        <div class="insight-icon-box" style="background: #dbeafe; border-color: #0284c7;">📊</div>
-                        <div style="flex: 1;">
-                            <div class="insight-meta-wrap">
-                                <span class="diff-badge" style="background: #0284c7; color: #fff;">Research</span>
-                                <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 600;">STRATEGY</span>
-                            </div>
-                            <h3>Mean Reversion Algorithms: Research-Oriented Perspective</h3>
-                            <p>Understanding mean reversion theory, market cycles, why losses precede profits, risk
-                                management, and portfolio construction...</p>
-                            <div class="insight-footer-meta">
-                                <span>📅 Jan 23, 2026</span>
-                                <span>⏱ 10 min read</span>
-                            </div>
-                        </div>
-                        <div class="arrow">→</div>
-                    </div>
+                    <!-- Mean Reversion card removed -->
 
                     <!-- Card: Understanding Drawdown -->
                     <div class="insight-preview-card" onclick="openBlogArticle(8, 'blog-understanding-drawdown.html')">
@@ -602,7 +720,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 MegaServe Technologies. All rights reserved.</p>
+            <p>&copy; 2025 Megaserve Technologies. All rights reserved.</p>
         </div>
     </footer>
 

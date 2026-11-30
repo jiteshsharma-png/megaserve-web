@@ -4,22 +4,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Megaserve - Premier Algorithmic Trading Platform</title>
+  <title>Megaserve - NSE-Approved Algorithms</title>
   <meta name="description"
-    content="Accelerate wealth creation with Megaserve's in-house AI-powered algorithmic strategies. Join 500+ traders managing ₹700Cr+ with proprietary automated trading solutions." />
+    content="Empower your portfolio with India's most rigorously backtested research algorithms, validated by 3+ years of audited live performance." />
   <meta name="keywords"
     content="algorithmic trading, algo trading, automated trading, AI trading, Indian stock market, NSE, options trading" />
 
-  <meta property="og:title" content="Megaserve - Premier Algorithmic Trading Platform" />
+  <meta property="og:title" content="Megaserve - NSE-Approved Algorithms" />
   <meta property="og:description"
-    content="Accelerate wealth creation with Megaserve's in-house AI-powered algorithmic strategies." />
+    content="Empower your portfolio with India's most rigorously backtested research algorithms, validated by 3+ years of audited live performance." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  <meta property="og:url" content="https://megaserve.tech/" />
+  <meta property="og:site_name" content="Megaserve Technologies" />
+  <!-- Primary OG Image (1200x630) for desktop sharing -->
+  <meta property="og:image" content="https://megaserve.tech/og-image.jpeg?v=20260519-1" />
+  <meta property="og:image:url" content="https://megaserve.tech/og-image.jpeg?v=20260519-1" />
+  <meta property="og:image:secure_url" content="https://megaserve.tech/og-image.jpeg?v=20260519-1" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Megaserve Technologies NSE-approved algorithmic trading systems preview" />
+  <!-- Mobile OG Image (if available) for better mobile preview rendering -->
+  <!-- Uncomment when you have a mobile-optimized image (1080x1080 or 600x600)
+  <meta property="og:image" content="https://megaserve.tech/og-image-mobile.jpeg" />
+  <meta property="og:image:width" content="1080" />
+  <meta property="og:image:height" content="1080" />
+  -->
+  <link rel="image_src" href="https://megaserve.tech/og-image.jpeg?v=20260519-1" />
+  <link rel="canonical" href="https://megaserve.tech/" />
+
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Megaserve - Premier Algorithmic Trading Platform" />
+  <meta name="twitter:title" content="Megaserve - NSE-Approved Algorithms" />
   <meta name="twitter:description"
-    content="Accelerate wealth creation with Megaserve's in-house AI-powered algorithmic strategies." />
+    content="Empower your portfolio with India's most rigorously backtested research algorithms, validated by 3+ years of audited live performance." />
+  <meta name="twitter:url" content="https://megaserve.tech/" />
+  <meta name="twitter:image" content="https://megaserve.tech/og-image.jpeg?v=20260519-1" />
+  <meta name="twitter:image:alt" content="Megaserve Technologies NSE-approved algorithmic trading systems preview" />
+
+  <!-- Mobile-specific optimizations -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#122556" />
+
+  <link rel="icon" href="logo.jpeg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="logo.jpeg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -714,6 +744,10 @@
 
     /* MOBILE ALGO FIX */
     @media (max-width: 991px) {
+      .main-algo-card {
+        display: none;
+      }
+
       .algo-detail {
         display: none !important;
       }
@@ -2924,6 +2958,7 @@
     }
 
     .blog-image-wrap {
+      position: relative;
       margin: 3rem 0;
       text-align: center;
     }
@@ -3098,6 +3133,33 @@
       color: rgba(230, 238, 248, 0.85);
       text-align: left;
       margin-bottom: 1.25rem;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
     @keyframes slideInRight {
@@ -3302,9 +3364,13 @@
       /* Sticks during scroll */
     }
 
+    .onboarding-card-mobile {
+      display: none;
+    }
+
     .onboarding-card .mockup {
       width: 100%;
-      height: 200px;
+      height: 240px;
       border-radius: 12px;
       background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.1));
       display: flex;
@@ -3330,11 +3396,20 @@
         grid-template-columns: 1fr;
       }
 
-      .onboarding-card {
+      .onboarding-grid>.onboarding-card {
+        display: none;
+      }
+
+      .onboarding-card-mobile {
+        display: flex;
         margin-bottom: 1rem;
         position: static;
         top: auto;
-        min-height: 220px;
+        min-height: 260px;
+      }
+
+      .step-detail {
+        display: none !important;
       }
 
       .step {
@@ -3405,16 +3480,16 @@
         line-height: 1.3;
       }
 
-      .onboarding-card {
-        min-height: 180px;
+      .onboarding-card-mobile {
+        min-height: 240px;
         padding: 1rem;
       }
 
-      .onboarding-card .mockup {
-        height: 160px;
+      .onboarding-card-mobile .mockup {
+        height: 220px;
       }
 
-      .onboarding-card .mockup .graph {
+      .onboarding-card-mobile .mockup .graph {
         height: 50%;
       }
 
@@ -3542,9 +3617,16 @@
         transform: none !important;
       }
 
+      .main-algo-card {
+        padding: 1.5rem 1rem !important;
+        margin: 1.5rem auto !important;
+        box-shadow: var(--shadow-md) !important;
+        border-radius: 0.75rem !important;
+      }
+
       .main-algo-card:hover {
         border-color: var(--color-border) !important;
-        box-shadow: 0 8px 24px rgba(18, 45, 86, 0.15) !important;
+        box-shadow: var(--shadow-md) !important;
       }
 
       .btn-contact:hover {
@@ -3659,6 +3741,22 @@
         color: inherit !important;
       }
     }
+
+    .illustrative-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.65rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 20;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      font-weight: 600;
+      pointer-events: none;
+    }
   </style>
 </head>
 
@@ -3706,12 +3804,14 @@
       <div class="hero-content">
         <div class="hero-badge">
           <span>📈</span>
-          <span>400+ Active Users</span>
+          <span>500+ Active Users</span>
         </div>
 
-        <h1>Accelerate wealth creation with NSE-Approved Algorithms</h1>
+        <h1>Empower your portfolio with Research-Backed Strategies</h1>
 
-        <p>Leverage our proprietary algorithms to generate alpha & maximize ROI</p>
+        <p>Leverage our data-driven research to build robust portfolios</p>
+        <p style="font-size: clamp(0.85rem, 2vw, 1rem); opacity: 0.8; margin-top: -1.5rem;">Algorithms deployed through
+          SEBI-registered brokers using NSE-approved algorithmic execution frameworks.</p>
 
         <div class="hero-buttons">
           <button type="button" class="btn btn-primary" onclick="scrollToSection('algorithms')">
@@ -3724,16 +3824,16 @@
 
         <div class="hero-stats">
           <div class="stat-card">
-            <div class="stat-value">₹700Cr+</div>
-            <div class="stat-label"> Assets Managed</div>
+            <div class="stat-value">₹1,400 Cr+</div>
+            <div class="stat-label"> Capital Traded on our Strategies</div>
           </div>
           <div class="stat-card">
             <div class="stat-value">1 Lakh+</div>
             <div class="stat-label">Lots Traded Daily</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">Audited</div>
-            <div class="stat-label">Proven track record for 3+ years</div>
+            <div class="stat-value">3+ Years</div>
+            <div class="stat-label">Audited Proven Track Record</div>
           </div>
         </div>
       </div>
@@ -3846,21 +3946,25 @@
               transition: all 0.3s ease;
             }
 
-            .dl-col-box:hover .dl-main-svg {
+            .dl-col-box:hover .dl-main-svg,
+            .dl-col-box.active-layer .dl-main-svg {
               transform: scale(1.15) rotate(5deg);
               filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.2));
             }
 
-            .dl-col-box.foundation:hover .dl-main-svg {
+            .dl-col-box.foundation:hover .dl-main-svg,
+            .dl-col-box.foundation.active-layer .dl-main-svg {
               filter: drop-shadow(0 6px 16px rgba(45, 212, 191, 0.4));
             }
 
-            .dl-col-box.accelerator:hover .dl-main-svg {
+            .dl-col-box.accelerator:hover .dl-main-svg,
+            .dl-col-box.accelerator.active-layer .dl-main-svg {
               filter: drop-shadow(0 6px 16px rgba(251, 191, 36, 0.4));
               transform: scale(1.15) rotate(-5deg);
             }
 
-            .dl-col-box.wealth:hover .dl-main-svg {
+            .dl-col-box.wealth:hover .dl-main-svg,
+            .dl-col-box.wealth.active-layer .dl-main-svg {
               filter: drop-shadow(0 6px 16px rgba(18, 45, 86, 0.3));
             }
 
@@ -3964,7 +4068,8 @@
               transition: all 0.3s ease;
             }
 
-            .bridge-card-badge:hover {
+            .bridge-card-badge:hover,
+            .bridge-card-badge.active-layer {
               transform: scale(1.05);
               border-color: #2dd4bf;
               box-shadow: 0 12px 32px rgba(45, 212, 191, 0.2);
@@ -4103,7 +4208,7 @@
                 position: static !important;
                 left: auto !important;
                 top: auto !important;
-                transform: none !important;
+                transform: rotate(90deg) !important;
                 width: 50px !important;
                 height: 50px !important;
                 margin: 1rem 0 !important;
@@ -4195,13 +4300,33 @@
             }
 
             @media (max-width: 900px) {
-              .onboarding-card {
+              .onboarding-grid>.onboarding-card {
                 display: none !important;
               }
 
-              .step-detail.active {
-                display: block !important;
+              .onboarding-card-mobile {
+                display: flex !important;
               }
+
+              .step-detail.active {
+                display: none !important;
+              }
+            }
+
+            .illustrative-tag {
+              position: absolute;
+              top: 12px;
+              right: 12px;
+              background: rgba(0, 0, 0, 0.65);
+              color: rgba(255, 255, 255, 0.9);
+              font-size: 0.65rem;
+              padding: 4px 8px;
+              border-radius: 4px;
+              z-index: 20;
+              letter-spacing: 0.5px;
+              backdrop-filter: blur(4px);
+              font-weight: 600;
+              pointer-events: none;
             }
           </style>
 
@@ -4218,7 +4343,7 @@
               <div class="dl-body-txt">
                 <ul class="dl-item-list">
                   <li>Your Existing Long-term Investments</li>
-                  <li>Mutual Funds, Stocks, SGBs, Silverbees, etc.</li>
+                  <li>Mutual Funds (Equity/Arbitrage)</li>
                   <li>Long-term historical returns 11-15% p.a.</li>
                   <li>Exchange-approved (NSE, BSE, MCX) pledging provides 70-90% interest-free margin for algorithmic
                     trading</li>
@@ -4260,7 +4385,7 @@
             <!-- Layer 2 -->
             <div class="dl-col-box accelerator">
               <div class="dl-hdr-split">
-                <h4>LAYER 2:<br>The Accelerator-Our Algorithms</h4>
+                <h4>LAYER 2:<br>Broker-Executed Research Strategies</h4>
                 <div class="dl-main-svg"
                   style="font-size: 3.5rem; display: flex; align-items: center; justify-content: center;">
                   ⚡
@@ -4272,7 +4397,7 @@
                     <div class="dl-item-icon">
                       <span style="font-size: 1.25rem;">⚡</span>
                     </div>
-                    <span><strong>Megaserve Boost</strong> - Intraday Algo Trading</span>
+                    <span><strong>Megaserve Research</strong> - Intraday Strategies</span>
                   </li>
                   <li class="with-icon">
                     <div class="dl-item-icon">
@@ -4340,7 +4465,7 @@
                 </div>
                 <ul class="dl-item-list">
                   <li style="font-weight:700;">Enjoy original portfolio growth (11-15% p.a.!)</li>
-                  <li style="font-weight:700;">ADD Algo profits on top! Money works TWICE</li>
+                  <li style="font-weight:700;">Deploy research-backed strategies on your pledged margin</li>
                   <p class="layer-footer-text"
                     style="margin-top: auto; padding-top: 1rem; text-align: center; border-top: 1px solid #f1f5f9; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; color: #000; letter-spacing: 0.5px;">
                   <h3 style="margin: 0 auto; text-align: center;">Capital Efficiency Maximized!</h3>
@@ -4352,268 +4477,18 @@
         </div>
 
         <div class="simulation-section-wrap"
-          style="background: #f8fafc; padding: 2.5rem 1.75rem; border-radius: 1rem; border: 1px solid #e2e8f0; margin-top: 3rem;">
-          <h4 style="margin-bottom: 2rem; color: #0f172a; font-weight: 800; font-size: 1.5rem; text-align: center;">
-            10-Year Compounding Simulation (₹1 Cr Start)
+          style="background: #f8fafc; padding: 2.5rem 1.75rem; border-radius: 1rem; border: 1px solid #e2e8f0; margin-top: 3rem; text-align: center;">
+          <h4 style="margin-bottom: 1.5rem; color: #0f172a; font-weight: 800; font-size: 1.5rem;">
+            Educational: Margin Pledging & Strategy Execution
           </h4>
-
-          <style>
-            .sim-desktop-table {
-              width: 100%;
-              border-collapse: separate;
-              border-spacing: 0 8px;
-              display: table;
-            }
-
-            .sim-desktop-table th {
-              padding: 1rem;
-              text-align: center;
-              color: #334155;
-              font-size: 0.85rem;
-              text-transform: uppercase;
-              letter-spacing: 0.5px;
-              font-weight: 700;
-            }
-
-            .sim-desktop-table th:last-child {
-              text-align: right;
-            }
-
-            .sim-desktop-table td {
-              padding: 1.25rem 1rem;
-              background: white;
-              border-top: 1px solid #f1f5f9;
-              border-bottom: 1px solid #f1f5f9;
-              text-align: center;
-            }
-
-            .sim-desktop-table td:first-child {
-              border-left: 1px solid #f1f5f9;
-              border-radius: 8px 0 0 8px;
-            }
-
-            .sim-desktop-table td:last-child {
-              border-right: 1px solid #f1f5f9;
-              border-radius: 0 8px 8px 0;
-              text-align: right;
-            }
-
-            .sim-desktop-table tr.highlight-boost td {
-              background: #f0fdfa;
-              border-color: #ccfbf1;
-              color: #2dd4bf;
-            }
-
-            .sim-desktop-table tr.highlight-boost td:first-child {
-              border-left: 4px solid #2dd4bf;
-              color: #2dd4bf;
-            }
-
-            .sim-mobile-cards {
-              display: none;
-              flex-direction: column;
-              gap: 1rem;
-            }
-
-            .sim-card {
-              background: white;
-              padding: 1rem;
-              border-radius: 12px;
-              border: 1px solid #e2e8f0;
-              box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-            }
-
-            .sim-card.highlight {
-              border: 2px solid #2dd4bf;
-              border-left: 4px solid #2dd4bf;
-              background: #f0fdfa;
-              z-index: 2;
-            }
-
-            @media (max-width: 768px) {
-              .sim-card.highlight {
-                background: #f0fdfa;
-                border-left: 4px solid #2dd4bf;
-              }
-            }
-
-            .sim-card-header {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              margin-bottom: 1rem;
-              padding-bottom: 0.75rem;
-              border-bottom: 1px solid #f1f5f9;
-            }
-
-            .sim-card-cagr {
-              font-size: 1.2rem;
-              font-weight: 900;
-              color: #0f172a;
-            }
-
-            .sim-card-row {
-              display: flex;
-              justify-content: space-between;
-              font-size: 0.9rem;
-              margin-bottom: 0.5rem;
-            }
-
-            .sim-card-label {
-              color: #334155;
-              font-weight: 800;
-              text-transform: uppercase;
-              font-size: 0.75rem;
-              letter-spacing: 0.5px;
-            }
-
-            .sim-card-val {
-              color: #0f172a;
-              font-weight: 600;
-            }
-
-            .sim-card-total {
-              margin-top: 0.5rem;
-              padding-top: 0.75rem;
-              border-top: 1px dashed #e2e8f0;
-              font-size: 1rem;
-              font-weight: 800;
-              color: #2dd4bf;
-              text-align: right;
-            }
-
-            @media (max-width: 768px) {
-              .sim-desktop-table {
-                display: none;
-              }
-
-              .sim-mobile-cards {
-                display: flex;
-              }
-
-              .sim-card.highlight {
-                background: #f0fdfa !important;
-                border-left: 4px solid #2dd4bf !important;
-              }
-
-              .mobile-hidden-btn {
-                display: none !important;
-              }
-            }
-          </style>
-
-          <!-- Desktop View -->
-          <table class="sim-desktop-table">
-            <thead>
-              <tr>
-                <th>MF Component</th>
-                <th>Algo Component</th>
-                <th>CAGR</th>
-                <th>Final Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-
-                <td>12%</td>
-                <td style="color: #334155;">—</td>
-                <td style="font-weight: 800;">12%</td>
-                <td style="font-weight: 800; color: #0f172a;">₹3.11 Cr</td>
-              </tr>
-              <tr class="highlight-boost">
-
-                <td>12%</td>
-                <td style="font-weight: 600;">+10%*</td>
-                <td style="font-weight: 800; color: #0f172a;">22%</td>
-                <td style="font-weight: 900; color: #2dd4bf; font-size: 1.1rem;">₹7.30 Cr</td>
-              </tr>
-              <tr class="highlight-boost">
-
-                <td>12%</td>
-                <td style="font-weight: 600;">+12%*</td>
-                <td style="font-weight: 800; color: #0f172a;">24%</td>
-                <td style="font-weight: 900; color: #2dd4bf; font-size: 1.1rem;">₹8.59 Cr</td>
-              </tr>
-              <tr class="highlight-boost">
-
-                <td>12%</td>
-                <td style="font-weight: 600;">+14%*</td>
-                <td style="font-weight: 800; color: #0f172a;">26%</td>
-                <td style="font-weight: 900; color: #2dd4bf; font-size: 1.1rem;">₹10.09 Cr</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <!-- Mobile Cards View -->
-          <div class="sim-mobile-cards">
-            <div class="sim-card">
-              <div class="sim-card-header">
-                <span class="sim-card-label">Baseline</span>
-                <span class="sim-card-cagr">12% CAGR</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">MF Component:</span>
-                <span class="sim-card-val">12%</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">Algo Boost:</span>
-                <span class="sim-card-val">—</span>
-              </div>
-              <div class="sim-card-total">₹3.11 Cr</div>
-            </div>
-
-            <div class="sim-card highlight">
-              <div class="sim-card-header">
-                <span class="sim-card-label" style="color: #2dd4bf;">MEGASERVE BOOST</span>
-                <span class="sim-card-cagr">22% CAGR</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">MF Component:</span>
-                <span class="sim-card-val">12%</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">Algo Boost:</span>
-                <span class="sim-card-val">10%*</span>
-              </div>
-              <div class="sim-card-total">₹7.30 Cr</div>
-            </div>
-
-            <div class="sim-card highlight">
-              <div class="sim-card-header">
-                <span class="sim-card-label" style="color: #2dd4bf;">MEGASERVE BOOST</span>
-                <span class="sim-card-cagr">24% CAGR</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">MF Component:</span>
-                <span class="sim-card-val">12%</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">Algo Boost:</span>
-                <span class="sim-card-val">12%*</span>
-              </div>
-              <div class="sim-card-total">₹8.59 Cr</div>
-            </div>
-
-            <div class="sim-card highlight">
-              <div class="sim-card-header">
-                <span class="sim-card-label" style="color: #2dd4bf;">MEGASERVE BOOST</span>
-                <span class="sim-card-cagr">26% CAGR</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">MF Component:</span>
-                <span class="sim-card-val">12%</span>
-              </div>
-              <div class="sim-card-row">
-                <span class="sim-card-label">Algo Boost:</span>
-                <span class="sim-card-val">14%*</span>
-              </div>
-              <div class="sim-card-total" style="color: #2dd4bf;">₹10.09 Cr</div>
-            </div>
-          </div>
-
-          <p style="font-size: 0.8rem; color: #334155; margin-top: 1.5rem; line-height: 1.5; text-align: center;">
-            90:10 MF:Cash margin for intraday algos & 50:40:10 MF:SGB+Gilt:Cash margin for overnight algos • Algo
-            returns taxed at your slab
+          <p style="color: #334155; font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+            By pledging existing long-term investments <strong>(like Mutual Funds, SGBs, or Gilts)</strong>, investors can obtain margin
+            from their broker to deploy our research-backed algorithmic strategies. This structure allows for capital
+            efficiency, as the underlying investments continue to be held while the algorithmic strategies run on the
+            collateral margin provided by the broker & exchange.
+            <br><br>
+            <strong>Note:</strong> All execution is handled directly by your SEBI-registered broker with your explicit
+            consent. Megaserve acts solely as a research and technology provider and does not manage or execute trades.
           </p>
         </div>
 
@@ -4627,28 +4502,22 @@
           line-height: 1.5;
           color: #c0392b;
         ">
-          * ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
-            returns.</strong>
+          * ⚠ <strong>Options trading involves substantial risk. Market conditions can change rapidly, and you may
+            lose part or all of your invested capital. </br>Megaserve provides algorithmic strategy and research
+            technology & support only. All brokerage, trade execution, account operations, and regulatory obligations
+            are handled directly by the subscriber's SEBI-registered broker.</strong>
         </div>
       </div>
 
       <div class="card excellence-card" style="margin-top: 3rem; margin-bottom: 3rem;">
         <div class="excellence-grid">
           <div>
-            <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--color-primary);">
-              Algo Design Excellence
-            </h3>
-            <p style="margin-bottom: 1rem;">
-
-              We specialize in development of proprietary algorithms that leverage the power of data engineering &
-              machine learning to optimize trades, minimize risks, and maximize returns.
-
-
-            </p>
-            <p>
-              Our research & technology combine institution-grade infrastructure with user-friendly interfaces, ensuring
-              that both novice and experienced traders can harness the power of our automated trading strategies.
-            </p>
+            <h3 style="font-size: 2rem; margin-bottom: 1rem; color: var(--color-primary);">Algo Design Excellence</h3>
+            <p style="margin-bottom: 1rem;">We specialize in development of proprietary algorithms that leverage the
+              power of data engineering & machine learning to optimize trades, minimize risks, and maximize returns.</p>
+            <p>Our research & technology combine institution-grade infrastructure with user-friendly interfaces,
+              ensuring that both novice and experienced traders can harness the power of our automated trading
+              strategies.</p>
           </div>
 
           <div class="stat-grid">
@@ -4674,8 +4543,8 @@
         </div>
       </div>
 
-      <div class="main-algo-card">
-        <h3 style="margin-bottom:1.5rem; font-weight:700; color:var(--color-primary);">Our Algorithm Suite</h3>
+      <h2 class="section-title" style="margin-top: 5rem; margin-bottom: 2rem;">Our Algorithm Suite</h2>
+      <div class="main-algo-card" style="margin-top: 0;">
         <div class="algo-container">
           <div class="algo-list" id="algoList"></div>
           <div class="algo-detail" id="algoDetail"></div>
@@ -4756,15 +4625,16 @@
           </a>
 
           <div class="highlights">
-            <p>✔ IIM Indore (MBA)</p>
+            <p>✔ IIM Indore (BA & MBA - IPM)</p>
             <p>✔ CFA Charterholder</p>
-            <p>✔ Research & Development Leadership</p>
+            <p>✔ R&D and Quantitative Strategy Head</p>
           </div>
           <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
           <div class="contact-info">
-            <p>An IIM Indore alumnus and CFA Charterholder, Govinda leads in-house Research & Development at
-              Megaserve.</p>
-            <p>He oversees the creation of all proprietary trading models from conception to deployment.</p>
+            <p>An IIM Indore alumnus and CFA Charterholder, Govinda leads R&D at Megaserve, architecting our core
+              trading
+              models. He also oversees the Jodhpur office, ensuring technical excellence and localized infrastructure
+              stability.</p>
           </div>
         </div>
 
@@ -4796,9 +4666,9 @@
           </div>
           <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
           <div class="contact-info">
-            <p>With over 20 years of market excellence running prop-trading desks, Parmmeshvar drives growth
-              leadership.</p>
-            <p>His extensive background ensures robust market strategies and sustained performance.</p>
+            <p>With over 20 years of market excellence running prop-trading desks with over 1,000 traders Parmmeshvar
+              drives growth leadership. His extensive background ensures robust market strategies and sustained
+              performance.</p>
           </div>
         </div>
         <!-- Rohit Dangayach -->
@@ -4863,8 +4733,8 @@
           <div class="contact-info">
             <p>An IIM Indore graduate with expertise in Quant Strategy, Vivek leads Operations & Proprietary Tech
               Excellence.</p>
-            <p>He manages the robust infrastructure that powers our internally developed algorithmic trading systems.
-            </p>
+            <p>He manages the robust infrastructure, operational risk management & tech implementation that powers our
+              internally developed algorithmic trading systems.</p>
           </div>
         </div>
 
@@ -4880,6 +4750,25 @@
         <div class="onboarding-steps">
           <h2 class="section-title">Get started with Megaserve</h2>
           <p class="section-subtitle">Minimum Margin: ₹1 cr</p>
+
+          <div class="onboarding-card onboarding-card-mobile">
+            <div class="mockup">
+              <div id="mockupContentMobile"
+                style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative;">
+                <div style="width:100%; height:100%; position:relative; overflow:hidden; border-radius:12px;">
+                  <img src="images/step1.png" style="width:100%; height:100%; object-fit:cover;">
+                  <div class="illustrative-tag">*For illustrative purposes only</div>
+                  <div
+                    style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;">
+                    <button class="btn btn-primary" onclick="scrollToSection('contact')"
+                      style="width:fit-content; background:#2dd4bf; color:#0f172a; font-weight:800; padding: 0.6rem 1.2rem; font-size: 0.85rem; border-radius:6px; box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);">
+                      Schedule Call Now
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div class="step active" onclick="updateOnboardingStep(0)">
             <div class="step-number">1</div>
@@ -4914,16 +4803,16 @@
                 style="width:90%; padding: 1rem; border: 1px solid rgba(155, 234, 219, 0.3); border-radius: 8px; background: rgba(0,0,0,0.2); margin: 0 auto;">
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.8rem;">
                   <span>Collateral Value</span>
-                  <span style="color:#9beadb;">₹1.20 Cr</span>
+                  <span style="color:#9beadb;">₹12.0 Cr</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.8rem;">
                   <span>Haircut (20%)</span>
-                  <span style="color: #f87171;">-₹24 L</span>
+                  <span style="color: #f87171;">-₹2.4 Cr</span>
                 </div>
                 <div style="height:2px; background:rgba(255,255,255,0.1); margin:0.5rem 0;"></div>
                 <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1rem;">
                   <span>Total Margin</span>
-                  <span style="color:#2dd4bf;">₹96 L</span>
+                  <span style="color:#2dd4bf;">₹9.6 Cr</span>
                 </div>
               </div>
             </div>
@@ -4986,7 +4875,7 @@
                 -->
 
                 <!-- Button (Matches screenshot) -->
-                <button class="btn btn-primary mobile-hidden-btn" onclick="window.location.href='#contact'"
+                <button class="btn btn-primary mobile-hidden-btn" onclick="scrollToSection('contact')"
                   style="width:100%; margin: 1.5rem 0; background: #2dd4bf; color: #0f172a; font-weight: 800; border:none; padding: 1rem;">
                   Book a free call
                 </button>
@@ -5013,7 +4902,9 @@
             </div>
           </div>
           <div class="onboarding-cta">
-            <button class="btn btn-primary">Book a free call</button>
+            <button class="btn btn-primary" onclick="scrollToSection('contact')">
+              Book a free call
+            </button>
           </div>
         </div>
 
@@ -5021,11 +4912,17 @@
           <div class="mockup" id="onboardingMockup">
             <div id="mockupContent"
               style="width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; position:relative;">
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Your
-                Portfolio</div>
-              <div style="position:absolute; top:40px; left:18px; color:#9beadb; font-size:1.8rem; font-weight:800;">
-                ₹2.24 Cr</div>
-              <div class="graph" style="margin-top:70px;"></div>
+              <div style="width:100%; height:100%; position:relative; overflow:hidden; border-radius:12px;">
+                <img src="images/step1.png" style="width:100%; height:100%; object-fit:cover;">
+                <div class="illustrative-tag">*For illustrative purposes only</div>
+                <div
+                  style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;">
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')"
+                    style="width:fit-content; background:#2dd4bf; color:#0f172a; font-weight:800; padding: 0.6rem 1.2rem; font-size: 0.85rem; border-radius:6px; box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);">
+                    Schedule Call Now
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -5046,6 +4943,27 @@
       </div>
 
       <div class="grid-2-new" style="margin-top: 3rem;">
+        <!-- Card: Psychology of Discretion (NEW) -->
+        <div class="insight-preview-card" onclick="openBlogArticle(0, 'blog-discretion-psychology.html')">
+          <div class="insight-icon-box" style="background: #fff1f2; border-color: #fecdd3;">🧠</div>
+          <div style="flex: 1;">
+            <div class="insight-meta-wrap">
+              <span class="diff-badge" style="background: #fee2e2; color: #dc2626;">Psychology</span>
+              <span style="font-size: 0.85rem; color: #334155; font-weight: 600;">TRADING MINDSET</span>
+            </div>
+            <h3 style="margin: 0; color: var(--color-primary); font-size: 1.6rem; letter-spacing: -0.02em;">Discretion
+              in Algorithmic Trading: The Psychology of Intervention</h3>
+            <p style="margin: 0.5rem 0 0; font-size: 1rem; color: #334155; line-height: 1.5;">
+              Exploring the psychological pitfalls of manual intervention and the urge to book profits prematurely.
+            </p>
+            <div class="insight-footer-meta">
+              <span>📅 Feb 22, 2026</span>
+              <span>⏱ 10 min read</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+        </div>
+
         <!-- Card: Diversified Stack -->
         <div class="insight-preview-card" onclick="openBlogArticle(6, 'blog-diversified-stack.html')">
           <div class="insight-icon-box" style="background: #ecfeff; border-color: #a5f3fc;">
@@ -5116,7 +5034,7 @@
         </div>
 
         <!-- Card: Parameter Invariance -->
-        <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-parameter-invariance.html')">
+        <!-- <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-parameter-invariance.html')">
           <div class="insight-icon-box" style="background: #fdf2f8; border-color: #fbcfe8;">
             🧩
           </div>
@@ -5136,7 +5054,7 @@
             </div>
           </div>
           <div class="arrow">→</div>
-        </div>
+        </div> -->
       </div>
 
       <div style="margin-top: 3rem; display: flex; justify-content: center;">
@@ -5188,7 +5106,9 @@
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
               Yes, all our algorithms are <strong style="color: #0f172a;">fully automated</strong>. Once configured,
               they execute trades automatically based on
-              real-time monitoring of predefined rules, risk parameters & ML-insights.
+              real-time monitoring of predefined rules, risk parameters & ML-insights. </br>
+              Clients remain the sole principals of all trades executed in their brokerage accounts and may disable
+              strategy execution at any time through their broker integration.
             </p>
           </div>
         </div>
@@ -5202,8 +5122,7 @@
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
               You can <strong style="color: #0f172a;">observe trades in real-time</strong> and monitor periodic
               performance through P&L reports on your demat
-              account login. We have experienced that users who do not monitor make significantly better returns and
-              hence, <strong style="color: #0f172a;">strongly encourage tracking less than once in 3-6 months</strong>.
+              account login. As a self-directed platform, we encourage clients to regularly monitor their positions.
             </p>
           </div>
         </div>
@@ -5232,12 +5151,13 @@
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
               We are a <strong style="color: #0f172a;">risk-first firm enabled by technology</strong>. We invest heavily
               for enabling parallel, multiple layers
-              of risk management. These include <strong style="color: #0f172a;">real-time monitoring &
-                predictions</strong> of predefined risk-limits in position
-              sizing, leg stoploss, strategy stoploss & user stoploss. <br>
-              We manage risk with <strong style="color: #0f172a;">sub‑100ms exit monitoring, >99.99% uptime</strong>,
+              of risk management.These include predefined risk-limits in position sizing, predefined leg stoploss,
+              predefined strategy stoploss & predefined user stoploss.
+             <br> Our integration & tooling with brokers' risk-management software & server infrastructure enables <strong
+                style="color: #0f172a;">sub‑100ms exit monitoring, >99.99%
+                uptime</strong>,
               and <strong style="color: #0f172a;">three parallel services</strong> that
-              continuously monitor and trigger exits.
+              continuously monitor and trigger exits executed timely by your broker.
             </p>
           </div>
         </div>
@@ -5272,8 +5192,9 @@
                 style="color: #0f172a;">mean-reverting</strong>, and will take minimum of a year to
               deliver results. A year enables us to take over <strong style="color: #0f172a;">10,000 strategy
                 trades</strong> which ensures results start tending
-              towards our long term averages. <strong style="color: #0f172a;">12 months is the minimum mental
-                lock-in</strong> we expect our clients to stick to.
+              towards our long term averages. <strong style="color: #0f172a;">A long-term perspective of 12+
+                months</strong> is recommended to experience full
+              cycle of mean-reverting algo returns.
             </p>
           </div>
         </div>
@@ -5285,16 +5206,18 @@
           </div>
           <div class="accordion-content">
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              <strong style="color: #0f172a;">Disclaimer: Trading in derivatives involves substantial risk of
-                loss</strong>, including the possibility of losing
-              more than the initial capital.
+              <strong style="color: #0f172a;">Disclaimer: Megaserve provides algorithmic strategy and execution
+                technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services,
+                trade execution, account operations, and regulatory obligations are handled by the client’s
+                SEBI-registered broker.</strong>
 
               <br>
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Our live, <strong style="color: #0f172a;">audited track record since June 2022</strong> demonstrates
+              Certain proprietary trading desk's <strong style="color: #0f172a;">audited track record since June
+                2022</strong> demonstrates
               consistent & double-digit% alpha generation for every algorithm, and in every rolling 12-month period
               (pre-tax). This performance represents pure alpha, over and above underlying market returns & existing
-              long term investments in <strong style="color: #0f172a;">mutual funds/stocks/SGBs/Silverbees</strong> etc.
+              long term investments in <strong style="color: #0f172a;">Mutual Funds (Equity/Arbitrage)</strong> etc.
               <br><br>
               <strong style="color: #0f172a;">Please note:</strong><br>
               • <strong style="color: #0f172a;">Historical track record</strong> does not indicate or predict future
@@ -5302,7 +5225,8 @@
               • <strong style="color: #0f172a;">Returns can be negative</strong> in abnormal market conditions like Jane
               Street activity &
               market manipulation.<br>
-              • <strong style="color: #0f172a;">Mental lock-in of 12 months</strong> is required to experience full
+              • <strong style="color: #0f172a;">A long-term perspective of 12+ months</strong> is recommended to
+              experience full
               cycle of mean-reverting algo returns.<br>
               • <strong style="color: #0f172a;">Actual returns vary</strong> depending on broker infrastructure, market
               regime, algorithm deployed, capital
@@ -5358,7 +5282,8 @@
             regimes.
             ​<br><br> ​
             <strong style="color: #0f172a;">5. Designed for large single‑client capital</strong> <br>
-            <strong style="color: #0f172a;">Intra- and Inter-Algorithms design, RMS and execution architecture</strong>
+            <strong style="color: #0f172a;">Intra- and Inter-Algorithms design, RMS (technology enabled low latency
+              risk-management system) and execution architecture</strong>
             are explicitly designed to comfortably
             handle <strong style="color: #0f172a;">25 cr+</strong> from a single client, addressing <strong
               style="color: #0f172a;">slippage, liquidity, and capacity constraints</strong> that many
@@ -5370,13 +5295,12 @@
               style="color: #0f172a;">stays consistent as capital scales</strong>.
             ​<br><br>
             <strong style="color: #0f172a;">6. Skin in the game: we are our largest clients</strong> <br>
-            We are also our <strong style="color: #0f172a;">largest client</strong>, which means <strong
-              style="color: #0f172a;">every strategy, risk rule, and infrastructure change</strong> is always
-            tested first on our own capital before being offered to our clients. When the algorithms run, <strong
-              style="color: #0f172a;">orders are
-              fired in parallel</strong> in both our proprietary account and client accounts, ensuring <strong
-              style="color: #0f172a;">identical execution quality
-              and alignment of interests</strong>.
+            We are our <strong style="color: #0f172a;">largest clients and consumer</strong> for each of our in-house
+            algorithm. However, for retail clients, <strong style="color: #0f172a;">clients independently subscribe to
+              strategies</strong> and execute
+            on their own accounts via broker-approved algo platforms. <strong style="color: #0f172a;">Megaserve provides
+              the algorithm logic,
+              while the broker handles all execution with your explicit per-trade consent.</strong>
             </p>
           </div>
         </div>
@@ -5422,7 +5346,9 @@
                 <tr style="background: var(--color-muted);">
                   <td
                     style="padding: 0.75rem; border: 1px solid var(--color-border); color: #334155; font-weight: 500;">
-                    Equity</td>
+                    Mutual Funds
+                    (Equity/Arbitrage)
+                  </td>
                   <td
                     style="padding: 0.75rem; border: 1px solid var(--color-border); color: #334155; font-weight: 500;">
                     ~90%</td>
@@ -5529,8 +5455,8 @@
           </div>
           <div class="accordion-content">
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              There is no onboarding or setup fee. Megaserve operates on a transparent fee structure aligned with
-              performance.
+              There is no onboarding or setup fee. Megaserve operates on a transparent, fixed subscription fee structure
+              shared during onboarding.
             </p>
           </div>
         </div>
@@ -5557,7 +5483,8 @@
           </div>
           <div class="accordion-content">
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Yes. All market-linked investments carry risk. While Megaserve uses advanced risk management and
+              Yes. All market-linked investments carry risk. While brokers with Megaserver uses advanced risk management
+              and
               data-driven strategies, losses are possible due to market volatility or unforeseen events. Usual drawdown
               for almost all strategies is 10-12% while black swan risk and major spikes can carry upto 20-30% risk.
             </p>
@@ -5572,10 +5499,10 @@
           </div>
           <div class="accordion-content">
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Megaserve designs strategies in accordance with applicable regulations and these strategies have been
-              approved by exchange under registered strategies of the brokers that Megaserve is integrated with. Clients
-              trade through these regulated broker accounts using their approved algorithms and respective Algo IDs and
-              retain full control over their capital.
+              Megaserve provides algorithmic strategy and execution technology integrated with SEBI-registered brokers.
+              Strategies are deployed through broker-approved and exchange-compliant algorithmic trading infrastructure
+              using respective Algo IDs in accordance with applicable exchange and regulatory guidelines.
+              Clients trade through their own regulated broker accounts and retain full control over their capital.
             </p>
           </div>
         </div>
@@ -5632,7 +5559,8 @@
           <div class="accordion-content">
             <p style="color: #334155; line-height: 1.8; font-weight: 500;">
               Yes. Once activated, strategies execute trades automatically based on predefined algorithms without manual
-              intervention.
+              intervention. Clients remain the sole principals of all trades executed in their brokerage accounts and
+              may disable strategy execution at any time through their broker integration.
             </p>
           </div>
         </div>
@@ -5803,10 +5731,8 @@
             <div class="accordion-icon">▼</div>
           </div>
           <div class="accordion-content">
-            <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              We offer onboarding support, strategy and psychology guidance, and technical assistance through email /
-              whatsapp and direct communication channels.
-            </p>
+            We offer onboarding support, strategy and psychology guidance, and technical assistance through email /
+            whatsapp and direct communication channels.
           </div>
         </div>
 
@@ -5846,10 +5772,9 @@
             <div class="accordion-icon">▼</div>
           </div>
           <div class="accordion-content">
-            <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Clients are solely responsible for reporting and paying applicable taxes on trading profits as per their
-              local tax laws.
-            </p>
+            Clients are solely responsible for reporting and paying applicable taxes on trading profits as per their
+            applicable tax laws.
+
           </div>
         </div>
 
@@ -5859,10 +5784,7 @@
             <div class="accordion-icon">▼</div>
           </div>
           <div class="accordion-content">
-            <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Megaserve provides technology-driven trading strategies and does not provide personalized investment
-              advice unless explicitly stated.
-            </p>
+            Megaserve provides technology-driven trading strategies and does not provide personalized investment advice.
           </div>
         </div>
 
@@ -5892,14 +5814,12 @@
             <div class="accordion-icon">▼</div>
           </div>
           <div class="accordion-content">
-            <p style="color: #334155; line-height: 1.8; font-weight: 500;">
-              Megaserve is suitable for traders and investors who prefer systematic, disciplined, and data-driven
-              trading over emotional or discretionary decision-making with Demat asset base of over 1Cr and that should
-              be a smaller part of your overall net worth. Ideally one should subscribe if they are comfortable losing
-              10% of margin committed, in case of drawdowns and more in case of black swan events which can happen once
-              in 5-10 years (actually happens once in 10-15 years, but lets expect and be prepared for the worst,
-              assuming that can happen once you start).
-            </p>
+            Megaserve is suitable for traders and investors who prefer systematic, disciplined, and data-driven trading
+            over emotional or discretionary decision-making with Demat asset base of over 1Cr and that should be a
+            smaller part of your overall net worth. Ideally one should subscribe if they are comfortable losing 10% of
+            margin committed, in case of drawdowns and more in case of black swan events which can happen once in 5-10
+            years (actually happens once in 10-15 years, but lets expect and be prepared for the worst, assuming that
+            can happen once you start).
           </div>
         </div>
       </div>
@@ -5952,16 +5872,16 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
+
         <div>
-          <div class="logo" style="margin-bottom: 4rem; cursor: default;">
+          <div class="logo" style="margin-bottom: 1.5rem; cursor: default;">
             <div class="logo-icon">
               <img src="logo.jpeg" alt="">
+
             </div>
             <span class="title" style="color: var(--color-primary);">Megaserve</span>
           </div>
-          <p>
-            India's premier algorithmic trading platform, empowering traders with AI-driven strategies.
-          </p>
+          <p>India's most rigorously backtested algorithms, empowering traders with ML-driven strategies.</p>
           <div class="social-links">
             <a href="https://x.com/" class="social-link" aria-label="Twitter">𝕏</a>
             <a href="https://www.linkedin.com/company/megaserve-technologies/" class="social-link"
@@ -6027,8 +5947,13 @@
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Megaserve. All rights reserved. Trading involves substantial risk and is not suitable for all
-          investors.</p>
+        <p>© 2026 Megaserve. All rights reserved. Megaserve is a technology platform providing algorithmic strategy and
+          execution infrastructure only.
+          Trades are executed through SEBI-registered brokers using exchange-compliant algorithmic trading
+          infrastructure and respective Algo IDs.
+          Megaserve does not act as a broker, custodian, investment advisor, or portfolio manager.
+          All brokerage services, trade execution, account operations, and regulatory obligations remain solely with the
+          client’s broker.</p>
       </div>
     </div>
   </footer>
@@ -6054,8 +5979,8 @@
       </p>
 
       <div class="subscribe-warning">
-        ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
-          returns.</strong>
+        ⚠ <strong>Options trading involves substantial risk and may result in partial or complete loss of invested
+          capital.</strong>
       </div>
 
       <form id="subscribeForm" onsubmit="handleSubscribe(event)" novalidate>
@@ -6101,12 +6026,17 @@
           Service.</p>
 
         <p><strong>2. Nature of Service</strong><br>
-          Megaserve provides fully automated algorithmic trading strategies. All trades are executed automatically
-          without manual intervention.</p>
+          Megaserve is a technology platform providing fully automated algorithmic strategy and execution
+          infrastructure. Trades are executed automatically through client-authorized broker integrations without manual
+          intervention. Megaserve does not hold client funds or act as a broker, custodian, investment advisor, or
+          portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations
+          remain solely with the client’s SEBI-registered broker.</p>
 
         <p><strong>3. No Guarantee of Profits</strong><br>
           <strong>There is no guarantee of profits or returns.</strong> Past performance is not indicative of future
-          results. Trading in securities, derivatives, and options involves substantial risk of loss.
+          results. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker,
+          custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory
+          obligations are handled by the client’s SEBI-registered broker.
         </p>
 
         <p><strong>4. Risk Disclosure</strong><br>
@@ -6123,8 +6053,8 @@
           • Tax obligations on profits</p>
 
         <p><strong>6. Fees & Charges</strong><br>
-          Megaserve charges performance-based fees only on profits generated. No upfront fees are charged for strategy
-          deployment.</p>
+          Megaserve charges a fixed subscription fee for access to our research and technology platforms. We do not
+          charge any performance-based fees on profits.</p>
 
         <p><strong>7. Termination</strong><br>
           Either party may terminate the service with 7 days written notice. All open positions will be squared off at
@@ -6244,25 +6174,25 @@
           'Black Swan': '20-30%'
         }
       },
-      {
-        title: 'ALGO 102',
-        subtitle: 'Intraday Premium Decay Focused ATM+OTM Selling',
-        description: 'Optimizes theta decay by strategically selling ATM and OTM options with high time value.',
-        features: [
-          'Premium decay optimization',
-          'Volatility-based strike selection',
-          'Automated profit booking',
-          'Risk-adjusted position sizing',
-          'Trades executed only on options expiry day'
-        ],
-        stats: {
-          'Win Rate': '65-70%',
-          'Reward-to-Risk': '1.1:1',
-          'Margin Required': '₹1cr',
-          'Drawdown': '8-10%',
-          'Black Swan': '15-25%'
-        }
-      }
+      // {
+      //   title: 'ALGO 102',
+      //   subtitle: 'Intraday Premium Decay Focused ATM+OTM Selling',
+      //   description: 'Optimizes theta decay by strategically selling ATM and OTM options with high time value.',
+      //   features: [
+      //     'Premium decay optimization',
+      //     'Volatility-based strike selection',
+      //     'Automated profit booking',
+      //     'Risk-adjusted position sizing',
+      //     'Trades executed only on options expiry day'
+      //   ],
+      //   stats: {
+      //     'Win Rate': '65-70%',
+      //     'Reward-to-Risk': '1.1:1',
+      //     'Margin Required': '₹1cr',
+      //     'Drawdown': '8-10%',
+      //     'Black Swan': '15-25%'
+      //   }
+      // }
     ];
 
 
@@ -6303,6 +6233,7 @@
 
             <div class="blog-image-wrap">
               <img src="var_normal_dist.png" alt="Normal distribution with VaR at 95%">
+<div class="illustrative-tag">*For illustrative purposes only</div>
               <p class="blog-image-caption">Image 1: Normal distribution showing Value at Risk at 95% confidence level</p>
             </div>
 
@@ -6328,6 +6259,7 @@
 
             <div class="blog-image-wrap">
               <img src="portfolio_metrics.png" alt="Portfolio metrics visualization">
+<div class="illustrative-tag">*For illustrative purposes only</div>
               <p class="blog-image-caption">Image 2: Stylized Portfolio & Risk Metrics Visualization</p>
             </div>
 
@@ -6461,6 +6393,7 @@
             <h3>Key Risk Management Techniques</h3>
             <div class="blog-image-wrap">
               <img src="risk_techniques.png" alt="Key Risk Management Techniques Diagram">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
             
             <h4>1. Diversification</h4>
@@ -6480,6 +6413,7 @@
 
             <div class="blog-image-wrap">
               <img src="risk_workflow.png" alt="Stop-Loss and Take-Profit Workflow Flowchart">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
 
             <h3>Identifying & Evaluating Trading Risks</h3>
@@ -6499,6 +6433,7 @@
             <h3>Avoiding Common Trading Risks</h3>
             <div class="blog-image-wrap">
               <img src="risk_avoid.png" alt="How to Avoid Common Trading Risk Infographic">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
             <ul>
               <li>✔ <strong>Educate yourself</strong> about trading and market mechanics.</li>
@@ -6610,6 +6545,19 @@
         <table class="algo-table">${statsHTML}</table>
 
         <div style="
+          background: rgba(241, 196, 15, 0.1);
+          border-left: 4px solid #f1c40f;
+          padding: 0.75rem 1rem;
+          margin-top: 1.5rem;
+          border-radius: 6px;
+          font-size: 0.92rem;
+          line-height: 1.5;
+          color: #b78a00;
+        ">
+          Based on realised P&L on proprietary accounts after all costs since continuous live deployment of over 12 months with uninterrupted runs (zero manual interventions).
+        </div>
+
+        <div style="
           background: rgba(231, 76, 60, 0.08);
           border-left: 4px solid #e74c3c;
           padding: 0.75rem 1rem;
@@ -6619,7 +6567,8 @@
           line-height: 1.5;
           color: #c0392b;
         ">
-          ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future returns.</strong> 
+          ⚠ <strong>Options trading involves substantial risk and may result in partial or complete loss of invested
+            capital.</strong>
         </div>
 
         ${removeButton ? '' : `
@@ -6657,6 +6606,7 @@
       `;
 
       detail.classList.add('active');
+      detail.scrollTop = 0;
     }
 
     function toggleAlgo(header) {
@@ -6859,6 +6809,15 @@
         const toast = document.getElementById('toast');
         document.getElementById('toastTitle').textContent = 'Validation Error';
         document.getElementById('toastDescription').textContent = 'Please enter your email address.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+        return;
+      }
+
+      if (!email.includes('@')) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = 'Invalid Email';
+        document.getElementById('toastDescription').textContent = 'Please enter a valid email address (must contain @).';
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 3000);
         return;
@@ -7220,6 +7179,7 @@
       const stepDetails = document.querySelectorAll('.step-detail');
       const mockup = document.getElementById('onboardingMockup');
       const content = document.getElementById('mockupContent');
+      const contentTargets = [content, document.getElementById('mockupContentMobile')].filter(Boolean);
 
       // Update steps active state
       steps.forEach((step, i) => {
@@ -7227,83 +7187,113 @@
         else step.classList.remove('active');
       });
 
-      // Update step details visibility (only one open at a time)
-      stepDetails.forEach((detail, i) => {
-        if (i === index) detail.classList.add('active');
-        else detail.classList.remove('active');
+      const mobileMockup = document.querySelector('.onboarding-card-mobile');
+      const activeStep = steps[index];
+      if (mobileMockup && activeStep && window.innerWidth <= 900) {
+        activeStep.insertAdjacentElement('afterend', mobileMockup);
+      }
+
+      // Keep mobile and desktop on the same mockup-image experience.
+      stepDetails.forEach((detail) => {
+        detail.classList.remove('active');
       });
 
       // Update mockup visual
-      content.style.opacity = '0';
-      content.style.transform = 'translateY(10px)';
+      contentTargets.forEach(target => {
+        target.style.opacity = '0';
+        target.style.transform = 'translateY(10px)';
+      });
 
       setTimeout(() => {
         let newContent = '';
         switch (index) {
           case 0:
             newContent = `
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Voice Consultation</div>
-              <div style="text-align:center; padding: 2rem;">
-                <div style="font-size:3rem; margin-bottom:1rem;">📞</div>
-                <div style="color:#9beadb; font-size:1.2rem; font-weight:800;">Expert Consultation</div>
-                <div style="font-size:0.8rem; opacity:0.7; margin-top:0.5rem;">Connecting you with Megaserve experts</div>
+              <div style="width:100%; height:100%; position:relative; overflow:hidden; border-radius:12px;">
+                <img src="images/step1.png" style="width:100%; height:100%; object-fit:cover;">
+<div class="illustrative-tag">*For illustrative purposes only</div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;">
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')" style="width:fit-content; background:#2dd4bf; color:#0f172a; font-weight:800; padding: 0.6rem 1.2rem; font-size: 0.85rem; border-radius:6px; box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);">
+                    Schedule Call Now
+                  </button>
+                </div>
               </div>`;
             break;
           case 1:
             newContent = `
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Margin Analysis</div>
-              <div style="width:80%; padding: 1rem; border: 1px solid rgba(155, 234, 219, 0.3); border-radius: 8px; background: rgba(0,0,0,0.2);">
-                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.8rem;">
-                  <span>Collateral Value</span>
-                  <span style="color:#9beadb;">₹1.20 Cr</span>
-                </div>
-                <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem; font-size:0.8rem;">
-                  <span>Haircut (20%)</span>
-                  <span style="color: #f87171;">-₹24 L</span>
-                </div>
-                <div style="height:2px; background:rgba(255,255,255,0.1); margin:0.5rem 0;"></div>
-                <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1rem;">
-                  <span>Total Margin</span>
-                  <span style="color:#2dd4bf;">₹96 L</span>
+              <div style="width:100%; height:100%; position:relative; overflow:hidden; border-radius:12px;">
+                <img src="images/step2.png" style="width:100%; height:100%; object-fit:cover;">
+<div class="illustrative-tag">*For illustrative purposes only</div>
+                <div style="position:absolute; inset:0; background:rgba(10, 20, 30, 0.8); backdrop-filter:blur(20px); display:flex; align-items:center; justify-content:center; padding:1rem;">
+                  <div style="width:90%; background:rgba(255,255,255,0.08); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.15); border-radius:12px; padding:1.25rem; color:#fff; box-shadow: 0 8px 32px rgba(0,0,0,0.5);">
+                    <div style="font-size:0.75rem; opacity:0.8; margin-bottom:1rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#2dd4bf;">Margin Analysis</div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; font-size:0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                      <span style="font-weight:500; opacity:0.9;">Collateral Value</span>
+                      <span style="color:#fff; font-weight:800;">₹12.0 Cr</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.75rem; font-size:0.9rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem;">
+                      <span style="font-weight:500; opacity:0.9;">Haircut (20%)</span>
+                      <span style="color:#f87171; font-weight:800;">-₹2.4 Cr</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:1.15rem; font-weight:900; margin-top:1rem;">
+                      <span style="color:#2dd4bf;">Total Margin</span>
+                      <span style="color:#2dd4bf;">₹9.6 Cr</span>
+                    </div>
+                  </div>
                 </div>
               </div>`;
             break;
           case 2:
             newContent = `
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Secure Pledge</div>
-              <div style="text-align:center;">
-                <div style="font-size:3.5rem; margin-bottom:0.5rem;">🛡️</div>
-                <div style="font-size:0.9rem; font-weight:700;">NSDL/CDSL Verification</div>
-                <div style="margin-top:1rem; display:flex; gap:5px; justify-content:center;">
-                  <div style="width:10px; height:10px; border-radius:50%; background:#2dd4bf; animation: pulse 1.5s infinite;"></div>
-                  <div style="width:10px; height:10px; border-radius:50%; background:#2dd4bf; animation: pulse 1.5s infinite 0.2s;"></div>
-                  <div style="width:10px; height:10px; border-radius:50%; background:#2dd4bf; animation: pulse 1.5s infinite 0.4s;"></div>
+              <div style="width:100%; height:100%; background:#0f172a; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:12px; border: 1px solid #334155; position:relative;">
+<div class="illustrative-tag">*For illustrative purposes only</div>
+                <div style="width:80px; height:80px; background:#2dd4bf22; border:2px solid #2dd4bf; border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:1rem; position:relative;">
+                  <span style="font-size:3rem;">🛡️</span>
+                  <div style="position:absolute; inset:-10px; border:2px dashed #2dd4bf44; border-radius:50%; animation: spin 15s linear infinite;"></div>
                 </div>
+                <div style="font-size:1.1rem; font-weight:800; color:#fff;">NSDL VERIFIED</div>
+                <div style="font-size:0.8rem; color:#2dd4bf; margin-top:0.5rem; letter-spacing:2px; font-weight:700;">SECURE PLEDGE ACTIVE</div>
               </div>`;
             break;
           case 3:
             newContent = `
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Live Alpha Terminal</div>
-              <div style="width:90%; height:60%; display:flex; flex-direction:column; gap:8px;">
-                <div style="height:5px; width:40%; background:rgba(45, 212, 191, 0.4); border-radius:10px;"></div>
-                <div style="height:2px; width:100%; background:rgba(255,255,255,0.1);"></div>
-                <div style="font-family:monospace; font-size:0.6rem; color:#2dd4bf;">
-                  > Executing Strat_X [NSE:NIFTY]<br>
-                  > Order Filled @ 24,150.30<br>
-                  > P&L: +₹42,500.00
+              <div style="width:100%; height:100%; background:#05141c; border-radius:12px; padding:1.5rem; font-family:monospace; display:flex; flex-direction:column; overflow:hidden; border: 1px solid #334155; position:relative;">
+<div class="illustrative-tag">*For illustrative purposes only</div>
+                <div style="display:flex; gap:10px; margin-bottom:1rem;">
+                  <div style="width:8px; height:8px; border-radius:50%; background:#ff5f56;"></div>
+                  <div style="width:8px; height:8px; border-radius:50%; background:#ffbd2e;"></div>
+                  <div style="width:8px; height:8px; border-radius:50%; background:#27c93f;"></div>
                 </div>
-                <div class="graph" style="height:40px; margin-top:auto;"></div>
+                <div style="flex:1; color:#2dd4bf; font-size:0.75rem; line-height:1.6;">
+                  <span style="color:#64748b;">[SYSTEM]</span> Initiating Strat_X...<br>
+                  <span style="color:#64748b;">[NSE]</span> Connection established.<br>
+                  <span style="color:#64748b;">[EXE]</span> BUY NIFTY 24150 CE @ 42.50<br>
+                  <span style="color:#fff; font-weight:bold;">> P&L: +₹42,500.00 <span style="color:#27c93f;">(LIVE)</span></span>
+                </div>
+                <div style="height:35%; margin-top:auto; background:linear-gradient(to top, #2dd4bf11, transparent); position:relative;">
+                  <svg width="100%" height="100%" viewBox="0 0 100 20" preserveAspectRatio="none">
+                     <path d="M0 20 L20 15 L40 18 L60 8 L80 12 L100 2" stroke="#2dd4bf" stroke-width="1" fill="none" />
+                  </svg>
+                </div>
               </div>`;
             break;
           default:
             newContent = `
-              <div style="position:absolute; top:14px; left:18px; color:rgba(255,255,255,0.8); font-size:0.9rem;">Your Portfolio</div>
-              <div style="position:absolute; top:40px; left:18px; color:#9beadb; font-size:1.8rem; font-weight:800;">₹2.24 Cr</div>
-              <div class="graph" style="margin-top:70px;"></div>`;
+              <div style="width:100%; height:100%; position:relative; overflow:hidden; border-radius:12px;">
+                <img src="images/step1.png" style="width:100%; height:100%; object-fit:cover;">
+<div class="illustrative-tag">*For illustrative purposes only</div>
+                <div style="position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,0.7), transparent); display:flex; flex-direction:column; justify-content:flex-end; padding:1.25rem;">
+                  <button class="btn btn-primary" onclick="scrollToSection('contact')" style="width:fit-content; background:#2dd4bf; color:#0f172a; font-weight:800; padding: 0.6rem 1.2rem; font-size: 0.85rem; border-radius:6px; box-shadow: 0 4px 12px rgba(45, 212, 191, 0.3);">
+                    Schedule Call Now
+                  </button>
+                </div>
+              </div>`;
         }
-        content.innerHTML = newContent;
-        content.style.opacity = '1';
-        content.style.transform = 'translateY(0)';
+        contentTargets.forEach(target => {
+          target.innerHTML = newContent;
+          target.style.opacity = '1';
+          target.style.transform = 'translateY(0)';
+        });
       }, 150);
     }
 
@@ -7323,28 +7313,63 @@
 
     });
 
-    function openSubscribeModal(algoName = '') {
-      document.getElementById('subscribeAlgoName').textContent = algoName;
-      document.getElementById('subscribeModal').classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
 
-    function closeSubscribeModal() {
-      document.getElementById('subscribeModal').classList.remove('active');
-      document.body.style.overflow = '';
-    }
 
-    function handleSubscribe(event) {
-      event.preventDefault();
+    // Mobile Scroll Hover Effect for Steps
+    document.addEventListener('DOMContentLoaded', function () {
+      // Check if mobile view (using same breakpoint as CSS media queries usually)
+      if (window.innerWidth < 992) {
+        const steps = document.querySelectorAll('.onboarding-steps .step');
+        updateOnboardingStep(0);
 
-      const email = document.getElementById('subscribeEmail').value.trim();
-      if (!email) return;
+        // Use IntersectionObserver to detect which step is in the middle of the viewport
+        const observerOptions = {
+          root: null,
+          // rootMargin defines the active area. '-40% 0px -40% 0px' means the middle 20% of the screen.
+          rootMargin: '-40% 0px -40% 0px',
+          threshold: 0
+        };
 
-      // submit logic here (API / backend)
-      console.log('Subscribed:', email);
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              updateOnboardingStep(Array.from(steps).indexOf(entry.target));
+            }
+          });
+        }, observerOptions);
 
-      closeSubscribeModal();
-    }
+        steps.forEach(step => observer.observe(step));
+
+        // Layers Section Scroll Effect
+        const layerElements = document.querySelectorAll('.dl-col-box, .bridge-card-badge');
+
+        const layerObserverOptions = {
+          root: null,
+          rootMargin: '-30% 0px -30% 0px', // Active in middle 40% of screen
+          threshold: 0
+        };
+
+        const layerObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              // Activate current element
+              entry.target.classList.add('active-layer');
+
+              // Optional: remove from others to focus attention?
+              // For layers, we might want them to stay active or toggle. 
+              // Let's toggle to mimic the "hover" feeling as you scroll past.
+              layerElements.forEach(el => {
+                if (el !== entry.target) {
+                  el.classList.remove('active-layer');
+                }
+              });
+            }
+          });
+        }, layerObserverOptions);
+
+        layerElements.forEach(el => layerObserver.observe(el));
+      }
+    });
 
   </script>
   <!-- Code injected by live-server -->

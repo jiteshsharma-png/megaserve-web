@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Megaserve Risk Framework — Loss Control Principle</title>
+  <meta name="description"
+    content="A combined research note on loss control, drawdown constraints, black swan protection, and operational incident management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box }
+    :root{
+      --color-primary: hsl(172,66%,50%);
+      --color-accent: hsl(45,86%,62%);
+      --bg:#f8fafc;
+      --text:#1e293b;
+      --muted:#64748b;
+    }
+    body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+    .header{background:hsl(222,47%,11%);padding:1rem 0;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,0.08)}
+    .container{max-width:1200px;margin:0 auto;padding:0 2rem}
+    .nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{color:white;font-weight:800;text-decoration:none}
+    .back-btn{background:var(--color-primary);color:#0b1220;padding:.5rem 1.25rem;border-radius:6px;text-decoration:none;font-weight:600}
+    .article-container{max-width:980px;margin:3rem auto;background:white;border-radius:12px;padding:3.5rem;box-shadow:0 20px 40px rgba(0,0,0,0.06);border-top:6px solid var(--color-primary)}
+    .framework-header{margin-bottom:3.5rem;padding-bottom:1.5rem;border-bottom:2px solid #e6eef6;text-align:center}
+    .diff-badge{display:inline-block;padding:.5rem 1.2rem;border-radius:999px;font-weight:700;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;text-transform:uppercase}
+    h1,h2,h3{color:#0f172a}
+    .framework-header h1{font-size:2.6rem;margin:.75rem 0}
+    .framework-meta{display:flex;justify-content:center;gap:1.5rem;color:var(--muted);font-weight:600}
+    .blog-content{font-size:1.05rem;color:#334155}
+    .blog-content h2{font-size:2rem;margin:2.25rem 0 .75rem;padding-bottom:.5rem;border-bottom:2px solid var(--color-primary);display:inline-block}
+    .blog-content h3{font-size:1.5rem;margin:1.25rem 0}
+    .manifesto-box{background:#0f172a;color:white;padding:2.25rem;border-radius:14px;margin:2rem 0;position:relative}
+    .manifesto-box::before{content:'CORE PHILOSOPHY';position:absolute;top:1rem;left:1rem;font-size:.75rem;opacity:.5;font-weight:800}
+    .manifesto-quote{font-size:1.6rem;font-weight:300;font-style:italic;text-align:center;color:var(--color-primary)}
+    .framework-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin:2rem 0}
+    .framework-card{background:#f8fafc;border:1px solid #e6eef6;border-radius:12px;padding:1.25rem}
+    .card-icon{display:block;font-size:2rem;margin-bottom:.5rem}
+    .read-more-link{display:inline-block;margin-top:.5rem;color:var(--color-primary);font-weight:600;text-decoration:none}
+    .principles-list{list-style:none;margin:1.5rem 0;padding:0}
+    .principles-list li{padding:.75rem 0;border-bottom:1px solid #e6eef6}
+    .check-icon{color:var(--color-primary);font-weight:800;margin-right:.5rem}
+    .math-block{font-family:Courier,monospace;background:#f1f5f9;padding:1.25rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid #3b82f6}
+    .highlight-box{background:#f1f5f9;padding:1rem;border-radius:8px;margin:1.5rem 0;border-left:4px solid var(--color-primary)}
+    .key-takeaway{background:#ecfeff;border:2px solid var(--color-primary);border-radius:12px;padding:1rem;margin:1.5rem 0}
+    .graph-container{width:100%;background:#f8fafc;border:1px solid #e6eef6;border-radius:8px;padding:1.5rem;margin:1.5rem 0;text-align:center}
+    @media(max-width:768px){.article-container{padding:1.5rem;margin:1rem;border-radius:8px}.framework-header h1{font-size:1.6rem}}
+  </style>
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html" class="logo">Megaserve</a>
+        <a href="insights.html" class="back-btn">← Back to Hub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="article-container">
+    <div class="framework-header">
+      <span class="diff-badge">Research</span>
+      <h1>The Megaserve Risk Framework — Loss Control Principle</h1>
+      <div class="framework-meta">
+        <span>By The Investment Committee</span>
+        <span>📅 Feb 16, 2026</span>
+        <span>⏱ 18 min read</span>
+      </div>
+    </div>
+
+    <div class="blog-content">
+      <!-- Risk Framework content -->
+      <p><strong>This document outlines the core philosophy that governs every algorithmic decision at
+          Megaserve.</strong></p>
+
+      <p>Our approach is built on a single, non-negotiable premise: <strong>Markets are probabilistic, but
+          survival must be deterministic.</strong> While we cannot control when returns arrive, we can and
+        must control how much capital is exposed to risk. This asymmetry informs every layer of our technology
+        stack.</p>
+
+      <div class="manifesto-box">
+        <div class="manifesto-quote">
+          "The long-term outcome of any cyclical financial system depends more on preventing major losses than
+          on maximizing individual returns."
+        </div>
+      </div>
+
+      <h2>1. The Philosophy: Loss Control</h2>
+      <p>In investing, there are two variables: Returns (which depend on the market) and Losses (which depend on
+        us). We optimize for the variable we can control.</p>
+
+      <ul class="principles-list">
+        <li><span class="check-icon">✓</span> <strong>Loss Asymmetry:</strong> A 50% loss requires a 100% gain
+          to recover. Avoiding the loss is mathematically superior to chasing the gain.</li>
+        <li><span class="check-icon">✓</span> <strong>Survival First:</strong> You cannot compound capital you
+          no longer have. Survival is the prerequisite for all future growth.</li>
+        <li><span class="check-icon">✓</span> <strong>Capital Preservation:</strong> Our primary fiduciary duty
+          is to ensure the capital base remains intact to participate in the next return cycle.</li>
+      </ul>
+
+      <div class="framework-grid">
+        <div class="framework-card">
+          <span class="card-icon">🛡️</span>
+          <h3>The Principle</h3>
+          <p>Why loss control is the only true "Alpha" in the long run.</p>
+          <a href="blog-loss-control.html" class="read-more-link">Read Research Principle →</a>
+        </div>
+      </div>
+
+      <h2>2. The Mathematics: Understanding Drawdown</h2>
+      <p>Drawdown is the cost of admission to financial markets. Our goal is not to eliminate it (which is
+        impossible) but to constrain it within survivable bounds.</p>
+
+      <div class="math-block">
+        <strong>CALMAR Ratio = Annualized Return / Max Drawdown</strong><br><br>
+        We optimise for CALMAR, not CAGR.
+      </div>
+
+      <p>A strategy that returns 30% with a 60% drawdown is uninvestable. A strategy that returns 15% with a 5%
+        drawdown is world-class. We engineer for the latter.</p>
+
+      <div class="framework-grid">
+        <div class="framework-card">
+          <span class="card-icon">📉</span>
+          <h3>The Mathematics</h3>
+          <p>Why 50% drawdown is mathematically fatal.</p>
+          <a href="blog-understanding-drawdown.html" class="read-more-link">Read Drawdown Math →</a>
+        </div>
+        <div class="framework-card">
+          <span class="card-icon">📊</span>
+          <h3>The Metrics</h3>
+          <p>Looking beyond VaR to see the hidden risks.</p>
+          <a href="blog-var.html" class="read-more-link">Read Risk Metrics →</a>
+        </div>
+      </div>
+
+      <h2>3. The Defense: Black Swan & Tail Risk</h2>
+      <p>Standard models assume markets follow a "Normal Distribution" (Bell Curve). History proves markets
+        have "Fat Tails" — extreme events happen far more often than models predict.</p>
+
+      <p>We do not try to predict Black Swans. We <strong>structurally constrain</strong> our systems so that when
+        they inevitably occur, they cannot destroy the portfolio.</p>
+
+      <ul>
+        <li><strong>No Uncapped Leverage:</strong> Absolute hard limits on exposure.</li>
+        <li><strong>Correlation Breakdown Defense:</strong> Assuming all assets fall together during a crash.
+        </li>
+        <li><strong>Intraday Focus:</strong> Reducing overnight exposure to 0 where possible to avoid gap risk.
+        </li>
+      </ul>
+
+      <div class="framework-grid">
+        <div class="framework-card">
+          <span class="card-icon">🦢</span>
+          <h3>The Defense</h3>
+          <p>Designing systems for the unpredictable.</p>
+          <a href="blog-black-swan-risk.html" class="read-more-link">Read Black Swan Strategy →</a>
+        </div>
+      </div>
+
+      <h2>4. The Operations: Incident Management</h2>
+      <p>Theory is useless without execution. Our operational framework assumes that machines, data feeds, and
+        exchanges will eventually fail.</p>
+
+      <p>We maintain <strong>Deep Operational Visibility</strong>:</p>
+      <ul class="principles-list">
+        <li><span class="check-icon">👁️</span> <strong>Dedicated Terminals:</strong> Real-time visual
+          confirmation of every order.</li>
+        <li><span class="check-icon">🛑</span> <strong>Kill Switches:</strong> Hard-coded emergency stops if
+          algorithms deviate from logic.</li>
+        <li><span class="check-icon">👨‍💻</span> <strong>Human-in-the-Loop:</strong> Algorithms execute, but
+          humans oversee.</li>
+      </ul>
+
+      <div class="framework-grid">
+        <div class="framework-card">
+          <span class="card-icon">🚨</span>
+          <h3>The Operations</h3>
+          <p>How we handle live incidents and failures.</p>
+          <a href="blog-incident-management.html" class="read-more-link">Read Incident Protocols →</a>
+        </div>
+      </div>
+
+      <h2>Loss Control: Deep Dive</h2>
+      <div class="highlight-box">
+        <p><strong>Abstract:</strong> While returns are probabilistic and often beyond direct control,
+          loss magnitude varies directly with internal decisions. This asymmetry makes loss control the
+          primary determinant of long-term survival and stability.</p>
+      </div>
+
+      <h3>Introduction: Loss Control as a Controllable Variable</h3>
+      <p>In financial, investment, and algorithmic systems, returns are influenced by external factors such as
+        market conditions, timing, and opportunity availability. However, loss magnitude is directly
+        influenced by internal decisions.</p>
+
+      <div class="math-block">
+        Returns = Partially Controllable<br>
+        Losses = Fully Controllable
+      </div>
+
+      <p>Thus, long-term stability depends primarily on loss control.</p>
+
+      <h3>Capital Preservation Enables Long-Term Participation</h3>
+      <p>Financial systems operate in cycles. Capital must remain intact to benefit from future return phases.</p>
+      <div class="math-block">
+        If Capital Preserved → Future Opportunity = Maintained<br>
+        If Capital Lost → Future Opportunity = Eliminated
+      </div>
+
+      <h3>Loss Asymmetry and Recovery Mathematics</h3>
+      <p>Losses and gains are not symmetric. A percentage loss requires a mathematically larger percentage gain
+        to recover.</p>
+      <ul>
+        <li>10% loss requires 11.1% gain</li>
+        <li>20% loss requires 25% gain</li>
+        <li>50% loss requires 100% gain</li>
+        <li>80% loss requires 400% gain</li>
+      </ul>
+
+      <div class="math-block">
+        RequiredGain = Loss / (1 - Loss)
+      </div>
+
+      <div class="graph-container">
+        <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+          <!-- Axes -->
+          <line x1="60" y1="350" x2="750" y2="350" stroke="#cbd5e1" stroke-width="2" />
+          <line x1="60" y1="350" x2="60" y2="50" stroke="#cbd5e1" stroke-width="2" />
+
+          <!-- Labels -->
+          <text x="760" y="355" fill="#64748b" font-family="sans-serif" font-size="14">Loss %</text>
+          <text x="50" y="40" fill="#64748b" font-family="sans-serif" font-size="14" text-anchor="middle">Required Gain %</text>
+
+          <!-- Tick Marks X -->
+          <text x="130" y="370" fill="#64748b" font-size="12">10%</text>
+          <text x="270" y="370" fill="#64748b" font-size="12">30%</text>
+          <text x="410" y="370" fill="#64748b" font-size="12">50%</text>
+          <text x="550" y="370" fill="#64748b" font-size="12">70%</text>
+
+          <!-- Tick Marks Y -->
+          <text x="40" y="290" fill="#64748b" font-size="12" text-anchor="middle">25%</text>
+          <text x="40" y="230" fill="#64748b" font-size="12" text-anchor="middle">100%</text>
+          <text x="40" y="110" fill="#64748b" font-size="12" text-anchor="middle">400%</text>
+
+          <!-- Curve -->
+          <path d="M 60 350 L 130 343 L 200 335 L 270 325 L 340 310 L 410 290 L 480 260 L 550 210 Q 600 100 620 50" fill="none" stroke="#ef4444" stroke-width="4" />
+
+          <!-- Datapoints -->
+          <circle cx="130" cy="343" r="4" fill="#ef4444" />
+          <circle cx="410" cy="290" r="4" fill="#ef4444" />
+          <text x="420" y="285" fill="#ef4444" font-size="12" font-weight="bold">50% Loss = 100% Gain</text>
+
+          <circle cx="550" cy="210" r="4" fill="#ef4444" />
+          <text x="560" y="205" fill="#ef4444" font-size="12" font-weight="bold">70% Loss = 233% Gain</text>
+
+          <!-- Danger Zone -->
+          <rect x="350" y="50" width="400" height="300" fill="rgba(239, 68, 68, 0.05)" />
+          <text x="500" y="100" fill="#dc2626" font-size="16" font-weight="bold" opacity="0.3">MATHEMATICAL TRAP</text>
+        </svg>
+      </div>
+
+      <h3>Loss Control Stabilizes Performance</h3>
+      <p>Each phase in a return cycle has different characteristics. During low-return phases, loss control
+        prevents capital erosion.</p>
+      <div class="math-block">Capital(t+1) ≥ Capital(t) - SmallControlledLoss</div>
+      <p>This ensures system continuity.</p>
+
+      <h3>Compounding Depends on Loss Avoidance</h3>
+      <p>Large losses disrupt compounding more than large gains help it.</p>
+      <div class="math-block">Capital(t+1) = Capital(t) × (1 + Return - Loss)</div>
+      <p>Long-term growth depends on maintaining compounding continuity.</p>
+
+      <h3>Survival Principle in Cyclical Systems</h3>
+      <p>In cyclical systems, survival through low-return phases is the key requirement.</p>
+      <div class="key-takeaway">Survival → Enables Future Returns</div>
+
+      <h3>Core Research Principle</h3>
+      <p>The long-term outcome of any cyclical financial system depends more on preventing major losses than on
+        maximizing individual returns. Because returns are periodic and uncertain, while losses are immediate
+        and permanent.</p>
+
+      <h2>Conclusion</h2>
+      <p>The magnitude of losses is the most controllable variable in any financial system. While returns depend
+        on external conditions, loss control depends on internal decisions. Preventing major losses preserves
+        capital, maintains stability, and ensures participation in future return phases.</p>
+
+      <p>Source: This article merges the original pages <em>The Megaserve Risk Framework</em> and <em>Loss Control
+          Principle: The Single Controllable Variable</em> into a single research note with full content,
+        images and styles preserved.</p>
+
+        <!-- Discovery Card: Linking to deep-dive research -->
+        
+    
+
+        <!-- Responsive Research Discovery Card -->
+        <style>
+            .research-discovery-card {
+                margin: 4rem 0;
+                padding: 2.5rem;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: transform 0.3s ease;
+            }
+            .research-discovery-card:hover { transform: translateY(-5px); }
+            
+            @media (max-width: 768px) {
+                .research-discovery-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 2rem 1.5rem;
+                    margin: 2.5rem 0;
+                }
+                .research-discovery-card button { width: 100%; }
+                #researchModal > div { padding: 2rem !important; overflow-x: hidden; }
+                #researchModal .paper-content { padding: 0 !important; }
+                #researchModal h2 { font-size: 1.8rem !important; }
+                #researchModal .paper-header { flex-direction: column; gap: 10px; align-items: flex-start !important; }
+            }
+        </style>
+
+        <div class="research-discovery-card">
+            <div style="flex: 1;">
+                <div style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">RESEARCH DEEP-DIVE</div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">The Mathematics of Survival</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 1rem;">Proofs of Fat-Tail Hedging and why Geometric Mean is the path to wealth preservation.</p>
+            </div>
+            <button onclick="toggleResearchModal(true)" style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read Research Paper →</button>
+        </div>
+
+        <!-- Research Modal Overlay (Responsive) -->
+        <div id="researchModal" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+            <div style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                
+                <button onclick="toggleResearchModal(false)" style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <div class="paper-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                        <div style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">Megaserve Research • Vol. 09</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-RSK-2026-05</div>
+                    </div>
+
+                    <h2 style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">The Mathematics of Survival: Fat-Tail Hedging & Geometric Mean Optimization</h2>
+                    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">A quantitative proof of convexity and survival-based capital allocation in derivative markets.</p>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">I. The 'Absorbing Barrier' Problem</h3>
+                        <p style="line-height: 1.9; color: #334155;">An absorbing barrier is a point that terminates the process. Total Loss of Capital is that point. Most optimize for Arithmetic Mean, but only Geometric Mean matters. High variance leads to the barrier regardless of average return.</p>
+                        
+                        <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">💡</div>
+                            <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional outperformance is not found in superior prediction, but in superior architectural resilience and deterministic execution."</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">II. The 'Volatility Tax'</h3>
+                        <p style="line-height: 1.9; color: #334155;">Volatility is a tax on growth. A 10% gain followed by a 10% loss results in 1% net down. Variance Drag means smoother curves lead to higher realized wealth accumulation.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">IV. Entropy-Based Capital Partitioning</h3>
+                        <p style="line-height: 1.9; color: #334155;">We partition capital into 'Safe' (yield-bearing) and 'Risk' (algo-derivative) buckets. By maintaining an 'Entropy Buffer' where capital can never be fully committed to alpha pursuit, we ensure that an unpredictable 10-sigma event cannot hit our terminal absorbing barrier.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">Institutional Perspective: V. The Geometric Edge</h3>
+                        <p style="line-height: 1.9; color: #334155;">By focusing on the path of least volatility rather than the path of highest peak return, we achieve 'Geometric Compounding Persistence'. This allows the equity curve to compound smoothly over decades with zero 'un-recoverable' drawdown spikes.</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                        <h4 style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">Architectural Protocol</h4>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;"><strong>The Primary Mandate:</strong> VaR assumes 99% of outcomes are normal. We assume that the 1% unpredictables will happen. Our risk architecture is built for the Fourth Moment (Kurtosis).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleResearchModal(show) {
+                const modal = document.getElementById('researchModal');
+                const body = document.body;
+                if (show) {
+                    modal.style.display = 'flex';
+                    setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                    body.style.overflow = 'hidden';
+                } else {
+                    modal.style.opacity = '0';
+                    setTimeout(() => { modal.style.display = 'none'; }, 300);
+                    body.style.overflow = 'auto';
+                }
+            }
+            window.onclick = function(event) {
+                const modal = document.getElementById('researchModal');
+                if (event.target == modal) { toggleResearchModal(false); }
+            }
+        </script>
+
+        </div>
+  </div>
+
+        
+
+
+        
+
+
+        
+
+</body>
+
+</html>

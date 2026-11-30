@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mean Reversion Algorithms: A Research-Oriented Perspective - MegaServe</title>
+    <title>Mean Reversion Algorithms: A Research-Oriented Perspective - Megaserve</title>
     <meta name="description"
         content="Deep dive into mean reversion algorithms, market cycles, risk management, and how mean reversion strategies generate consistent returns." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +13,7 @@
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         * {
@@ -244,6 +245,189 @@
             border: 2px solid #e2e8f0;
         }
 
+        /* Responsive table for algorithm returns */
+        .algo-table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .algo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+            table-layout: auto;
+        }
+
+        .algo-table th,
+        .algo-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #eef2f7;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .algo-table th:first-child,
+        .algo-table td:first-child {
+            text-align: left;
+            white-space: normal;
+            width: 160px;
+        }
+
+        .algo-table thead th {
+            background: #ffffff;
+            color: #334155;
+            font-weight: 700;
+        }
+
+        @media (max-width: 720px) {
+
+            .algo-table th,
+            .algo-table td {
+                padding: 8px 6px;
+                font-size: 0.9rem;
+            }
+
+            .algo-table td {
+                white-space: nowrap;
+            }
+        }
+
+        /* Mobile stacked rows (no horizontal scroll) */
+        @media (max-width: 720px) {
+            .algo-table-wrapper {
+                overflow: visible;
+            }
+
+            .algo-table thead {
+                display: none;
+            }
+
+            .algo-table {
+                border: none;
+            }
+
+            .algo-table tbody tr {
+                display: block;
+                margin-bottom: 12px;
+                border: 1px solid #eef2f7;
+                border-radius: 8px;
+                padding: 8px;
+                background: #fff;
+            }
+
+            .algo-table td {
+                display: flex;
+                justify-content: space-between;
+                padding: 6px 8px;
+                border: none;
+                white-space: normal;
+            }
+
+            .algo-table td::before {
+                content: attr(data-label);
+                color: #64748b;
+                font-weight: 600;
+                margin-right: 8px;
+            }
+
+            .algo-table td:first-child {
+                display: block;
+                padding: 6px 8px 10px;
+                font-weight: 700;
+                font-size: 1rem;
+                white-space: nowrap;
+            }
+
+            .algo-table td:first-child::before {
+                display: none;
+            }
+
+            .algo-table td.net {
+                border-top: 1px solid #eef2f7;
+                padding-top: 10px;
+            }
+
+            /* Ensure first column doesn't wrap on very small screens */
+            .algo-table th:first-child,
+            .algo-table td:first-child {
+                width: auto;
+            }
+
+            .algo-table td:first-child {
+                white-space: nowrap !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        /* Extra small screens: reduce font and padding to avoid breaks */
+        @media (max-width: 420px) {
+            .algo-table td:first-child {
+                font-size: 0.95rem;
+                line-height: 1.05;
+                padding-left: 6px;
+                padding-right: 6px;
+            }
+
+            .algo-table td {
+                padding: 6px 6px;
+            }
+        }
+
+        /* Readability enhancements */
+        .algo-table thead th {
+            background: #f8fafc;
+            border-bottom: 2px solid #e6eef6;
+            text-transform: uppercase;
+            font-size: 0.85rem
+        }
+
+        .algo-table tbody tr:nth-child(odd) {
+            background: #ffffff
+        }
+
+        .algo-table tbody tr:nth-child(even) {
+            background: #fbfdff
+        }
+
+        .algo-table td .pos {
+            color: #059669;
+            font-weight: 600
+        }
+
+        .algo-table td .neg {
+            color: #dc2626;
+            font-weight: 600
+        }
+
+        .algo-table td.net {
+            font-weight: 700;
+            color: #0f172a
+        }
+
+        .algo-table th:first-child,
+        .algo-table td:first-child {
+            position: sticky;
+            left: 0;
+            background: #ffffff;
+            z-index: 3;
+            box-shadow: 2px 0 0 #eef2f7
+        }
+
+        .algo-table thead th:first-child {
+            z-index: 4
+        }
+
+        .chart-container {
+            margin: 2.5rem 0;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            height: 400px;
+        }
+
         .comparison-card h4 {
             color: var(--color-primary);
             margin-bottom: 1rem;
@@ -288,13 +472,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container">
             <div class="nav">
-                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html" class="logo">Megaserve</a>
                 <a href="insights.html" class="back-btn">← Back to Hub</a>
             </div>
         </div>
@@ -522,7 +707,170 @@
             </section>
 
             <section>
-                <h2 class="section-title">Conclusion: Surviving Cycles, Not Predicting Trends</h2>
+                <!-- <h2 class="section-title">Empirical Example — Live Strategy Returns Demonstrating Mean Reversion</h2>
+                <p class="content-text">The table below presents monthly P&L (%) for two live strategies (Strategy A
+                    and Strategy B). The observed sequence of losses followed by recoveries is consistent with mean-
+                    reverting dynamics: drawdowns tend to be followed by statistically higher probabilities of
+                    reversion toward the mean.</p>
+
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+
+                <div class="algo-table-wrapper">
+                    <table class="algo-table">
+                        <thead>
+                            <tr>
+                                <th>Algo</th>
+                                <th>Jan-25</th>
+                                <th>Feb-25</th>
+                                <th>Mar-25</th>
+                                <th>Apr-25</th>
+                                <th>May-25</th>
+                                <th>Jun-25</th>
+                                <th>Jul-25</th>
+                                <th>Aug-25</th>
+                                <th>Sep-25</th>
+                                <th>Oct-25</th>
+                                <th>Nov-25</th>
+                                <th>Dec-25</th>
+                                <th>Jan-26</th>
+                                <th>Feb-26</th>
+                                <th>Net P&L</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Strategy A</td>
+                                <td data-label="Jan-25"><span class="pos">1.87%</span></td>
+                                <td data-label="Feb-25"><span class="pos">4.92%</span></td>
+                                <td data-label="Mar-25"><span class="neg">-0.92%</span></td>
+                                <td data-label="Apr-25"><span class="pos">1.76%</span></td>
+                                <td data-label="May-25"><span class="neg">-2.36%</span></td>
+                                <td data-label="Jun-25"><span class="neg">-4.22%</span></td>
+                                <td data-label="Jul-25"><span class="pos">6.57%</span></td>
+                                <td data-label="Aug-25"><span class="pos">0.58%</span></td>
+                                <td data-label="Sep-25"><span class="pos">3.92%</span></td>
+                                <td data-label="Oct-25"><span class="pos">1.37%</span></td>
+                                <td data-label="Nov-25"><span class="pos">2.85%</span></td>
+                                <td data-label="Dec-25"><span class="pos">0.79%</span></td>
+                                <td data-label="Jan-26"><span class="pos">1.94%</span></td>
+                                <td data-label="Feb-26"><span class="pos">4.87%</span></td>
+                                <td class="net" data-label="Net P&L"><span class="pos">23.94%</span></td>
+                            </tr>
+                            <tr>
+                                <td>Strategy B</td>
+                                <td data-label="Jan-25"><span class="pos">1.60%</span></td>
+                                <td data-label="Feb-25"><span class="pos">6.14%</span></td>
+                                <td data-label="Mar-25"><span class="neg">-0.82%</span></td>
+                                <td data-label="Apr-25"><span class="pos">1.43%</span></td>
+                                <td data-label="May-25"><span class="pos">0.44%</span></td>
+                                <td data-label="Jun-25"><span class="neg">-4.94%</span></td>
+                                <td data-label="Jul-25"><span class="pos">6.12%</span></td>
+                                <td data-label="Aug-25"><span class="neg">-0.02%</span></td>
+                                <td data-label="Sep-25"><span class="pos">4.17%</span></td>
+                                <td data-label="Oct-25"><span class="pos">0.09%</span></td>
+                                <td data-label="Nov-25"><span class="pos">3.01%</span></td>
+                                <td data-label="Dec-25"><span class="pos">0.80%</span></td>
+                                <td data-label="Jan-26"><span class="pos">0.99%</span></td>
+                                <td data-label="Feb-26"><span class="neg">-0.41%</span></td>
+                                <td class="net" data-label="Net P&L"><span class="pos">21.30%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        const ctx = document.getElementById('performanceChart').getContext('2d');
+
+                        const labels = ['Jan-25', 'Feb-25', 'Mar-25', 'Apr-25', 'May-25', 'Jun-25', 'Jul-25', 'Aug-25', 'Sep-25', 'Oct-25', 'Nov-25', 'Dec-25', 'Jan-26', 'Feb-26'];
+
+                        const dataX = [1.87, 4.92, -0.92, 1.76, -2.36, -4.22, 6.57, 0.58, 3.92, 1.37, 2.85, 0.79, 1.94, 4.87];
+                        const dataY = [1.60, 6.14, -0.82, 1.43, 0.44, -4.94, 6.12, -0.02, 4.17, 0.09, 3.01, 0.80, 0.99, -0.41];
+
+                        new Chart(ctx, {
+                            type: 'bar',
+                            data: {
+                                labels: labels,
+                                datasets: [
+                                    {
+                                        label: 'Strategy A (%)',
+                                        data: dataX,
+                                        backgroundColor: 'rgba(45, 212, 191, 0.7)',
+                                        borderColor: 'hsl(172, 66%, 50%)',
+                                        borderWidth: 1,
+                                        borderRadius: 4
+                                    },
+                                    {
+                                        label: 'Strategy B (%)',
+                                        data: dataY,
+                                        backgroundColor: 'rgba(251, 191, 36, 0.7)',
+                                        borderColor: 'hsl(45, 86%, 62%)',
+                                        borderWidth: 1,
+                                        borderRadius: 4
+                                    }
+                                ]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'top',
+                                        labels: {
+                                            font: {
+                                                family: "'Plus Jakarta Sans', sans-serif",
+                                                weight: '600'
+                                            }
+                                        }
+                                    },
+                                    tooltip: {
+                                        backgroundColor: '#0f172a',
+                                        titleFont: { family: "'Plus Jakarta Sans', sans-serif" },
+                                        bodyFont: { family: "'Plus Jakarta Sans', sans-serif" },
+                                        callbacks: {
+                                            label: function (context) {
+                                                return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + '%';
+                                            }
+                                        }
+                                    }
+                                },
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        grid: {
+                                            color: '#e2e8f0'
+                                        },
+                                        ticks: {
+                                            callback: function (value) {
+                                                return value + '%';
+                                            },
+                                            font: { family: "'Plus Jakarta Sans', sans-serif" }
+                                        }
+                                    },
+                                    x: {
+                                        grid: {
+                                            display: false
+                                        },
+                                        ticks: {
+                                            font: { family: "'Plus Jakarta Sans', sans-serif" }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    });
+                </script>
+
+                <p class="content-text">Interpretation: both algorithms display alternating monthly wins and losses
+                    with material recoveries following drawdowns. This live P&L data aligns with the mean-reverting
+                    profile discussed above — controlled losses followed by statistically higher probabilities of
+                    gains.</p>
+
+                <hr style="border:none;border-top:1px solid #eef2f7;margin:1.25rem 0;"> -->
+
+                <!-- <h2 class="section-title">Conclusion: Surviving Cycles, Not Predicting Trends</h2>
                 <p class="content-text">
                     Mean reversion algos are not designed to win every day. They are designed to survive cycles.
                 </p>
@@ -548,7 +896,7 @@
                     or weeks.
                 </div>
                 <p class="content-text" style="margin-top: 2rem; text-align: center; font-size: 1.1rem;">
-                    Ready to leverage mean reversion strategies with MegaServe's sophisticated algorithmic
+                    Ready to leverage mean reversion strategies with Megaserve's sophisticated algorithmic
                     infrastructure?
                     <br />
                     <a href="index.html" style="color: var(--color-primary); font-weight: 600; text-decoration: none;">
@@ -557,11 +905,16 @@
                 </p>
 
                 <div class="highlight-box" style="margin-top: 2.5rem;">
-                    <strong>Related Reading:</strong> While mean reversion strategies offer statistical edge, they face
-                    unique
-                    challenges during rare but catastrophic market dislocations. Learn how to protect your capital from
-                    these
-                    unpredictable events in our comprehensive guide:
+                    <strong>Related Reading:</strong> Explore our broader research on market cycles, lumpy returns, and
+                    algorithmic phases in our combined research digest:
+                    <br /><br />
+                    <a href="blog-combined.html"
+                        style="color: var(--color-primary); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 0.5rem;">
+                        📖 Algorithms are Skewness and Mean Reverting: A Combined Research Digest →
+                    </a>
+                    <br /><br />
+                    While mean reversion strategies offer statistical edge, they face unique challenges during rare but
+                    catastrophic market dislocations. Learn more in:
                     <br /><br />
                     <a href="blog-black-swan-risk.html"
                         style="color: var(--color-primary); font-weight: 600; text-decoration: none; display: inline-block; margin-top: 0.5rem;">
@@ -574,10 +927,10 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2026 MegaServe. All rights reserved.</p>
+            <p>&copy; 2026 Megaserve. All rights reserved.</p>
             <p style="margin-top: 0.5rem; font-size: 0.9rem;">Professional Algorithmic Trading Solutions</p>
         </div>
     </footer>
 </body>
 
-</html>
+</html> --> 

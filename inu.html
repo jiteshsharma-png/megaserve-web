@@ -1,25 +1,26 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MegaServe - Premier Algorithmic Trading Platform</title>
+  <title>Megaserve - NSE-Approved Algorithms</title>
   <meta name="description"
-    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies. Join 500+ traders managing ₹700Cr+ with proven automated trading solutions." />
+    content="Accelerate wealth creation with India’s most rigorously backtested algorithms, validated by 3+ years of audited live performance. Join 500+ traders managing ₹700Cr+ with proprietary automated trading solutions." />
   <meta name="keywords"
     content="algorithmic trading, algo trading, automated trading, AI trading, Indian stock market, NSE, options trading" />
 
-  <meta property="og:title" content="MegaServe - Premier Algorithmic Trading Platform" />
+  <meta property="og:title" content="Megaserve - NSE-Approved Algorithms" />
   <meta property="og:description"
-    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies." />
+    content="Accelerate wealth creation with India’s most rigorously backtested algorithms, validated by 3+ years of audited live performance." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="MegaServe - Premier Algorithmic Trading Platform" />
+  <link rel="icon" type="image/jpeg" href="logo.jpeg">
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Megaserve - NSE-Approved Algorithms" />
   <meta name="twitter:description"
-    content="Accelerate wealth creation with MegaServe's AI-powered algorithmic strategies." />
+    content="Accelerate wealth creation with India’s most rigorously backtested algorithms, validated by 3+ years of audited live performance." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -779,9 +780,10 @@
 
     .contact-info {
       display: none;
-      margin-top: 0.75rem;
-      font-size: 0.875rem;
-      color: var(--color-muted-foreground);
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #334155;
     }
 
     .contact-info.active {
@@ -1641,15 +1643,7 @@
       color: #fff;
     }
 
-    .contact-info {
-      display: none;
-      margin-top: .75rem;
-      font-size: .85rem;
-    }
 
-    .contact-info p {
-      margin: 0;
-    }
 
     /* MOBILE */
     @media(max-width:600px) {
@@ -2011,6 +2005,7 @@
     }
 
     .blog-image-wrap {
+      position: relative;
       margin: 3rem 0;
       text-align: center;
     }
@@ -2151,7 +2146,24 @@
         flex-direction: column;
       }
     }
+
+    .illustrative-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.65rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 20;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      font-weight: 600;
+      pointer-events: none;
+    }
   </style>
+  <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
@@ -2162,7 +2174,7 @@
           <div class="logo-icon">
             <img src="logo.jpeg" alt="logo" class="logo-img">
           </div>
-          <p class="title">MegaServe</p>
+          <p class="title">Megaserve</p>
         </div>
 
         <ul class="nav-links">
@@ -2203,6 +2215,7 @@
         <h1>Accelerate wealth creation with ML-Powered Algorithms</h1>
 
         <p>Leverage cutting-edge algorithmic strategies to generate alpha & maximize ROI</p>
+        <p style="font-size: clamp(0.85rem, 2vw, 1rem); opacity: 0.8; margin-top: -1.5rem;">Strategies deployed through SEBI-registered brokers using exchange-approved algorithmic execution frameworks.</p>
 
         <div class="hero-buttons">
           <button class="btn btn-primary" onclick="scrollToSection('algorithms')">
@@ -2233,9 +2246,9 @@
 
   <section id="about" class="section about">
     <div class="container">
-      <h2 class="section-title">About MegaServe</h2>
+      <h2 class="section-title">About Megaserve</h2>
       <p class="section-subtitle">
-        MegaServe is a leading provider of advanced algorithmic trading solutions. We specialize in leveraging
+        Megaserve is a leading provider of advanced algorithmic trading solutions. We specialize in leveraging
         cutting-edge AI and machine learning to create highly sophisticated, automated trading strategies.
       </p>
 
@@ -2273,7 +2286,7 @@
               Algo Trading Excellence
             </h3>
             <p style="color: var(--color-muted-foreground); margin-bottom: 1rem; line-height: 1.7;">
-              MegaServe specializes in advanced algorithmic trading solutions that leverage cutting-edge AI and machine
+              Megaserve specializes in advanced algorithmic trading solutions that leverage cutting-edge AI and machine
               learning to optimize trades, minimize risks, and maximize returns.
             </p>
             <p style="color: var(--color-muted-foreground); line-height: 1.7;">
@@ -2317,9 +2330,10 @@
       <div class="grid-4">
         <div class="grid-4">
 
-          <!-- Govinda Bhadada -->
-          <div class="card">
+        <--Govinda Bhadada -->
+<!-- <div class="card">
             <img src="GOVINDA BHADADA.PNG" alt="Govinda Bhadada" class="founder-img">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             <h3 class="founder-name">Govinda Bhadada, CFA</h3>
             <p class="founder-title">Co-Founder</p>
             <a href="https://www.linkedin.com/in/govindabhadada/" target="_blank" class="linkedin-icon">
@@ -2340,20 +2354,25 @@
             </a>
 
             <div class="highlights">
-              <p>✔ IIM Indore (MBA)</p>
+              <p>✔ IIM Indore (BA & MBA - IPM)</p>
               <p>✔ CFA Charterholder</p>
-              <p>✔ Research & Development Leadership</p>
+              <p>✔ R&D and Quantitative Strategy Head</p>
             </div>
-            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
             <div class="contact-info">
-              <p>govinda@megaserve.tech</p>
+              <p>An IIM Indore alumnus and CFA Charterholder, Govinda leads R&D at Megaserve, architecting our core
+                trading
+                models. He also oversees the Jodhpur office, ensuring technical excellence and localized infrastructure
+                stability.</p>
+              <p>govinda@Megaserve.tech</p>
               <p>+91 88399 16200</p>
             </div>
           </div>
 
           <!-- Parmmeshvar Sharma -->
-          <div class="card">
+<!-- <div class="card">
             <img src="PARMESHWAR SHARMA.PNG" alt="Parmmeshvar Sharma" class="founder-img">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             <h3 class="founder-name">Parmmeshvar Sharma</h3>
             <p class="founder-title">Co-Founder</p>
             <a href="https://www.linkedin.com/in/parmmeshvar-sharma-aa06949b/" target="_blank" class="linkedin-icon">
@@ -2377,16 +2396,17 @@
               <p>✔ 1,000+ prop-trading desk experience</p>
               <p>✔ Growth Leadership </p>
             </div>
-            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
             <div class="contact-info">
-              <p><a href="mailto:parmeshvar@megaserve.tech">parmeshvar@megaserve.tech</a></p>
-              <p><a href="tel:+919876543213">+91 98765 43213</a></p>
+              <p>With over 20 years of market excellence running prop-trading desks with over 1,000 traders Parmmeshvar
+                drives growth leadership. His extensive background ensures robust market strategies and sustained performance.</p>
             </div>
-          </div>
+          </div> -->
 
-          <!-- Rohit Dangayach -->
-          <div class="card">
+<!-- Rohit Dangayach -->
+<!-- <div class="card">
             <img src="ROHIT DANGAYACH.PNG" alt="Rohit Dangayach" class="founder-img">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             <h3 class="founder-name">Rohit Dangayach</h3>
             <p class="founder-title">Co-Founder</p>
             <a href="https://www.linkedin.com/in/rohit-dangayach/" target="_blank" class="linkedin-icon">
@@ -2409,16 +2429,18 @@
               <p>✔ IIM Bangalore (MBA)</p>
               <p>✔ Clients & Tech Leadership</p>
             </div>
-            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
             <div class="contact-info">
-              <p><a href="mailto:rohit@megaserve.tech">rohit@megaserve.tech</a></p>
-              <p><a href="tel:+917597782333">+91 75977 82333</a></p>
+              <p>Holding degrees from IIT Roorkee and IIM Bangalore, Rohit specializes in Clients & In-House Tech
+                Leadership.</p>
+              <p>He ensures our proprietary codebase meets the highest standards of production-grade stability.</p>
             </div>
           </div>
 
           <!-- Vivek Thebaria -->
-          <div class="card">
+<!-- <div class="card">
             <img src="VIVEK THEBARIA.PNG" alt="Vivek Theberia" class="founder-img">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             <h3 class="founder-name">Vivek Thebaria</h3>
             <p class="founder-title">Co-Founder</p>
             <a href="https://www.linkedin.com/in/vivekthebaria/" target="_blank" class="linkedin-icon">
@@ -2441,10 +2463,12 @@
               <p>✔ Quant Strategy & Trading Systems</p>
               <p>✔ Operations Leadership & Tech Excellence</p>
             </div>
-            <button class="btn-contact" onclick="toggleContact(this)">Contact</button>
+            <button class="btn-contact" onclick="toggleContact(this)">Know More</button>
             <div class="contact-info">
-              <p><a href="mailto:vivekt@megaserve.tech">vivekt@megaserve.tech</a></p>
-              <p><a href="tel:+918861166874">+91 88611 66874</a></p>
+              <p>An IIM Indore graduate with expertise in Quant Strategy, Vivek leads Operations and Proprietary Tech
+                Excellence.</p>
+              <p>He manages the robust infrastructure, operational risk management and tech implementation that powers
+                our internally developed algorithmic trading systems.</p>
             </div>
           </div>
 
@@ -2819,11 +2843,27 @@
               color: #0f172a;
               /* deep slate for premium feel */
             }
-          </style>
+        
+    .illustrative-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.65rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 20;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      font-weight: 600;
+      pointer-events: none;
+    }
+  </style>
 
           <div class="dl-grid-row">
-            <!-- Layer 1 -->
-            <div class="dl-col-box foundation">
+            <-- Layer 1 -->
+<!-- <div class="dl-col-box foundation">
               <div class="dl-hdr-split">
                 <h4>LAYER 1:<br>Your Foundation</h4>
                 <div class="dl-main-svg">
@@ -2835,11 +2875,11 @@
                         <stop offset="100%" style="stop-color:#0369a1;stop-opacity:1" />
                       </linearGradient>
                     </defs>
-                    <!-- Outer Shield (Light Gray) -->
-                    <path d="M 50 10 L 85 32 L 85 68 C 85 95 50 112 50 112 C 50 112 15 95 15 68 L 15 32 Z"
+                    Outer Shield (Light Gray) -->
+<!-- <path d="M 50 10 L 85 32 L 85 68 C 85 95 50 112 50 112 C 50 112 15 95 15 68 L 15 32 Z"
                       fill="#d1d5db" stroke="none" />
-                    <!-- Inner Shield (Gradient Light Blue to Dark Blue) -->
-                    <path d="M 50 18 L 78 38 L 78 68 C 78 90 50 105 50 105 C 50 105 22 90 22 68 L 22 38 Z"
+                    Inner Shield (Gradient Light Blue to Dark Blue) -->
+<!-- <path d="M 50 18 L 78 38 L 78 68 C 78 90 50 105 50 105 C 50 105 22 90 22 68 L 22 38 Z"
                       fill="url(#shieldGradient)" stroke="none" />
                   </svg>
                 </div>
@@ -2851,13 +2891,13 @@
                   <li>Long-term historical returns <strong>11-15% p.a.</strong></li>
                 </ul>
               </div>
-            </div>
+            </div> -->
 
-            <!-- Bridge Overlays -->
-            <div class="dl-op-container bridge-container">
+<!-- Bridge Overlays -->
+<!-- <div class="dl-op-container bridge-container">
               <div class="bridge-float-wrap">
-                <!-- Triangle Connector (Layer 1 to Bridge) -->
-                <div class="triangle-connector">
+                <-- Triangle Connector (Layer 1 to Bridge) -->
+<!-- <div class="triangle-connector">
                   <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M 50 10 L 90 85 L 10 85 Z" fill="#ffffff" stroke="#ffffff" stroke-width="2"
                       stroke-linejoin="round" />
@@ -2866,27 +2906,26 @@
 
                 <div class="bridge-card-badge">
                   <strong style="line-height: 1.2;">Pledge for 70-90% Interest-free margin</strong>
-                </div>
+                </div> -->
 
-                <!-- Unlock Icon Connector (Bridge to Layer 2) -->
-                <div class="unlock-connector">
-                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Padlock body -->
-                    <path d="M6 11h12c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2v-9c0-1.1.9-2 2-2z"
-                      fill="#fbbf24" stroke="#f59e0b" stroke-width="1" />
-                    <!-- Shackle (open padlock curve) -->
-                    <path d="M7 11V7c0-2.76 2.24-5 5-5s5 2.24 5 5v1" stroke="#fbbf24" stroke-width="2" fill="none"
-                      stroke-linecap="round" stroke-linejoin="round" />
-                    <!-- Keyhole -->
-                    <circle cx="12" cy="17" r="1.5" fill="#ffffff" />
+<!-- Unlock Icon Connector (Bridge to Layer 2) -->
+<!-- <div class="unlock-connector">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> -->
+<!-- Padlock body -->
+<!-- <path d="M6 11h12c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2v-9c0-1.1.9-2 2-2z"
+                      fill="#fbbf24" stroke="#f59e0b" stroke-width="1" /> -->
+<!-- Shackle (open padlock curve) -->
+<!-- <path d="M7 11V7c0-2.76 2.24-5 5-5s5 2.24 5 5v1" stroke="#fbbf24" stroke-width="2" fill="none" -->
+stroke-linecap="round" stroke-linejoin="round" />
+<!-- Keyhole -->
+<!-- <circle cx="12" cy="17" r="1.5" fill="#ffffff" />
                   </svg>
                 </div>
               </div>
               <div class="dl-op-char">+</div>
-            </div>
-
-            <!-- Layer 2 -->
-            <div class="dl-col-box accelerator">
+            </div> -->
+<!-- Layer 2 -->
+<!-- <div class="dl-col-box accelerator">
               <div class="dl-hdr-split">
                 <h4>LAYER 2:<br>The Accelerator-(Our Algorithms)</h4>
                 <div class="dl-main-svg">
@@ -2902,7 +2941,7 @@
                     <div class="dl-item-icon">
                       <span style="font-size: 1.25rem;">⚡</span>
                     </div>
-                    <span>MegaServe Boost - Intraday Algo Trading</span>
+                    <span>Megaserve Boost - Intraday Algo Trading</span>
                   </li>
                   <li class="with-icon">
                     <div class="dl-item-icon">
@@ -2924,15 +2963,15 @@
 
                 </ul>
               </div>
-            </div>
+            </div> -->
 
-            <!-- Operator = -->
-            <div class="dl-op-container">
+<!-- Operator = -->
+<!-- <div class="dl-op-container">
               <div class="dl-op-char">=</div>
-            </div>
+            </div> -->
 
-            <!-- Result -->
-            <div class="dl-col-box wealth">
+<!-- Result -->
+<!-- <div class="dl-col-box wealth">
               <div class="dl-hdr-split">
                 <h4>YOUR COMPOUNDED WEALTH</h4>
                 <div class="dl-main-svg">
@@ -3102,9 +3141,25 @@
                 display: flex;
               }
             }
-          </style>
+        
+    .illustrative-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.65rem;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 20;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(4px);
+      font-weight: 600;
+      pointer-events: none;
+    }
+  </style>
 
-          <!-- Desktop View -->
+          <-- Desktop View 
           <table class="sim-desktop-table">
             <thead>
               <tr>
@@ -3141,9 +3196,9 @@
               </tr>
             </tbody>
           </table>
-
-          <!-- Mobile Cards View -->
-          <div class="sim-mobile-cards">
+ -->
+<!-- Mobile Cards View -->
+<!-- <div class="sim-mobile-cards">
             <div class="sim-card">
               <div class="sim-card-header">
                 <span class="sim-card-label">Baseline</span>
@@ -3162,7 +3217,7 @@
 
             <div class="sim-card highlight">
               <div class="sim-card-header">
-                <span class="sim-card-label" style="color: #2dd4bf;">MEGASERVE BOOST</span>
+                <span class="sim-card-label" style="color: #2dd4bf;">Megaserve BOOST</span>
                 <span class="sim-card-cagr">22% CAGR</span>
               </div>
               <div class="sim-card-row">
@@ -3178,7 +3233,7 @@
 
             <div class="sim-card highlight">
               <div class="sim-card-header">
-                <span class="sim-card-label" style="color: #2dd4bf;">MEGASERVE BOOST</span>
+                <span class="sim-card-label" style="color: #2dd4bf;">Megaserve BOOST</span>
                 <span class="sim-card-cagr">24% CAGR</span>
               </div>
               <div class="sim-card-row">
@@ -3225,8 +3280,7 @@
           line-height: 1.5;
           color: #c0392b;
         ">
-          * ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
-            returns.</strong>
+          * ⚠ <strong>Options trading involves substantial risk. Market conditions can change rapidly and you can lose more than your initial capital. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.</strong>
         </div>
       </div>
 
@@ -3254,9 +3308,9 @@
         </p>
       </div>
 
-      <div class="grid-2-new" style="margin-top: 3rem;">
-        <!-- Card: Diversified Stack -->
-        <div class="insight-preview-card" onclick="openBlogArticle(6, 'blog-diversified-stack.html')">
+      <div class="grid-2-new" style="margin-top: 3rem;"> -->
+<!-- Card: Diversified Stack -->
+<!-- <div class="insight-preview-card" onclick="openBlogArticle(6, 'blog-diversified-stack.html')">
           <div class="insight-icon-box" style="background: #ecfeff; border-color: #a5f3fc;">
             📈
           </div>
@@ -3277,9 +3331,9 @@
           </div>
           <div class="arrow">→</div>
         </div>
-
-        <!-- Card: Curve Fitting -->
-        <div class="insight-preview-card" onclick="openBlogArticle(7, 'blog-curve-fitting.html')">
+ -->
+<!-- Card: Curve Fitting -->
+<!-- <div class="insight-preview-card" onclick="openBlogArticle(7, 'blog-curve-fitting.html')">
           <div class="insight-icon-box" style="background: #fff1f2; border-color: #fecdd3;">
             🔬
           </div>
@@ -3299,10 +3353,10 @@
             </div>
           </div>
           <div class="arrow">→</div>
-        </div>
+        </div> -->
 
-        <!-- Card: Codebase Stability -->
-        <div class="insight-preview-card" onclick="openBlogArticle(8, 'blog-codebase-stability.html')">
+<!-- Card: Codebase Stability -->
+<!-- <div class="insight-preview-card" onclick="openBlogArticle(8, 'blog-codebase-stability.html')">
           <div class="insight-icon-box" style="background: #f0fdf4; border-color: #bbf7d0;">
             🏛
           </div>
@@ -3322,10 +3376,10 @@
             </div>
           </div>
           <div class="arrow">→</div>
-        </div>
+        </div> -->
 
-        <!-- Card: Parameter Invariance -->
-        <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-parameter-invariance.html')">
+<!-- Card: Parameter Invariance -->
+<!-- <div class="insight-preview-card" onclick="openBlogArticle(9, 'blog-parameter-invariance.html')">
           <div class="insight-icon-box" style="background: #fdf2f8; border-color: #fbcfe8;">
             🧩
           </div>
@@ -3379,9 +3433,7 @@
             <p style="color: var(--color-muted-foreground); line-height: 1.7;">
               Higher capital allows for diversification across negatively correlated algorithms. The ideal basket size
               is ₹10cr to run all algorithms with equal weight of ₹2cr for the smoothest P&L curve. <br>
-              Each algorithm itself is a stable & diversified basket of 8+ variations of 10+ alphas. To run a single
-              algorithm, the minimum margin required for intraday algorithms is ₹1cr & for overnight algorithms it is
-              ₹2cr.
+              Each algorithm itself is a stable & diversified basket of 8+ variations of 10+ alphas. 
             </p>
           </div>
         </div>
@@ -3531,17 +3583,14 @@
             invariance is a strong robustness signal: our strategy works across instruments and market regimes.
             ​<br><br> ​
             <strong>5. Designed for large single‑client capital</strong> <br>
-            Intra- and Inter-Algorithms design, RMS and execution architecture are explicitly designed to comfortably
+            Intra- and Inter-Algorithms design, RMS (technology enabled low latency risk-management system) and execution architecture are explicitly designed to comfortably
             handle 25 cr+ from a single client, addressing slippage, liquidity, and capacity constraints that many
             retail‑focused algos ignore. This includes attention to alpha diversification, order slicing, algo mix, and
             low latency risk monitoring with high service levels.<br>Returns and risk profile improves initially till
             10cr is deployed as we diversify across our algorithms, and then stays consistent as capital scales.
             ​<br><br>
             <strong>6. Skin in the game: we are our largest clients</strong> <br>
-            We are also our largest client, which means every strategy, risk rule, and infrastructure change is always
-            tested first on our own capital before being offered to our clients. When the algorithms run, orders are
-            fired in parallel in both our proprietary account and client accounts, ensuring identical execution quality
-            and alignment of interests.
+            We are our <strong>largest clients and consumer</strong> for each of our in-house algorithm. When algorithms run, <strong>orders are fired in parallel</strong> in both our proprietary account and client accounts, ensuring <strong>identical execution price, quality and alignment of interests</strong>. Every strategy, risk rule, and infrastructure change <strong>affects us directly</strong>.
             </p>
           </div>
         </div>
@@ -3680,7 +3729,7 @@
 
       <div class="contact-info-text">
         <p style="margin-bottom: 0.5rem; opacity: 0.9;">Or reach us directly:</p>
-        <p style="font-weight: 600;"><a href="mailto:contact@megaserve.tech">contact@megaserve.tech</a> | <a
+        <p style="font-weight: 600;"><a href="mailto:contact@Megaserve.tech">contact@Megaserve.tech</a> | <a
             href="tel:+919549888854">+91 95498 88854</a></p>
       </div>
     </div>
@@ -3690,18 +3739,18 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <div class="logo" style="margin-bottom: 4rem; cursor: default;">
+          <div class="logo" style="margin-bottom: 1.5rem; cursor: default;">
             <div class="logo-icon">
               <img src="logo.jpeg" alt="">
             </div>
-            <span class="title" style="color: var(--color-primary);">MegaServe</span>
+            <span class="title" style="color: var(--color-primary);">Megaserve</span>
           </div>
           <p>
             India's premier algorithmic trading platform, empowering traders with AI-driven strategies.
           </p>
           <div class="social-links">
             <a href="https://x.com/" class="social-link" aria-label="Twitter">𝕏</a>
-            <a href="https://www.linkedin.com/company/megaserve-technologies/" class="social-link"
+            <a href="https://www.linkedin.com/company/Megaserve-technologies/" class="social-link"
               aria-label="LinkedIn">in</a>
           </div>
         </div>
@@ -3722,12 +3771,12 @@
             <li><a href="javascript:void(0)" onclick="openTermsModal()">Terms of Service</a></li>
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Risk Disclosure</a></li>
-          </ul>
+            <p>© 2026 Megaserve. All rights reserved. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.</p>    </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 MegaServe. All rights reserved. Trading involves substantial risk and is not suitable for all
+        <p>© 2026 Megaserve. All rights reserved. Trading involves substantial risk and is not suitable for all
           investors.</p>
       </div>
     </div>
@@ -3756,8 +3805,7 @@
           color: #c0392b;
           text-align: left;
         ">
-        ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future
-          returns.</strong>
+        ⚠ <strong>Options trading involves substantial risk. Market conditions can change rapidly and you can lose more than your initial capital. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.</strong>
       </div>
       <form id="subscribeForm" onsubmit="handleSubscribe(event)">
         <div class="form-group">
@@ -3775,14 +3823,14 @@
   <div class="modal-overlay" id="articleModal">
     <div class="modal-card" style="max-width: 1000px; width: 95%;">
       <button class="modal-close" onclick="closeArticleModal()">×</button>
-      <div id="articleContent" style="max-height: 85vh; overflow-y: auto; padding: 1rem 2rem;">
-        <!-- Dynamic Content Here -->
-      </div>
+      <div id="articleContent" style="max-height: 85vh; overflow-y: auto; padding: 1rem 2rem;"> -->
+<!-- Dynamic Content Here -->
+<!-- </div>
     </div>
-  </div>
+  </div> -->
 
-  <!-- TERMS OF SERVICE MODAL -->
-  <div class="modal-overlay" id="termsModal">
+<!-- TERMS OF SERVICE MODAL -->
+<!-- <div class="modal-overlay" id="termsModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeTermsModal()">×</button>
 
@@ -3797,16 +3845,16 @@
       <div
         style="max-height:65vh; overflow-y:auto; padding-right:0.5rem; line-height:1.75; font-size:0.95rem; color:#444;">
         <p><strong>1. Acceptance of Terms</strong><br>
-          By accessing or using MegaServe's algorithmic trading platform, you agree to be bound by these Terms of
+          By accessing or using Megaserve's algorithmic trading platform, you agree to be bound by these Terms of
           Service.</p>
 
         <p><strong>2. Nature of Service</strong><br>
-          MegaServe provides fully automated algorithmic trading strategies. All trades are executed automatically
+          Megaserve provides fully automated algorithmic trading strategies. All trades are executed automatically
           without manual intervention.</p>
 
         <p><strong>3. No Guarantee of Profits</strong><br>
           <strong>There is no guarantee of profits or returns.</strong> Past performance is not indicative of future
-          results. Trading in securities, derivatives, and options involves substantial risk of loss.
+          results. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.
         </p>
 
         <p><strong>4. Risk Disclosure</strong><br>
@@ -3822,24 +3870,19 @@
           • Monitoring your account regularly<br>
           • Tax obligations on profits</p>
 
-        <p><strong>6. Fees & Charges</strong><br>
-          MegaServe charges performance-based fees only on profits generated. No upfront fees are charged for strategy
-          deployment.</p>
-
         <p><strong>7. Termination</strong><br>
           Either party may terminate the service with 7 days written notice. All open positions will be squared off at
           market price upon termination.</p>
 
         <p><strong>8. Limitation of Liability</strong><br>
-          MegaServe shall not be liable for any indirect, incidental, or consequential losses. Maximum liability is
-          limited to the fees earned in the preceding 3 months.</p>
+          Megaserve shall not be liable for any indirect, incidental, or consequential losses.  All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.</p>
 
         <p><strong>9. Governing Law</strong><br>
           These terms shall be governed by the laws of India. Any disputes shall be subject to the exclusive
           jurisdiction of courts in Jaipur & Jodhpur, Rajasthan.</p>
 
         <p style="margin-top:1.5rem; font-size:0.9rem; color:#888;">
-          <em>By using MegaServe, you acknowledge that you have read, understood, and agree to these Terms of Service
+          <em>By using Megaserve, you acknowledge that you have read, understood, and agree to these Terms of Service
             and the associated Risk Disclosure Document.</em>
         </p>
       </div>
@@ -3850,11 +3893,11 @@
         </button>
       </div>
     </div>
-  </div>
+  </div> -->
 
-  <script>
-    // Algorithm Data
-    const algoData = [
+<!-- <script>
+    // Algorithm Data -->
+<!-- const algoData = [
       {
         title: 'ALGO 1',
         subtitle: 'Balanced Option Selling: Delta Neutral & Directional',
@@ -4007,6 +4050,7 @@
 
             <div class="blog-image-wrap">
               <img src="var_normal_dist.png" alt="Normal distribution with VaR at 95%">
+<div class="illustrative-tag">*For illustrative purposes only</div>
               <p class="blog-image-caption">Image 1: Normal distribution showing Value at Risk at 95% confidence level</p>
             </div>
 
@@ -4032,6 +4076,7 @@
 
             <div class="blog-image-wrap">
               <img src="portfolio_metrics.png" alt="Portfolio metrics visualization">
+<div class="illustrative-tag">*For illustrative purposes only</div>
               <p class="blog-image-caption">Image 2: Stylized Portfolio & Risk Metrics Visualization</p>
             </div>
 
@@ -4129,7 +4174,7 @@
             <span class="diff-badge diff-beginner" style="margin-bottom: 1.5rem;">Beginner • Risk Management</span>
             <h2>Risk Management in Trading: A Complete Guide</h2>
             <div class="var-blog-meta">
-              <span>By MegaServe Research</span>
+              <span>By Megaserve Research</span>
               <span>📅 Jan 17, 2025</span>
               <span>⏱ 8 min read</span>
             </div>
@@ -4165,6 +4210,7 @@
             <h3>Key Risk Management Techniques</h3>
             <div class="blog-image-wrap">
               <img src="risk_techniques.png" alt="Key Risk Management Techniques Diagram">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
             
             <h4>1. Diversification</h4>
@@ -4184,6 +4230,7 @@
 
             <div class="blog-image-wrap">
               <img src="risk_workflow.png" alt="Stop-Loss and Take-Profit Workflow Flowchart">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
 
             <h3>Identifying & Evaluating Trading Risks</h3>
@@ -4203,6 +4250,7 @@
             <h3>Avoiding Common Trading Risks</h3>
             <div class="blog-image-wrap">
               <img src="risk_avoid.png" alt="How to Avoid Common Trading Risk Infographic">
+<div class="illustrative-tag">*For illustrative purposes only</div>
             </div>
             <ul>
               <li>✔ <strong>Educate yourself</strong> about trading and market mechanics.</li>
@@ -4323,7 +4371,7 @@
           line-height: 1.5;
           color: #c0392b;
         ">
-          ⚠ <strong>Options trading involves substantial risk & historical returns do not guarantee future returns.</strong> 
+          ⚠ <strong>Options trading involves substantial risk. Market conditions can change rapidly and you can lose more than your initial capital. Megaserve provides algorithmic strategy and execution technology only, and does not act as a broker, custodian, or portfolio manager. All brokerage services, trade execution, account operations, and regulatory obligations are handled by the client’s SEBI-registered broker.</strong> 
         </div>
 
         ${removeButton ? '' : `
@@ -4361,6 +4409,7 @@
       `;
 
       detail.classList.add('active');
+      detail.scrollTop = 0;
     }
 
     function toggleAlgo(header) {
@@ -4538,7 +4587,23 @@
       const email = document.getElementById('subscribeEmail').value.trim();
       const algoName = document.getElementById('subscribeAlgoName').textContent;
 
-      if (!email) return;
+      if (!email) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = 'Validation Error';
+        document.getElementById('toastDescription').textContent = 'Please enter your email address.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+        return;
+      }
+
+      if (!email.includes('@')) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastTitle').textContent = 'Invalid Email';
+        document.getElementById('toastDescription').textContent = 'Please enter a valid email address (must contain @).';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+        return;
+      }
 
       // --- OPTIMISTIC UI UPDATE ---
       // Close modal and show success immediately
@@ -4677,9 +4742,9 @@
       const footer = document.querySelector('.footer');
       if (footer) footerObserver.observe(footer);
     });
-  </script>
-  <!-- Code injected by live-server -->
-  <script>
+  </script> -->
+<!-- Code injected by live-server -->
+<!-- <script>
     // <![CDATA[  <-- For SVG support
     if ('WebSocket' in window) {
       (function () {
@@ -4718,4 +4783,4 @@
   </script>
 </body>
 
-</html>
+</html> -->

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Risk Management in Trading: A Complete Guide - MegaServe</title>
+    <title>Risk Management in Trading: A Complete Guide - Megaserve</title>
     <meta name="description"
         content="Discover essential techniques to protect capital and improve long-term profitability in trading." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -228,13 +228,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 
 <body>
     <header class="header">
         <div class="container">
             <nav class="nav">
-                <a href="index.html" class="logo">MegaServe</a>
+                <a href="index.html" class="logo">Megaserve</a>
                 <a href="insights.html" class="back-btn">← Back to Hub</a>
             </nav>
         </div>
@@ -245,7 +246,7 @@
             <span class="diff-badge diff-beginner">Beginner • Risk Management</span>
             <h2>Risk Management in Trading: A Complete Guide</h2>
             <div class="var-blog-meta">
-                <span>By MegaServe Research</span>
+                <span>By Megaserve Research</span>
                 <span>📅 Jan 17, 2025</span>
                 <span>⏱ 8 min read</span>
             </div>
@@ -374,8 +375,131 @@
             <p>Trading without risk management is speculation. Sustainable traders protect capital first and seek
                 profits second. By applying techniques such as diversification, position sizing, stop-losses, and
                 hedging, traders can minimize losses and preserve emotional stability.</p>
+        
+
+        <!-- Responsive Research Discovery Card -->
+        <style>
+            .research-discovery-card {
+                margin: 4rem 0;
+                padding: 2.5rem;
+                background: linear-gradient(135deg, #0f172a, #1e293b);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 30px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+                border: 1px solid rgba(255,255,255,0.1);
+                transition: transform 0.3s ease;
+            }
+            .research-discovery-card:hover { transform: translateY(-5px); }
+            
+            @media (max-width: 768px) {
+                .research-discovery-card {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 2rem 1.5rem;
+                    margin: 2.5rem 0;
+                }
+                .research-discovery-card button { width: 100%; }
+                #researchModal > div { padding: 2rem !important; overflow-x: hidden; }
+                #researchModal .paper-content { padding: 0 !important; }
+                #researchModal h2 { font-size: 1.8rem !important; }
+                #researchModal .paper-header { flex-direction: column; gap: 10px; align-items: flex-start !important; }
+            }
+        </style>
+
+        <div class="research-discovery-card">
+            <div style="flex: 1;">
+                <div style="display: inline-block; padding: 4px 10px; background: rgba(16, 185, 129, 0.2); color: #10b981; border-radius: 4px; font-size: 0.7rem; font-weight: 800; margin-bottom: 1rem; border: 1px solid rgba(16, 185, 129, 0.3); text-transform: uppercase;">RESEARCH DEEP-DIVE</div>
+                <h3 style="margin: 0 0 0.5rem 0; font-size: 1.6rem; color: #f8fafc;">Variance & Capital Allocation</h3>
+                <p style="margin: 0; color: #94a3b8; font-size: 1rem;">The Kelly Criterion and optimal fraction sizing for bounded-risk algorithmic deployment.</p>
+            </div>
+            <button onclick="toggleResearchModal(true)" style="padding: 1rem 2rem; background: #34d399; color: #0f172a; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: white-space: nowrap;">Read Research Paper →</button>
+        </div>
+
+        <!-- Research Modal Overlay (Responsive) -->
+        <div id="researchModal" style="position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 1000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); padding: 2rem; opacity: 0; transition: opacity 0.3s ease;">
+            <div style="background: white; width: 100%; max-width: 900px; max-height: 90vh; border-radius: 12px; overflow-y: auto; position: relative; animation: slideUp 0.4s ease; box-shadow: 0 30px 60px rgba(0,0,0,0.5);">
+                
+                <button onclick="toggleResearchModal(false)" style="position: sticky; top: 1.5rem; right: 1.5rem; float: right; z-index: 10; width: 40px; height: 40px; background: #f1f5f9; border: none; border-radius: 50%; font-size: 1.5rem; cursor: pointer;">&times;</button>
+
+                <div class="paper-content" style="padding: 4rem; font-family: 'Plus Jakarta Sans', sans-serif;">
+                    <div class="paper-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #0f172a; padding-bottom: 1rem; margin-bottom: 2.5rem;">
+                        <div style="font-weight: 800; font-size: 0.75rem; color: #0f172a; text-transform: uppercase; letter-spacing: 0.2em;">Megaserve Research • Vol. 13</div>
+                        <div style="font-size: 0.7rem; color: #64748b;">Ref: MS-PRT-2026-04</div>
+                    </div>
+
+                    <h2 style="margin-top: 0; border: none; padding: 0; font-size: 2.6rem; font-weight: 800; color: #0f172a; line-height: 1.1;">Portfolio Variance and Capital Allocation</h2>
+                    <p style="font-size: 1.2rem; color: #64748b; margin-bottom: 3rem;">Using the Kelly Criterion to prevent ruin while maximizing compound growth.</p>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">I. The Sizing Paradox</h3>
+                        <p style="line-height: 1.9; color: #334155;">You can have a strategy with a 70% win rate and still blow out your account. The edge is irrelevant if the sizing is mathematically suicidal. Sizing must be scaled inversely to the variance of the return stream.</p>
+                        
+                        <div style="background: #f1f5f9; padding: 2rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid #10b981; position: relative; overflow: hidden;">
+                            <div style="position: absolute; top: -5px; right: 15px; font-size: 3.5rem; opacity: 0.35;">💡</div>
+                            <p style="margin: 0; font-style: italic; color: #1e293b;">"The core of institutional outperformance is not found in superior prediction, but in superior architectural resilience and deterministic execution."</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">II. The Half-Kelly Approach</h3>
+                        <p style="line-height: 1.9; color: #334155;">While the full Kelly fraction maximizes long-term total return, it incurs devastating short-term drawdowns. We heavily advocate for Fractional Kelly sizing—capturing 75% of the upside while experiencing only 25% of the raw variance.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem;">IV. Correlations of Decay</h3>
+                        <p style="line-height: 1.9; color: #334155;">Diversification fails when everything drops together. We use 'Tail Correlation' metrics to size strategies so that during a market-wide crash, the aggregate loss is still bounded within our 10% maximum annual tolerance.</p>
+                    </div>
+
+                    <div style="margin-bottom: 3.5rem;">
+                        <h3 style="color: #0f172a; font-size: 1.5rem; font-weight: 700; border-bottom: 1px solid #e2e8f0; padding-bottom: 0.5rem; margin-bottom: 1.2rem; text-transform: uppercase; font-size: 1rem; letter-spacing: 0.1em;">Institutional Perspective: V. Compounding Continuity Protocols</h3>
+                        <p style="line-height: 1.9; color: #334155;">The fastest path to wealth is the path with the fewest interruptions. By prioritizing the *Geometric Mean* of returns over the *Arithmetic Mean*, we ensure that our capital curve stays in a persistent state of growth.</p>
+                    </div>
+
+                    <div style="margin-top: 4rem; padding: 2.5rem; background: #0f172a; color: white; border-radius: 2px;">
+                        <h4 style="color: #34d399; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; margin-bottom: 1.5rem;">Architectural Protocol</h4>
+                        <div style="display: grid; gap: 20px;">
+                            <div style="display: flex; gap: 20px;">
+                                <span style="font-weight: 800; font-size: 1.5rem; color: #10b981;">01</span>
+                                <p style="margin: 0; font-size: 0.95rem; line-height: 1.6; color: #e2e8f0;"><strong>The Primary Mandate:</strong> Risk management is not about predicting market crashes; it's about sizing positions so small that a total algorithm failure does not inflict terminal damage on the aggregate net worth.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function toggleResearchModal(show) {
+                const modal = document.getElementById('researchModal');
+                const body = document.body;
+                if (show) {
+                    modal.style.display = 'flex';
+                    setTimeout(() => { modal.style.opacity = '1'; }, 10);
+                    body.style.overflow = 'hidden';
+                } else {
+                    modal.style.opacity = '0';
+                    setTimeout(() => { modal.style.display = 'none'; }, 300);
+                    body.style.overflow = 'auto';
+                }
+            }
+            window.onclick = function(event) {
+                const modal = document.getElementById('researchModal');
+                if (event.target == modal) { toggleResearchModal(false); }
+            }
+        </script>
+
         </div>
     </div>
+
+        
+
+
+        
+
 </body>
 
 </html>

@@ -1,0 +1,717 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cycles & Phases: Combined Research - Megaserve</title>
+    <meta name="description"
+        content="Combined research post: algorithms, lumpy returns, cyclical returns, medium-term and long-term investment cycles." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: hsl(172, 66%, 50%);
+            --color-secondary: hsl(45, 86%, 62%);
+            --color-foreground: hsl(0, 0%, 98%);
+            --color-background: hsl(222, 47%, 11%);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #f8fafc;
+        }
+
+        .header {
+            background: var(--color-background);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .back-btn {
+            background: var(--color-primary);
+            color: var(--color-background);
+            padding: 0.5rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .article-container {
+            max-width: 900px;
+            margin: 3rem auto;
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .diff-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .blog-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .blog-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .sub-article {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px dashed #e6edf3;
+        }
+
+        .sub-article h3 {
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-box {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .math-block {
+            font-family: 'Courier New', monospace;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            text-align: center;
+            font-weight: bold;
+            color: #0f172a;
+            border: 1px solid #e2e8f0;
+        }
+
+        .graph-container {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        img.blog-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 1rem 0;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .data-table th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .data-table tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .data-table td {
+            color: #334155;
+        }
+
+        .chart-section {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 2rem 1rem;
+            margin: 2rem 0;
+        }
+
+        .chart-section canvas {
+            max-height: 400px;
+        }
+
+        /* Mobile specific chart optimizations */
+        .chart-scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.5rem;
+        }
+
+        .chart-inner-wrapper {
+            position: relative;
+            min-width: 600px;
+            /* Force minimum width on mobile for spacing */
+            height: 350px;
+        }
+
+        @media (max-width: 600px) {
+            .chart-section {
+                padding: 1rem 0.5rem;
+            }
+
+            .chart-inner-wrapper {
+                min-width: 700px;
+                /* Slightly more space on very small screens */
+                height: 300px;
+            }
+        }
+
+        @media (max-width:768px) {
+            .container {
+                padding: 0 1rem;
+            }
+
+            .article-container {
+                padding: 1.5rem 1rem;
+                margin: 1rem 0;
+            }
+
+            .data-table {
+                font-size: 0.85rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/responsive.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">Megaserve</a>
+                <a href="insights.html" class="back-btn">← Back to Hub</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="article-container">
+        <div class="blog-header">
+            <span class="diff-badge">Combined • RESEARCH DIGEST</span>
+            <h2>Algorithms are skewness and Mean Reverting</h2>
+            <div class="blog-meta">
+                <span>By Megaserve Research Team</span>
+                <span>📅 Feb 16–17, 2026</span>
+
+                <span>⏱ Combined read</span>
+            </div>
+        </div>
+
+        <div class="blog-content">
+            <p class="highlight-box"><strong>Overview:</strong> This combined post synthesizes five research pieces on
+                phases and cycles — algorithmic phases, phase-based (lumpy) returns, algorithmic cyclical returns,
+                medium-term (12–24 month) cycles, and long-term (8–12 year) investment cycles. The sections below
+                include extended excerpts, figures, and mathematical summaries from each original piece.</p>
+
+            <section class="sub-article" id="algorithms-phases">
+                <h3>All Algorithms Have Phases</h3>
+                <div class="highlight-box">
+                    <p><strong>Core Insight:</strong> Every algorithm progresses through Initialization → Processing →
+                        Decision → Cleanup → Termination. Recognizing these phases improves design, testing, and
+                        performance tuning.</p>
+                </div>
+
+                <h4>Initialization</h4>
+                <p>Initialize variables, allocate structures, validate inputs, and establish invariants. Failures here
+                    produce subtle correctness bugs.</p>
+
+                <h4>Processing / Execution</h4>
+                <p>The dominant phase for time complexity: iterate, transform, compute. Optimization efforts usually
+                    target this phase (better data structures, reduced work per element, parallelization).</p>
+
+                <h4>Decision / Branching</h4>
+                <p>Branching shapes algorithm flow. Excessive branching can cause pipeline stalls and unpredictable
+                    performance; reducing conditional complexity often yields gains.</p>
+
+                <h4>Cleanup & Termination</h4>
+                <p>Release resources, verify postconditions, and return results. Proper cleanup prevents leaks and
+                    ensures reusability.</p>
+
+                <table class="comparison-table" style="width:100%; margin-top:1rem; border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th style="padding:8px; border:1px solid #e2e8f0;">Phase</th>
+                            <th style="padding:8px; border:1px solid #e2e8f0;">Typical Complexity</th>
+                            <th style="padding:8px; border:1px solid #e2e8f0;">Optimization Focus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Initialization</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">O(1)–O(n)</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Lazy init, resource pooling</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Processing</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">O(n), O(n log n), O(n²)</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Algorithmic improvements, parallelism
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Decision</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">O(1) per decision</td>
+                            <td style="padding:8px; border:1px solid #e2e8f0;">Branch reduction, heuristics</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="highlight-box" style="margin-top:1rem;"><strong>Practical:</strong> When debugging, map
+                    failures to phases: incorrect outputs → processing/decision; infinite loops → termination; crashes
+                    on start → initialization.</p>
+            </section>
+
+            <section class="sub-article" id="lumpy-returns">
+                <h3>Phase-Based Return Theory: Lumpy / Delayed Returns</h3>
+                <div class="highlight-box">
+                    <p><strong>Abstract:</strong> Many income-generation processes are not continuous. Instead they
+                        accumulate latent value over months and then convert that latent value into concentrated
+                        returns.</p>
+                </div>
+
+                <h4>Model</h4>
+                <p>Latent value grows during an invisible accumulation phase and converts once a threshold is reached:
+                </p>
+                <div class="math-block">LatentValue(t) = LatentValue(t-1) + Effort(t)</div>
+                <p>Conversion occurs when LatentValue ≥ Threshold, producing a rapid payout.</p>
+
+                <h4>Conversion Efficiency</h4>
+                <p>Viewed across a cycle, delayed returns often increase efficiency (higher return per total effort)
+                    because the accumulation phase allows leverage of scale, timing, and knowledge concentration.</p>
+                <div class="math-block">Efficiency = Return / TotalEffort</div>
+
+                <h4>Examples</h4>
+                <ul>
+                    <li>Entrepreneurship: years of product development followed by concentrated revenue.</li>
+                    <li>Trading: months of flat performance, then trend capture.</li>
+                    <li>Research: long data collection followed by a publishable breakthrough.</li>
+                </ul>
+
+                <img src="equity-curve-lumpy.png" alt="Lumpy Equity Curve vs Linear Expectation" class="blog-image">
+                <p style="color:#64748b; font-size:0.95rem; margin-top:0.25rem;">Figure: Minimal visible return followed
+                    by concentrated realization.</p>
+            </section>
+
+            <section class="sub-article" id="cyclical-returns">
+                <h3>Cyclical Return Theory in Algorithms</h3>
+                <div class="highlight-box">
+                    <p><strong>Abstract:</strong> Algorithms produce returns when internal conditions meet execution
+                        thresholds. Between executions the system accumulates readiness but produces no return.</p>
+                </div>
+
+                <h4>Cycle Structure</h4>
+                <p>Algorithm cycles generally follow:</p>
+                <div class="math-block">Detection → Execution → Reset</div>
+
+                <p>During Detection the system increases readiness metrics (feature signals, statistic stability). When
+                    a condition exceeds a threshold, Execution triggers a return spike. Reset prepares the algorithm for
+                    the next detection phase.</p>
+
+                <div class="graph-container">
+                    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="50" y1="250" x2="750" y2="250" stroke="#cbd5e1" stroke-width="2" />
+                        <line x1="50" y1="250" x2="50" y2="50" stroke="#cbd5e1" stroke-width="2" />
+                        <text x="760" y="255" fill="#64748b" font-family="sans-serif" font-size="14">Time</text>
+                        <text x="40" y="40" fill="#64748b" font-family="sans-serif" font-size="14"
+                            text-anchor="middle">Return</text>
+                        <line x1="50" y1="250" x2="150" y2="250" stroke="#94a3b8" stroke-width="3"
+                            stroke-dasharray="5,5" />
+                        <line x1="150" y1="250" x2="150" y2="80" stroke="#0ea5e9" stroke-width="4" />
+                        <line x1="150" y1="80" x2="150" y2="250" stroke="#0ea5e9" stroke-width="4" />
+                        <line x1="150" y1="250" x2="350" y2="250" stroke="#94a3b8" stroke-width="3"
+                            stroke-dasharray="5,5" />
+                        <line x1="350" y1="250" x2="350" y2="60" stroke="#0ea5e9" stroke-width="4" />
+                        <line x1="350" y1="60" x2="350" y2="250" stroke="#0ea5e9" stroke-width="4" />
+                    </svg>
+                </div>
+
+                <h4>Efficiency & Frequency Tradeoff</h4>
+                <p>Higher-frequency execution increases total return but may reduce per-execution efficiency. The
+                    optimal balance depends on transaction costs, signal reliability, and capital constraints.</p>
+                <div class="math-block">TotalReturn = ReturnPerCycle × NumberOfCycles</div>
+            </section>
+
+            <section class="sub-article" id="medium-term">
+                <h3>The 12–24 Month Return Cycle: Medium-Term Accumulation</h3>
+                <div class="highlight-box">
+                    <p><strong>Abstract:</strong> Many strategies and business processes require a medium-term
+                        accumulation window (12–24 months) where resources, positioning, and opportunities align before
+                        concentrated returns occur.</p>
+                </div>
+
+                <h4>Phases and Mechanism</h4>
+                <p>Typical cycle: Accumulation → Activation (threshold) → Return Concentration → Reset.</p>
+                <div class="math-block">If LatentValue &lt; Threshold → Return = Low<br>If LatentValue ≥ Threshold →
+                    Return = High</div>
+
+                <div class="graph-container">
+                    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="50" y1="250" x2="750" y2="250" stroke="#cbd5e1" stroke-width="2" />
+                        <line x1="50" y1="250" x2="50" y2="50" stroke="#cbd5e1" stroke-width="2" />
+                        <path d="M 50 250 Q 300 240 450 150" fill="none" stroke="#94a3b8" stroke-width="3"
+                            stroke-dasharray="5,5" />
+                        <line x1="50" y1="150" x2="750" y2="150" stroke="#ef4444" stroke-width="2"
+                            stroke-dasharray="2,2" />
+                        <path d="M 50 248 L 450 248 L 450 50 L 550 50 L 550 248 L 750 248" fill="none" stroke="#10b981"
+                            stroke-width="4" />
+                    </svg>
+                </div>
+
+                <p>Understanding medium-term cycles helps practitioners set realistic expectations and allocate capital
+                    across accumulation and activation windows.</p>
+            </section>
+
+            <section class="sub-article" id="long-term">
+                <h3>The 8–12 Year Investment Cycle: Long-Term Market Patterns</h3>
+                <div class="highlight-box">
+                    <p><strong>Abstract:</strong> At a macro level, capital markets evolve in long investment cycles
+                        (≈8–12 years) driven by accumulation, expansion, peak, and correction phases. Participation
+                        across cycles determines long-term returns.</p>
+                </div>
+
+                <h4>Cycle Phases</h4>
+                <ol>
+                    <li><strong>Accumulation:</strong> Low prices, cautious sentiment, institutional buying (2–4 years).
+                    </li>
+                    <li><strong>Expansion:</strong> Growth and rising valuations (3–5 years).</li>
+                    <li><strong>Peak:</strong> Overvaluation and speculative excess (1–2 years).</li>
+                    <li><strong>Correction/Reset:</strong> Price declines and normalization (2–4 years).</li>
+                </ol>
+
+                <div class="graph-container">
+                    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="50" y1="250" x2="750" y2="250" stroke="#cbd5e1" stroke-width="2" />
+                        <line x1="50" y1="250" x2="50" y2="50" stroke="#cbd5e1" stroke-width="2" />
+                        <path d="M 50 200 Q 150 220 250 150 T 450 50 T 650 200" fill="none" stroke="#db2777"
+                            stroke-width="4" />
+                    </svg>
+                </div>
+
+                <h4>Implications</h4>
+                <p>Most returns arise during the Expansion phase; long-term investors benefit from cycle awareness,
+                    patience, and capital allocation discipline.</p>
+                <div class="math-block">LongTermReturn = Σ(Return across multiple cycles)</div>
+            </section>
+
+            <section class="sub-article" id="strategy-performance">
+                <h3>Strategy Performance: Return Cycles Comparison</h3>
+                <div class="highlight-box">
+                    <p><strong>Case Study:</strong> Comparing two systematic trading strategies (Strategy A and Strategy
+                        B) demonstrates how cyclical returns manifest in live trading performance across 14 months (Jan
+                        2025 – Feb 2026).</p>
+                </div>
+
+                <h4>Monthly Returns by Strategy</h4>
+                <p>The table below shows monthly percentage returns for both strategies, illustrating the phase-based
+                    return patterns described earlier:</p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Strategy A (%)</th>
+                            <th>Strategy B (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Jan 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">1.87%</td>
+                            <td style="color: #16a34a; font-weight: 600;">1.60%</td>
+                        </tr>
+                        <tr>
+                            <td>Feb 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">4.92%</td>
+                            <td style="color: #16a34a; font-weight: 600;">6.14%</td>
+                        </tr>
+                        <tr>
+                            <td>Mar 2025</td>
+                            <td style="color: #dc2626; font-weight: 600;">-0.92%</td>
+                            <td style="color: #dc2626; font-weight: 600;">-0.82%</td>
+                        </tr>
+                        <tr>
+                            <td>Apr 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">1.76%</td>
+                            <td style="color: #16a34a; font-weight: 600;">4.13%</td>
+                        </tr>
+                        <tr>
+                            <td>May 2025</td>
+                            <td style="color: #dc2626; font-weight: 600;">-2.36%</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.44%</td>
+                        </tr>
+                        <tr>
+                            <td>Jun 2025</td>
+                            <td style="color: #dc2626; font-weight: 600;">-4.22%</td>
+                            <td style="color: #dc2626; font-weight: 600;">-4.94%</td>
+                        </tr>
+                        <tr>
+                            <td>Jul 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">6.57%</td>
+                            <td style="color: #16a34a; font-weight: 600;">6.12%</td>
+                        </tr>
+                        <tr>
+                            <td>Aug 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.58%</td>
+                            <td style="color: #dc2626; font-weight: 600;">-0.02%</td>
+                        </tr>
+                        <tr>
+                            <td>Sep 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">3.92%</td>
+                            <td style="color: #16a34a; font-weight: 600;">4.17%</td>
+                        </tr>
+                        <tr>
+                            <td>Oct 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">1.37%</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.09%</td>
+                        </tr>
+                        <tr>
+                            <td>Nov 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">2.85%</td>
+                            <td style="color: #16a34a; font-weight: 600;">3.01%</td>
+                        </tr>
+                        <tr>
+                            <td>Dec 2025</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.79%</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.80%</td>
+                        </tr>
+                        <tr>
+                            <td>Jan 2026</td>
+                            <td style="color: #16a34a; font-weight: 600;">1.94%</td>
+                            <td style="color: #16a34a; font-weight: 600;">0.99%</td>
+                        </tr>
+                        <tr>
+                            <td>Feb 2026</td>
+                            <td style="color: #16a34a; font-weight: 600;">4.87%</td>
+                            <td style="color: #dc2626; font-weight: 600;">-0.41%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h4>Cyclical Return Visualization</h4>
+                <p>The bar chart below demonstrates how both strategies experience cyclical patterns with periods of
+                    strong performance (detection/execution phases) interspersed with consolidation periods:</p>
+
+                <div class="chart-section">
+                    <div class="chart-scroll-container">
+                        <div class="chart-inner-wrapper">
+                            <canvas id="cycleChart"></canvas>
+                        </div>
+                    </div>
+                    <p style="text-align: center; color: #64748b; font-size: 0.8rem; margin-top: 0.5rem; display: none;"
+                        class="mobile-hint">← Scroll left/right to view full cycle →</p>
+                </div>
+
+                <h4>Key Observations</h4>
+                <ul>
+                    <li><strong>Lumpy Returns:</strong> Both strategies show concentrated returns in specific months
+                        (July 2025, September 2025, February 2026 for Strategy A) consistent with phase-based
+                        accumulation and release.</li>
+                    <li><strong>Drawdown Phases:</strong> June 2025 marks a drawdown period for both strategies,
+                        reflecting detection phase challenges or market regime mismatches.</li>
+                    <li><strong>Cyclical Synchronization:</strong> Positive months show high correlation between
+                        strategies, suggesting shared market conditions and algorithmic responsiveness to similar
+                        signals.</li>
+                    <li><strong>Reset & Accumulation:</strong> Post-spike consolidation (August 2025 after July's 6%+
+                        returns) demonstrates the reset phase where the algorithm recalibrates for the next cycle.</li>
+                </ul>
+
+                <div class="math-block" style="text-align:left; padding:1.5rem;">
+                    Strategy A Net Return (14 months): 23.94%<br>
+                    Strategy B Net Return (14 months): 21.30%<br>
+                    <br>
+                    Average Monthly Return (A): 1.71%<br>
+                    Average Monthly Return (B): 1.52%
+                </div>
+            </section>
+
+            <div class="key-takeaway">
+                <h3>Unified Takeaway</h3>
+                <p>Across algorithms and markets the same structural sequence repeats: accumulate (latent value) →
+                    detect/activate (threshold) → execute (return) → reset. Understanding the timing, thresholds, and
+                    efficiency trade-offs is essential for strategy design and risk management.</p>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
+                    <p><strong>Related Reading:</strong> For a deeper exploration of mean reversion strategies, their theoretical foundations, and practical portfolio construction techniques, see our comprehensive research post: <a href="blog-mean-reversion-algorithms.html" style="color: var(--color-primary); font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--color-primary);">Mean Reversion Algorithms: A Research-Oriented Perspective</a></p> -->
+<!-- </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Chart.js - Cyclical Returns Visualization
+        const ctx = document.getElementById('cycleChart').getContext('2d');
+        const cycleChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan 25', 'Feb 25', 'Mar 25', 'Apr 25', 'May 25', 'Jun 25', 'Jul 25', 'Aug 25', 'Sep 25', 'Oct 25', 'Nov 25', 'Dec 25', 'Jan 26', 'Feb 26'],
+                datasets: [
+                    {
+                        label: 'Strategy A',
+                        data: [1.87, 4.92, -0.92, 1.76, -2.36, -4.22, 6.57, 0.58, 3.92, 1.37, 2.85, 0.79, 1.94, 4.87],
+                        backgroundColor: 'rgba(14, 165, 233, 0.7)',
+                        borderColor: 'rgba(14, 165, 233, 1)',
+                        borderWidth: 1.5
+                    },
+                    {
+                        label: 'Strategy B',
+                        data: [1.60, 6.14, -0.82, 4.13, 0.44, -4.94, 6.12, -0.02, 4.17, 0.09, 3.01, 0.80, 0.99, -0.41],
+                        backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 1.5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: window.innerWidth < 600 ? 'bottom' : 'top',
+                        labels: {
+                            font: { size: window.innerWidth < 600 ? 10 : 12, family: "'Plus Jakarta Sans', sans-serif" },
+                            color: '#334155',
+                            padding: 10
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function (context) {
+                                return context.dataset.label + ': ' + context.formattedValue + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: false,
+                        ticks: {
+                            font: { size: window.innerWidth < 600 ? 10 : 11 },
+                            color: '#64748b',
+                            maxRotation: 45,
+                            minRotation: 0
+                        },
+                        grid: { display: false }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Monthly Return (%)',
+                            color: '#0f172a',
+                            font: { size: 12, weight: 'bold' }
+                        },
+                        ticks: {
+                            font: { size: 10 },
+                            color: '#64748b',
+                            callback: function (value) { return value + '%'; }
+                        },
+                        grid: { color: 'rgba(203, 213, 225, 0.3)' }
+                    }
+                },
+                layout: {
+                    padding: {
+                        top: 10,
+                        bottom: 10,
+                        left: 5,
+                        right: 5
+                    }
+                },
+                barPercentage: 0.7,
+                categoryPercentage: 0.8
+            }
+        });
+
+        // Show mobile hint only on small screens
+        if (window.innerWidth < 1024) {
+            document.querySelector('.mobile-hint').style.display = 'block';
+        }
+    </script>
+</body>
+
+</html> -->
