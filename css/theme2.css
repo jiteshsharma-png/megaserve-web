@@ -1,4 +1,4 @@
-/* Additions used only by index2.html */
+/* Additions used only by the homepage */
 /* Execution section */
 .ms-exec{background:#fff;border-top:1px solid var(--ms-line)}
 .ms-exec-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:start;text-align:left}
