@@ -35,7 +35,7 @@ body .ms-record h3{font-size:1.4rem;color:var(--ms-navy);margin:0 0 .9rem}
 /* Hero blades: a slow wave of light and breath travels from the tall blade to the short one */
 .hero::before{background:none!important}
 .ms-motif{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 74%);mask-image:linear-gradient(90deg,transparent 52%,#000 74%)}
-.ms-motif svg{position:absolute;right:0;top:0;height:100%;width:auto;aspect-ratio:4/3;max-width:none;overflow:visible}
+.ms-motif svg{position:absolute;right:calc(clamp(1.25rem,5.5vw,9rem) - .9rem);top:6.25rem;height:calc(100% - 8.75rem);width:auto;aspect-ratio:4/3;max-width:none;overflow:visible}
 .ms-motif path{opacity:var(--o);transform-box:fill-box;transform-origin:center;animation:ms-breathe 14s ease-in-out infinite,ms-light 14s ease-in-out infinite;animation-delay:calc(var(--i)*.42s - 14s)}
 @keyframes ms-breathe{0%,100%{transform:scaleY(.9)}50%{transform:scaleY(1.04)}}
 @keyframes ms-light{0%,100%{opacity:calc(var(--o)*.6)}50%{opacity:calc(var(--o)*1.7)}}
@@ -44,4 +44,5 @@ body .ms-record h3{font-size:1.4rem;color:var(--ms-navy);margin:0 0 .9rem}
 @media (max-width:768px){.ms-motif{opacity:.35;-webkit-mask-image:linear-gradient(180deg,#000,transparent 62%);mask-image:linear-gradient(180deg,#000,transparent 62%)}}
 @media (prefers-reduced-motion:reduce){.ms-motif path{animation:none!important}}
 @media (min-width:769px) and (max-width:1023px){.hero h1{max-width:56vw}}
-@media (min-width:1024px) and (max-width:1360px){.hero h1{font-size:4.2vw}}
+@media (min-width:1024px) and (max-width:1560px){.hero h1{font-size:4.2vw}}
+@media (max-width:768px){.ms-motif{opacity:.24}.ms-motif svg{top:5.5rem;height:min(58%,600px);right:.5rem}}
