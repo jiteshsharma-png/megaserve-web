@@ -1,0 +1,4 @@
+/* Written by design-lab. Fonts + hero background currently in use. */
+@import url("https://fonts.googleapis.com/css2?family=Marcellus&text=abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ%20.%2C%3A%3B%21%3F%26%28%29-%E2%80%93%E2%80%94%E2%80%98%E2%80%99%E2%80%9C%E2%80%9D%27%22%2F%2B%3D%25%C2%B7%E2%86%92%E2%86%90&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap");
+:root{--ms-display:"Marcellus";--ms-body:"Source Sans 3";--ms-display-weight:400;--ms-hero-bg:#F6F7F6;--ms-hero-ink:#102038;--ms-hero-soft:#465466;--ms-hero-line:#D5DCE1;--ms-hero-motif:url("/brand/motif-blades.svg")}
